@@ -462,7 +462,75 @@ class SimpleCNN2D_BN(torch.nn.Module):
         x = self.fc(x) 
         return x
 
+class ProximityProtoEncoder(torch.nn.Module):
+    def __init__(self, config=None, input_features=(1, 1), variables=6):
+        # Input from framework: (N, 6, 1, 1) after FE — standard NCHW with C=6.
+        in_channels = variables
+        if config is not None:
+            in_channels = config.get('variables', variables)
+        super().__init__()
+        hidden_dim = 64
+        emb_dim = 32
+        self.bn0      = torch.nn.BatchNorm2d(in_channels)
+        self.conv1    = torch.nn.Conv2d(in_channels, hidden_dim, kernel_size=(1, 1), bias=False)
+        self.bn1      = torch.nn.BatchNorm2d(hidden_dim)
+        self.relu1    = torch.nn.ReLU(inplace=True)
+        self.conv2    = torch.nn.Conv2d(hidden_dim, hidden_dim, kernel_size=(1, 1), bias=False)
+        self.bn2      = torch.nn.BatchNorm2d(hidden_dim)
+        self.relu2    = torch.nn.ReLU(inplace=True)
+        self.flatten = torch.nn.Flatten()
+        # self.dropout   = torch.nn.Dropout(p=dropout_p)
+        self.fc        = torch.nn.Linear(hidden_dim, emb_dim)
 
+    def forward(self, x):                         # x: (N, 6, 1,  1) — NCHW from dataset
+        x = self.bn0(x)
+        x = self.conv1(x)
+        x = self.bn1(x)
+        x = self.relu1(x)
+        x = self.conv2(x)
+        x = self.bn2(x)
+        x = self.relu2(x)
+
+        x = self.flatten(x)
+        x = self.fc(x) 
+        return x # (1, 32) embedding vector
+    
+# class ProximityCNN(torch.nn.Module):
+#     def __init__(self, config=None, input_features=(1, 1), variables=6):
+#         # Input from framework: (N, 6, 1, 1) after FE — standard NCHW with C=6.
+#         in_channels = variables
+#         if config is not None:
+#             in_channels = config.get('variables', variables)
+#         super().__init__()
+#         hidden_dim = 64
+#         emb_dim = 32
+#         num_classes = 3
+#         self.bn0      = torch.nn.BatchNorm2d(in_channels)
+#         self.conv1    = torch.nn.Conv2d(in_channels, hidden_dim, kernel_size=(1, 1), bias=False)
+#         self.bn1      = torch.nn.BatchNorm2d(hidden_dim)
+#         self.relu1    = torch.nn.ReLU(inplace=True)
+#         self.conv2    = torch.nn.Conv2d(hidden_dim, hidden_dim, kernel_size=(1, 1), bias=False)
+#         self.bn2      = torch.nn.BatchNorm2d(hidden_dim)
+#         self.relu2    = torch.nn.ReLU(inplace=True)
+#         self.flatten = torch.nn.Flatten()
+#         # self.dropout   = torch.nn.Dropout(p=dropout_p)
+#         self.fc        = torch.nn.Linear(hidden_dim, emb_dim)
+#         self.relu_fc = torch.nn.ReLU(inplace=True)
+#         self.dropout = torch.nn.Dropout(p=0.1)
+#         self.fc2 = torch.nn.Linear(emb_dim, num_classes)
+#     def forward(self, x):                         # x: (N, 6, 1,  1) — NCHW from dataset
+#         x = self.bn0(x)
+#         x = self.conv1(x)
+#         x = self.bn1(x)
+#         x = self.relu1(x)
+#         x = self.conv2(x)
+#         x = self.bn2(x)
+#         x = self.relu2(x)
+
+#         x = self.flatten(x)
+#         x = self.fc2(self.dropout(self.relu_fc(self.fc(x)))) 
+#         return x # (1, 3) logits
+        
 # =============================================================================
 # NPU-OPTIMIZED MODELS
 # These models are designed to fully comply with TI NPU constraints for
@@ -1115,4 +1183,6 @@ __all__ = [
     'CNN_TS_GEN_BASE_40K_NPU',
     'SimpleCNN2D_BN',
     'CNN_TS_GEN_BASE_55K_NPU',
+    'ProximityProtoEncoder',
+    # 'ProximityCNN'
 ]

@@ -717,6 +717,36 @@ class CNN_TS_GEN_BASE_13K_NPU(GenericModelWithSpec):
         return model_spec
 
 
+class CNN_TS_GEN_BASE_24K_NPU(torch.nn.Module):
+    """
+    NPU-Optimized 24K-parameter model.
+    """
+    def __init__(self, config, input_features=128, variables=1, num_classes=2):
+        super().__init__()
+        input_features = config.get('input_features', input_features)
+        variables      = config.get('variables',      variables)
+        num_classes    = config.get('num_classes',    num_classes)
+        conv_filters   = 3
+        conv_kernel    = 80
+        fc1_in         = conv_filters * (input_features - conv_kernel + 1)
+        self.bn0   = torch.nn.BatchNorm2d(variables)
+        self.conv1 = torch.nn.Conv2d(variables, conv_filters, kernel_size=(conv_kernel, 1))
+        self.bn1   = torch.nn.BatchNorm2d(conv_filters)
+        self.relu1 = torch.nn.ReLU()
+        self.fc1   = torch.nn.Linear(fc1_in, 160)
+        self.relu2 = torch.nn.ReLU()
+        self.fc2   = torch.nn.Linear(160, num_classes)
+
+    def forward(self, x):
+        B = x.size(0)
+        x = self.bn0(x)
+        x = self.relu1(self.bn1(self.conv1(x)))  
+        x = x.view(B, -1)                        
+        x = self.relu2(self.fc1(x))              
+        x = self.fc2(x)                          
+        return x
+
+
 class CNN_TS_GEN_BASE_20K_NPU(GenericModelWithSpec):
     """
     NPU-Optimized ~20K-parameter model.
@@ -814,62 +844,6 @@ class CNN_TS_GEN_BASE_55K_NPU(GenericModelWithSpec):
 
         model_spec = dict(model_spec=layers)
         return model_spec
-
-
-class TEST_NEW_MODEL_2K(GenericModelWithSpec):
-    """
-    Test model following documentation pattern for Step 11.1.
-
-    Architecture: 2 Conv+BN+ReLU layers + MaxPool + Linear
-    ~2K parameters
-    """
-
-    def __init__(self, config, input_features=128, variables=1, num_classes=3):
-        super().__init__(config, input_features=input_features,
-                        variables=variables, num_classes=num_classes)
-        self.model_spec = self.gen_model_spec()
-        self._init_model_from_spec(
-            model_spec=self.model_spec,
-            variables=self.variables,
-            input_features=self.input_features,
-            num_classes=self.num_classes
-        )
-
-    def gen_model_spec(self):
-        """Define the model architecture using layer specifications."""
-        layers = py_utils.DictPlus()
-
-        # Input normalization
-        layers += {'0': dict(type='BatchNormLayer', num_features=self.variables)}
-
-        # Conv block 1
-        layers += {'1': dict(type='ConvBNReLULayer',
-                            in_channels=self.variables,
-                            out_channels=16,
-                            kernel_size=(5, 1),
-                            stride=(1, 1))}
-        layers += {'2': dict(type='MaxPoolLayer',
-                            kernel_size=(2, 1),
-                            stride=(2, 1))}
-
-        # Conv block 2
-        layers += {'3': dict(type='ConvBNReLULayer',
-                            in_channels=16,
-                            out_channels=32,
-                            kernel_size=(3, 1),
-                            stride=(1, 1))}
-        layers += {'4': dict(type='MaxPoolLayer',
-                            kernel_size=(2, 1),
-                            stride=(2, 1))}
-
-        # Global pooling and classifier
-        layers += {'5': dict(type='AdaptiveAvgPoolLayer', output_size=(1, 1))}
-        layers += {'6': dict(type='ReshapeLayer', ndim=2)}
-        layers += {'7': dict(type='LinearLayer',
-                            in_features=32,
-                            out_features=self.num_classes)}
-
-        return dict(model_spec=layers)
 
 
 class CNN_TS_GEN_BASE_1P2K_NPU(GenericModelWithSpec):
@@ -1154,10 +1128,37 @@ class CNN_TS_GEN_BASE_40K_NPU(GenericModelWithSpec):
         return model_spec
 
 
+class MY_CNN_TS_2K_NPU(GenericModelWithSpec):
+    """
+    My NPU-compliant classification model (~1.7K parameters).
+
+    Architecture: BatchNorm -> Conv5x1(8) -> MaxPool -> Conv5x1(16) -> MaxPool
+                  -> Conv3x1(16) -> AdaptiveAvgPool(4x1) -> FC
+    """
+
+    def __init__(self, config, input_features=512, variables=1, num_classes=2):
+        super().__init__(config, input_features=input_features, variables=variables,
+                         num_classes=num_classes)
+        self.model_spec = self.gen_model_spec()
+        self._init_model_from_spec(model_spec=self.model_spec, variables=self.variables,
+                                   input_features=self.input_features, num_classes=self.num_classes)
+
+    def gen_model_spec(self):
+        layers = py_utils.DictPlus()
+        layers += {'0': dict(type='BatchNormLayer', num_features=self.variables)}
+        layers += {'1': dict(type='ConvBNReLULayer', in_channels=self.variables, out_channels=8, kernel_size=(5, 1), stride=(1, 1))}
+        layers += {'2': dict(type='MaxPoolLayer', kernel_size=(2, 1), stride=(2, 1), padding=(0, 0))}
+        layers += {'3': dict(type='ConvBNReLULayer', in_channels=8, out_channels=16, kernel_size=(5, 1), stride=(1, 1))}
+        layers += {'4': dict(type='MaxPoolLayer', kernel_size=(2, 1), stride=(2, 1), padding=(0, 0))}
+        layers += {'5': dict(type='ConvBNReLULayer', in_channels=16, out_channels=16, kernel_size=(3, 1), stride=(1, 1))}
+        layers += {'6': dict(type='AdaptiveAvgPoolLayer', output_size=(4, 1))}
+        layers += {'7': dict(type='ReshapeLayer', ndim=2)}
+        layers += {'8': dict(type='LinearLayer', in_features=16 * 4, out_features=self.num_classes)}
+        return dict(model_spec=layers)
+
+
 # Export all classification models
 __all__ = [
-    # Test model (documentation example)
-    'TEST_NEW_MODEL_2K',
     # Non-NPU models (residual networks, specialized architectures)
     'RES_CAT_CNN_TS_GEN_BASE_3K',
     'RES_ADD_CNN_TS_GEN_BASE_3K',
@@ -1182,10 +1183,11 @@ __all__ = [
     'CNN_TS_GEN_BASE_8K_NPU',
     'CNN_TS_GEN_BASE_13K_NPU',
     'CNN_TS_GEN_BASE_20K_NPU',
+    'CNN_TS_GEN_BASE_24K_NPU',
     'CNN_TS_GEN_BASE_40K_NPU',
     'SimpleCNN2D_BN',
     'CNN_TS_GEN_BASE_55K_NPU',
     'ProximityProtoEncoder',
-    'SimpleCNN2D_BN_ProtoEnc'
     # 'ProximityCNN'
+    'MY_CNN_TS_2K_NPU',
 ]

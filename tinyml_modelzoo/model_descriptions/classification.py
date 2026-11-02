@@ -853,6 +853,46 @@ _model_descriptions = {
                         dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
         ),
     }),
+    'CLS_24k_NPU': deep_update_dict(deepcopy(template_model_description), {
+        'common': dict(
+            model_details='ODL-Compatible Classification Model with ~24K params.\n',
+        ),
+        'training': dict(
+            model_training_id='CNN_TS_GEN_BASE_24K_NPU',
+            model_name='CLS_24k_NPU',
+            target_devices=[
+                constants.TARGET_DEVICE_F2807x,
+                constants.TARGET_DEVICE_F28P551x,
+                constants.TARGET_DEVICE_F2837xS,
+                constants.TARGET_DEVICE_F2838x,
+                constants.TARGET_DEVICE_F28003,
+                constants.TARGET_DEVICE_F28004,
+                constants.TARGET_DEVICE_F2837,
+                constants.TARGET_DEVICE_F28P65,
+                constants.TARGET_DEVICE_F28P55,
+                constants.TARGET_DEVICE_F29H85,
+                constants.TARGET_DEVICE_F29P58,
+                constants.TARGET_DEVICE_F29P32,
+                constants.TARGET_DEVICE_MSPM0G3507,
+                constants.TARGET_DEVICE_MSPM0G3519,
+                constants.TARGET_DEVICE_MSPM0G5187,
+                constants.TARGET_DEVICE_MSPM33C32,
+                constants.TARGET_DEVICE_AM13E2,
+                constants.TARGET_DEVICE_CC2755,
+                constants.TARGET_DEVICE_CC2745,
+                constants.TARGET_DEVICE_CC1312,
+                constants.TARGET_DEVICE_CC1314,
+                constants.TARGET_DEVICE_CC1352,
+                constants.TARGET_DEVICE_CC1354,
+                constants.TARGET_DEVICE_CC35X1,
+                constants.TARGET_DEVICE_AM263,
+                constants.TARGET_DEVICE_AM263P,
+                constants.TARGET_DEVICE_AM261,
+            ],
+            properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+        ),
+    }),
     'CLS_40k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
             task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
@@ -1465,28 +1505,37 @@ _model_descriptions = {
         ),
     }),
     'WiFiPresDet_4.7k_CDE': deep_update_dict(deepcopy(template_model_description), {
-    'common': dict(
-        task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
-        generic_model=False,
-        model_details='Simple CNN model for Wifi CSI occupancy detection, 4.7k params',
-    ),
-    'training': dict(
-        model_training_id='SimpleCNN2D_BN',
-        model_name='WiFiPresDet_4.7k_CDE',
-            target_devices=[
-                constants.TARGET_DEVICE_CC2755,
-                constants.TARGET_DEVICE_CC1312,
-                constants.TARGET_DEVICE_CC1314,
-                constants.TARGET_DEVICE_CC1352,
-                constants.TARGET_DEVICE_CC1354,
-                constants.TARGET_DEVICE_CC35X1,
-                constants.TARGET_DEVICE_MSPM0G3507,
-                constants.TARGET_DEVICE_MSPM0G3519,
-                constants.TARGET_DEVICE_MSPM0G5187,
-                constants.TARGET_DEVICE_MSPM33C32,
-            ],
-        properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
-                    dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+        'common': dict(
+            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            generic_model=False,
+            model_details='Simple CNN model for Wifi CSI occupancy detection, 4.7k params',
+        ),
+        'training': dict(
+            model_training_id='SimpleCNN2D_BN',
+            model_name='WiFiPresDet_4.7k_CDE',
+                target_devices=[
+                    constants.TARGET_DEVICE_CC35X1,
+                ],
+            properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+        ),
+    }),
+    'RF_MLP_3L_11K': deep_update_dict(deepcopy(template_model_description), {
+            'common': dict(
+                generic_model=False,
+                task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
+                task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
+                model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
+            ),
+            'training': dict(
+                model_training_id='RF_MLP_3L_11K',
+                model_name='RF_MLP_3L_11K',
+                quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
+                properties=[dict(type="group", dynamic=True, script="radarclassification.py",
+                               name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
+                target_devices=[
+                    constants.TARGET_DEVICE_xWRL6432,
+                ],
         ),
     }),
     'WiFiProxDet_6.8k_CDE': deep_update_dict(deepcopy(template_model_description), {
@@ -1516,22 +1565,43 @@ _model_descriptions = {
                         dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
         ),
     }),
-    'Pose_and_Fall_model': deep_update_dict(deepcopy(template_model_description), {
+    'RF_MLP_4L_19K': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
             generic_model=False,
-            task_type=constants.TASK_TYPE_RADAR_CLASSIFICATION,
-            model_details='Pose and Fall Detection model for Radar Point Cloud data. '
+            task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
+            task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
+            model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
         ),
         'training': dict(
-            model_training_id='LINEAR_4L_PC',  # Must match class name in models/!
-            model_name='Pose_and_Fall_model',
-            properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py",
+            model_training_id='RF_MLP_4L_19K',
+            model_name='RF_MLP_4L_19K',
+            quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
+            properties=[dict(type="group", dynamic=True, script="radarclassification.py",
                            name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
             target_devices=[
-                constants.TARGET_DEVICE_IWRL6432,
+                constants.TARGET_DEVICE_xWRL6432,
             ],
         ),
     }),
+    'RF_DualStream_PointCloud_19K': deep_update_dict(deepcopy(template_model_description), {
+        'common': dict(
+            generic_model=False,
+            task_type=constants.TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,
+            task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
+            model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame. '
+        ),
+        'training': dict(
+            model_training_id='RF_DualStream_PointCloud_19K',  # Must match class name in models/!
+            model_name='RF_DualStream_PointCloud_19K',
+            quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
+            properties=[dict(type="group", dynamic=True, script="radarclassification.py",
+                            name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
+            target_devices=[
+                constants.TARGET_DEVICE_xWRL6432,
+            ],
+        ),
+    }),
+
 }
 
 enabled_models_list = [
@@ -1555,11 +1625,12 @@ enabled_models_list = [
     'CLS_13k_NPU',
     'CLS_40k_NPU',
     'CLS_20k_NPU', 'CLS_55k_NPU', 'ECG_55k_NPU',
+    'CLS_24k_NPU',
     # Application-specific models
     'ArcFault_model_200_t', 'ArcFault_model_300_t', 'ArcFault_model_700_t', 'ArcFault_model_1400_t',
     'MotorFault_model_1_t', 'MotorFault_model_2_t', 'MotorFault_model_3_t', 'PIRDetection_model_1_t',
-    'FanImbalance_model_1_t', 'FanImbalance_model_2_t', 'FanImbalance_model_3_t', 'Pose_and_Fall_model', 'ElectricalFault_model_40k_t',
-    'GearboxFault_model_1.2k_t', 'GearboxFault_model_1.5k_t', 'WiFiPresDet_4.7k_CDE', 'WiFiProxDet_6.8k_CDE'
+    'FanImbalance_model_1_t', 'FanImbalance_model_2_t', 'FanImbalance_model_3_t', 'ElectricalFault_model_40k_t',
+    'GearboxFault_model_1.2k_t', 'GearboxFault_model_1.5k_t', 'WiFiPresDet_4.7k_CDE', 'WiFiProxDet_6.8k_CDE', 'RF_MLP_3L_11K', 'RF_MLP_4L_19K', 'RF_DualStream_PointCloud_19K'
 ]
 
 

@@ -463,6 +463,8 @@ class SimpleCNN2D_BN(torch.nn.Module):
         return x
 
 class ProximityProtoEncoder(torch.nn.Module):
+    EMB_SHAPE = (1, 32)   # embedding shape per sample; FE_NN_OUT_SIZE is its product
+
     def __init__(self, config=None, input_features=(1, 1), variables=6):
         # Input from framework: (N, 6, 1, 1) after FE — standard NCHW with C=6.
         in_channels = variables
@@ -470,7 +472,7 @@ class ProximityProtoEncoder(torch.nn.Module):
             in_channels = config.get('variables', variables)
         super().__init__()
         hidden_dim = 64
-        emb_dim = 32
+        emb_dim = self.EMB_SHAPE[-1]
         self.bn0      = torch.nn.BatchNorm2d(in_channels)
         self.conv1    = torch.nn.Conv2d(in_channels, hidden_dim, kernel_size=(1, 1), bias=False)
         self.bn1      = torch.nn.BatchNorm2d(hidden_dim)
@@ -1184,5 +1186,6 @@ __all__ = [
     'SimpleCNN2D_BN',
     'CNN_TS_GEN_BASE_55K_NPU',
     'ProximityProtoEncoder',
+    'SimpleCNN2D_BN_ProtoEnc'
     # 'ProximityCNN'
 ]

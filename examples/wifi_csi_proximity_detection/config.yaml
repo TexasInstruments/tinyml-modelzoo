@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_classification
+  task_type: few_shot_timeseries_classification
   target_device: CC35X1
   run_name: '{date-time}/{model_name}'
 
@@ -15,14 +15,10 @@ dataset:
   test_draws: 300        # random support draws per k at test time (more = lower-variance accuracy, slower test)
 
 data_processing_feature_extraction:
-  # feature_extraction_name: WiFiCSI_128Input_L2Norm2DFFT_64x26Feature_1Frame_52Subcarriers
-  # # Downsample: 128 Hz -> 64 Hz  (factor = sampling_rate / new_sr = 128 / 64 = 2)
   data_proc_transforms:
     - SimpleWindow
-    - Downsample
   sampling_rate: 128          # native rate of the preprocessed files
-  new_sr: 64                  # target rate after decimation (Hz)
-  frame_size: 128             # samples per frame  (2 s × 64 Hz)
+  frame_size: 256             # samples per frame  (2 s × 128 Hz)
   stride_size: 1
 
   # L2_NORM_ROW   : L2-normalise each time step across the subcarriers
@@ -41,7 +37,7 @@ data_processing_feature_extraction:
     - MEAN_ABS_DIFF
 
   variables: 52               # 52 non-DC subcarriers (hw index 26 excluded by in preprocesssing)
-  feature_size_per_frame: 64  # FFT(128) → FFT_POS_HALF → 64 time-frequency bins
+  feature_size_per_frame: 6  # 5 scale invariant features - M_rho, M_rho2, M_gamma, M_gamma2, mean_roc, temporal_var
   num_frame_concat: 1         # single frame per sample; no temporal concatenation
   frame_skip: 1
   # min_bin: 0
@@ -54,13 +50,11 @@ data_processing_feature_extraction:
 
 training:
   model_name: WiFiProxDet_6.8k_CDE   # ProximityProtoEncoder, 6.8k params; outputs a 32-d embedding
-  dataset_loader: FewShotTSDatasetClassification   # selects the prototypical trainer and test script
-  model_config: ''
   batch_size: 32
   training_epochs: 10     # 10 epochs x 300 episodes = 3000 episodes, as in the standalone project
   # early_stopping: true
   # early_stopping_patience: 5
-  num_gpus: 0
+  num_gpus: 1
   learning_rate: 0.0001
   quantization: 2
   auto_quantization: False

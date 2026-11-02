@@ -1491,7 +1491,7 @@ _model_descriptions = {
     }),
     'WiFiProxDet_6.8k_CDE': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            task_type=constants.TASK_TYPE_FEW_SHOT_TS_CLASSIFICATION,
             generic_model=False,
             model_details='Prototypical encoder model for Wifi CSI proximity detection, 6.8k params',
         ),
@@ -1512,8 +1512,8 @@ _model_descriptions = {
                     constants.TARGET_DEVICE_MSPM0G5187,
                     constants.TARGET_DEVICE_MSPM33C32,
                 ],
-            properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
-                        dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+            properties=[dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
         ),
     }),
     'Pose_and_Fall_model': deep_update_dict(deepcopy(template_model_description), {

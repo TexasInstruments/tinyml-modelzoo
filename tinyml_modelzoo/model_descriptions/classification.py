@@ -1546,10 +1546,36 @@ _model_descriptions = {
         ),
         'training': dict(
             model_training_id='ProximityProtoEncoder',
-            dataset_loader='FewShotTSDatasetClassification',  # few-shot: needs setup/k_shot/q_query/n_episodes
+            dataset_loader='FewShotTSDatasetClassification',  # few-shot: uses k_shot, batch_size as q_query (n_episodes optional)
             model_name='WiFiProxDet_6.8k_CDE',
                 target_devices=[
                     #TODO: Shouldn't this be ONLY CC35X1
+                    constants.TARGET_DEVICE_CC2755,
+                    constants.TARGET_DEVICE_CC1312,
+                    constants.TARGET_DEVICE_CC1314,
+                    constants.TARGET_DEVICE_CC1352,
+                    constants.TARGET_DEVICE_CC1354,
+                    constants.TARGET_DEVICE_CC35X1,
+                    constants.TARGET_DEVICE_MSPM0G3507,
+                    constants.TARGET_DEVICE_MSPM0G3519,
+                    constants.TARGET_DEVICE_MSPM0G5187,
+                    constants.TARGET_DEVICE_MSPM33C32,
+                ],
+            properties=[dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+        ),
+    }),
+    'WiFiPresDet_4.7k_CDE_ProtoEnc': deep_update_dict(deepcopy(template_model_description), {
+        'common': dict(
+            task_type=constants.TASK_TYPE_FEW_SHOT_TS_CLASSIFICATION,
+            generic_model=False,
+            model_details='Simple CNN ProtoEncoder model for Wifi CSI occupancy detection, 4.7k params',
+        ),
+        'training': dict(
+            model_training_id='SimpleCNN2D_BN_ProtoEnc',
+            dataset_loader='FewShotTSDatasetClassification',
+            model_name='WiFiPresDet_4.7k_CDE_ProtoEnc',
+                target_devices=[
                     constants.TARGET_DEVICE_CC2755,
                     constants.TARGET_DEVICE_CC1312,
                     constants.TARGET_DEVICE_CC1314,

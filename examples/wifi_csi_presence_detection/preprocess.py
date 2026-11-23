@@ -7,8 +7,8 @@ from pathlib import Path
 # NOTE: You don't have to run this script again on the wifi_presence_detection_dsi dataset since it has already been preprocessed.
 # This script is provided as a reference for the user to understand how the dsi dataset was preprocessed prior to model training.
 
-IN_ROOT  = Path("/path/to/captured/csi/dataset")
-OUT_ROOT = Path("preprocessed_wifi_presence_detection")
+IN_ROOT  = Path("/home/tushxr16/tinyml-tensorlab/experiments/noise_in_2_4G_hampfel_SG_exploration/c1")
+OUT_ROOT = Path("/home/tushxr16/tinyml-tensorlab/experiments/noise_in_2_4G_hampfel_SG_exploration/wifi_presence_detection_2_4G_c1_amps")
 
 LABEL_TO_FOLDER = {0: "class_0_no_presence", 1: "class_1_presence"}
 FOLDER_TO_LABEL = {"no_presence": 0, "presence": 1}
@@ -19,6 +19,25 @@ DROP_COLS   = {"tx_mac", "rx_mac", "packet_no", "hw_seq"}
 
 CSI_USED_IDX = np.array(list(range(0, 26)) + list(range(27, 53)), dtype=int)
 N_SC         = len(CSI_USED_IDX)  # 52
+
+HAMPEL_WINDOW    = 5
+HAMPEL_THRESHOLD = 4.0
+
+
+def hampel_filter(data, window_size=HAMPEL_WINDOW, threshold=HAMPEL_THRESHOLD):
+    """Replace points deviating > threshold * MAD from the window median with the median."""
+    if len(data) < window_size:
+        return data.copy()
+
+    filtered = data.copy()
+    half = window_size // 2
+    for i in range(len(data)):
+        window = data[max(0, i - half):min(len(data), i + half + 1)]
+        med = np.median(window)
+        mad = np.median(np.abs(window - med))
+        if mad > 0 and np.abs(data[i] - med) > threshold * mad:
+            filtered[i] = med
+    return filtered
 
 
 def interpolate_to_grid(tw, Xw_cplx, fs, win_sec):
@@ -37,6 +56,9 @@ def interpolate_to_grid(tw, Xw_cplx, fs, win_sec):
             idx  = np.arange(T)
             good = ~bad
             Xm[:, s] = np.interp(idx, idx[good], Xm[good, s]) if good.any() else 0.0
+
+    for s in range(S):
+        Xm[:, s] = hampel_filter(Xm[:, s])
 
     N  = int(round(win_sec * fs))
     tq = tw[0] + np.arange(N) / fs
@@ -101,7 +123,7 @@ def main():
     for class_dir in sorted((IN_ROOT / "classes").iterdir()):
         if not class_dir.is_dir() or class_dir.name not in FOLDER_TO_LABEL:
             continue
-        for p in sorted(class_dir.glob("*.csv")):
+        for p in sorted((class_dir/"csi").glob("*.csv")):
             csv_files.append((p, class_dir.name))
     print(f"Found {len(csv_files)} CSV files\n")
 

@@ -5,28 +5,25 @@ Reads each session from Dataset_raw, computes the interpolated L2-normalised
 amplitude grid (256 x 52) per window, and saves each window as a .npy file
 in the class-folder layout expected by GenericTSDataset / ProtoEpisodeDataset:
 
-  preprocessed_data_modelmaker/
-    classes/
+  preprocessed_data_modelmaker_normalized/
+    classes/                          <- shared by all setups
       class_0_empty/    {session}_{sample_id}.csv   <- (256, 52) float32
       class_1_near/
       class_2_far/
-    annotations/
-      file_list.txt
-      f1tof2/
+    f1tof2/                           <- one dataset per setup: train on F1000, test on F2000
+      classes -> ../classes
+      annotations/
         instances_train_list.txt
         instances_val_list.txt
         instances_test_list.txt
-      f2tof1/
-        instances_train_list.txt
-        instances_val_list.txt
-        instances_test_list.txt
+    f2tof1/                           <- train on F2000, test on F1000 (same layout)
 
 Feature extraction (adj-channel stats, ZSCORE etc.) is handled downstream by
 the modelmaker feat_ext_transform pipeline.  No normalization is applied here.
 
 Config to use this data:
     dataset:
-      input_data_path: /path/to/preprocessed_data_modelmaker
+      input_data_path: /path/to/preprocessed_data_modelmaker_normalized/f1tof2   # or f2tof1
 
     data_processing_feature_extraction:
       data_proc_transforms:
@@ -67,7 +64,7 @@ SETUPS = {
     'f2tof1': {'source': 'F2000', 'target': 'F1000'},
 }
 
-OUT_ROOT = Path('preprocessed_data_modelmaker')
+OUT_ROOT = Path('preprocessed_data_modelmaker_normalized_f1tof2')
 
 
 def get_domain(session):
@@ -77,9 +74,12 @@ def get_domain(session):
 def main():
     for label, name in CLASS_NAMES.items():
         (OUT_ROOT / 'classes' / f'class_{label}_{name}').mkdir(parents=True, exist_ok=True)
-    (OUT_ROOT / 'annotations').mkdir(parents=True, exist_ok=True)
+    # one independent dataset folder per setup (classes/ + annotations/); classes/ is shared through a symlink
     for setup in SETUPS:
-        (OUT_ROOT / 'annotations' / setup).mkdir(parents=True, exist_ok=True)
+        (OUT_ROOT / setup / 'annotations').mkdir(parents=True, exist_ok=True)
+        link = OUT_ROOT / setup / 'classes'
+        if not link.is_symlink():
+            link.symlink_to(Path('..') / 'classes', target_is_directory=True)
 
     records = []
     missing = 0
@@ -119,9 +119,6 @@ def main():
     df = pd.DataFrame(records)
     print(f'\nTotal: {len(df)} windows written, {missing} missing')
 
-    (OUT_ROOT / 'annotations' / 'file_list.txt').write_text(
-        '\n'.join(df['rel_path'].tolist()) + '\n')
-
     rng = np.random.default_rng(SPLIT_SEED)
 
     for setup, spec in SETUPS.items():
@@ -140,7 +137,7 @@ def main():
             val_paths   += df.loc[idx[:n_val],  'rel_path'].tolist()
             train_paths += df.loc[idx[n_val:],  'rel_path'].tolist()
 
-        setup_dir = OUT_ROOT / 'annotations' / setup
+        setup_dir = OUT_ROOT / setup / 'annotations'
         (setup_dir / 'instances_train_list.txt').write_text('\n'.join(train_paths) + '\n')
         (setup_dir / 'instances_val_list.txt').write_text('\n'.join(val_paths)     + '\n')
         (setup_dir / 'instances_test_list.txt').write_text('\n'.join(test_paths)   + '\n')

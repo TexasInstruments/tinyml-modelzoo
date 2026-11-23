@@ -104,7 +104,7 @@ def _mean_cov(X, lag=1):
 def compute_features(csi_path):
     # Compute all 6 features for one window and return as a dict
     timestamps, amplitudes = unpack_amplitudes(csi_path)
-    X = interpolate_to_grid(timestamps, amplitudes)
+    X = interpolate_to_grid(timestamps, l2_normalize(amplitudes))
     return X
     # return {
     #     'M_rho':        float(_adjacent_corrs(X, lag=1).mean()),

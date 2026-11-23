@@ -3,20 +3,19 @@ Reads each session from ../Dataset_raw, computes the 6 scale-invariant grid feat
 per window, and saves them in a class-folder layout that mirrors pir_detection_dsk_v3:
 
   preprocessed_data/
-    classes/
+    classes/                          <- shared by all setups
       class_0_empty/    {session}_{sample_id}.csv  <- 1 row, 6 feature columns
       class_1_near/
       class_2_far/
-    annotations/
-      file_list.txt
-      f1tof2/                         <- train on F1000, test on F2000
+    f1tof2/                           <- one dataset per setup: train on F1000, test on F2000
+      classes -> ../classes
+      annotations/
         instances_train_list.txt
         instances_val_list.txt
         instances_test_list.txt
-      f2tof1/                         <- train on F2000, test on F1000
-        instances_train_list.txt
-        instances_val_list.txt
-        instances_test_list.txt
+    f2tof1/                           <- train on F2000, test on F1000 (same layout)
+
+Point dataset.input_data_path at preprocessed_data/f1tof2 or preprocessed_data/f2tof1.
 
 Each CSV has exactly one data row with the 6 features:
   M_rho, M_gamma, M_rho_k2, M_gamma_k2, temporal_var, mean_roc
@@ -60,9 +59,12 @@ def main():
     # Create output folders
     for label, name in CLASS_NAMES.items():
         (OUT_ROOT / 'classes' / f'class_{label}_{name}').mkdir(parents=True, exist_ok=True)
-    (OUT_ROOT / 'annotations').mkdir(parents=True, exist_ok=True)
+    # one independent dataset folder per setup (classes/ + annotations/); classes/ is shared through a symlink
     for setup in SETUPS:
-        (OUT_ROOT / 'annotations' / setup).mkdir(parents=True, exist_ok=True)
+        (OUT_ROOT / setup / 'annotations').mkdir(parents=True, exist_ok=True)
+        link = OUT_ROOT / setup / 'classes'
+        if not link.is_symlink():
+            link.symlink_to(Path('..') / 'classes', target_is_directory=True)
 
     # Process every window across all sessions
     records = []
@@ -101,11 +103,7 @@ def main():
     df = pd.DataFrame(records)
     print(f'\nTotal: {len(df)} windows written, {missing} missing')
 
-    # Write file_list.txt
-    (OUT_ROOT / 'annotations' / 'file_list.txt').write_text(
-        '\n'.join(df['rel_path'].tolist()) + '\n')
-
-    # Write per-setup split annotation lists
+    # Write the split annotation lists of every setup (its own dataset folder)
     rng = np.random.default_rng(SPLIT_SEED)
 
     for setup, spec in SETUPS.items():
@@ -124,7 +122,7 @@ def main():
             val_paths   += df.loc[idx[:n_val],  'rel_path'].tolist()
             train_paths += df.loc[idx[n_val:], 'rel_path'].tolist()
 
-        setup_dir = OUT_ROOT / 'annotations' / setup
+        setup_dir = OUT_ROOT / setup / 'annotations'
         (setup_dir / 'instances_train_list.txt').write_text('\n'.join(train_paths) + '\n')
         (setup_dir / 'instances_val_list.txt').write_text('\n'.join(val_paths)     + '\n')
         (setup_dir / 'instances_test_list.txt').write_text('\n'.join(test_paths)   + '\n')

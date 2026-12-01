@@ -2,7 +2,7 @@
 Model Zoo Reference
 ===================
 
-Models available in Tiny ML ModelZoo 1.6.0. The tables were generated from the model descriptions in the
+Models available in Tiny ML ModelZoo 1.7.0. The tables were generated from the model descriptions in the
 source (only models listed in each ``enabled_models_list``), so they match what ``model_name`` accepts in a
 config YAML. Set ``training.model_name`` to one of the names below.
 
@@ -469,7 +469,7 @@ Model counts
    * - Total
      - 85
 
-The total is the number of entries in the enabled model lists of the 1.6.0 source: 85.
+The total is the number of entries in the enabled model lists of the 1.7.0 source: 85.
 
 See also :doc:`/BRING_YOUR_OWN_MODEL` to add your own model, and :doc:`config_reference` for the
 ``training`` section keys.

@@ -55,7 +55,7 @@ tinyml-modelzoo/
    no need to clone anything else.
 3. (or) if you want to directly use this as a Python package and plan to make no model additions/changes, you might as well install the python package directly:
     ```commandline
-    pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_modelzoo-1.6.0-py3-none-any.whl
+    pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_modelzoo-1.7.0-py3-none-any.whl
     ```
 
 ### Running an Example
@@ -250,7 +250,7 @@ purpose-built config for that specific use case.
 
 ## Available Models
 
-**85 models** are enabled in 1.6.0:
+**85 models** are enabled in 1.7.0:
 
 | Task | Models |
 |------|--------|
@@ -449,6 +449,24 @@ These categories can look similar from a distance, so here's how to tell them ap
 
 
 
+- [2026-Dec] Release version 1.7.0 of the software
+  <details>
+
+  - Compiler toolchains: C29 CGT updated to `ti-cgt-c29_2.2.2.LTS` and C2000 CGT to `ti-cgt-c2000_25.11.1.LTS`
+  - ModelZoo:
+    - Added a getting-started guide for the TinyML agent skill (beta) in TI CCStudio / VS Code
+    - Documentation refresh (devices, features, on-device training, radar classification); added `LICENSE`
+  - ModelMaker:
+    - Added custom data preparation for time-series tasks (`dataset.custom_data_prep_script`)
+    - `get_set_go` is imported lazily, removing the `runpy` warning for `python -m tinyml_modelmaker.run_tinyml_modelmaker`
+  - TinyVerse:
+    - Multi-GPU (DDP) fixes for export, quantization/QAT, float-metric hand-off and file-level summary
+    - Automatic CPU thread-count tuning for training; `input_names` support in `export_model` and a fixed radar ONNX input node name
+    - Sanity check for validation set size leaving a final batch of one; data loading workers default to 0 on macOS
+  - ModelOptimization: auto-quantization Hessian calculation limited to 8 threads for speed
+  - MLBackend: new `uv`-based desktop installer (Linux/macOS/Windows) and direct-URL TI wheel dependencies
+
+  </details>
 - [2026-Oct] Release version 1.6.0 of the software
   <details>
 
@@ -642,7 +660,7 @@ These categories can look similar from a distance, so here's how to tell them ap
 ## Additional Resources
 
 - [User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/index.html) - install methods (pip install or clone), the full examples and applications list, and a section-by-section YAML config reference
-- **Full User Guide (Sphinx)** - the 1.6.0 user guide source lives in [docs/](docs/index.rst): installation (wheel or clone), task types, bring-your-own-data, devices, every example, features, deployment, troubleshooting and a config reference. Build it with `pip install -r docs/requirements.txt && make -C docs html`, then open `docs/_build/html/index.html`.
+- **Full User Guide (Sphinx)** - the 1.7.0 user guide source lives in [docs/](docs/index.rst): installation (wheel or clone), task types, bring-your-own-data, devices, every example, features, deployment, troubleshooting and a config reference. Build it with `pip install -r docs/requirements.txt && make -C docs html`, then open `docs/_build/html/index.html`.
 - [Config YAML Guide](docs/CONFIG_YAML_GUIDE.md) - How to create and adapt an example config YAML: section-by-section skeleton, feature extraction options and useful knobs
 - [Bring Your Own Model (BYOM) Guide](docs/BRING_YOUR_OWN_MODEL.md) - Add your own model to the ModelZoo, train it on an example, and design it for NPU acceleration
 - [Deploying to an SDK Example](docs/DEPLOYING_TO_SDK_EXAMPLE.md) - Copy a run's compiled model, feature-extraction config and golden vectors into an SDK example, then verify on the device

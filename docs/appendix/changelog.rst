@@ -4,10 +4,49 @@ Changelog
 
 Version history and release notes for Tiny ML ModelZoo (until 1.4.0 published as Tiny ML Tensorlab).
 
+Version 1.7.0
+-------------
+
+*Current Release (2026-Dec)*
+
+**Compiler toolchains:**
+
+* C29 code generation tools updated to ``ti-cgt-c29_2.2.2.LTS`` (was 2.2.1) and C2000 tools to ``ti-cgt-c2000_25.11.1.LTS`` (the vision module was on 25.11.0). The ``setup_f29clang_tools.sh`` installer scripts in ModelMaker and MLBackend download the 2.2.2 installer.
+
+**ModelZoo:**
+
+* New getting-started guide :doc:`/getting_started/ti-ccstudio-tinyml-workflow` for the TinyML agent skill (beta), which takes you from a dataset to a model flashed on a device inside TI CCStudio or VS Code
+* Documentation refresh across devices, features, on-device training, radar classification and the integer on-device training guide; the radar posture and fall detection example page was rewritten
+* ``LICENSE`` file added and packaging metadata moved to an SPDX license expression (``BSD-3-Clause``, requires ``setuptools>=77``)
+
+**ModelMaker:**
+
+* Custom data preparation for time-series tasks: set ``dataset.custom_data_prep_script`` to a Python script defining ``main(dataset_dir)`` and it runs inside the training flow, with its log output shown in a separate section. Relative paths resolve against the config file directory.
+* ``tinyml_modelmaker.get_set_go`` is now imported lazily, which removes the ``runpy`` RuntimeWarning when running ``python -m tinyml_modelmaker.run_tinyml_modelmaker``
+
+**TinyVerse:**
+
+* Multi-GPU (DistributedDataParallel) training fixes: the DDP wrapper is removed before ONNX export and before FX quantization and restored for QAT, the best float metric is saved to ``float_best_metric.json`` so the QAT stage can read it from a fresh process, directory creation is race-free, and the file-level classification summary is skipped (with a warning) when the validation set is sharded
+* CPU training picks the fastest torch thread count automatically before the float and QAT stages (skipped on GPU or when ``OMP_NUM_THREADS`` is set)
+* ``export_model`` accepts ``input_names``; radar ONNX models now use a fixed input node name that matches the firmware code
+* Sanity check added for a validation set size that leaves a final batch of one sample
+* Data loading workers default to 0 on macOS (was 16 or 8), as already done on Windows
+
+**ModelOptimization:**
+
+* Auto-quantization (Hessian sensitivity) is limited to 8 torch threads, which speeds up the calculation, and the previous thread count is restored afterwards
+* README and ``LICENSE`` added for the torchmodelopt package
+
+**MLBackend:**
+
+* New desktop installer based on a ``uv``-provisioned Python 3.10 venv and an offline wheelhouse, with Linux, macOS and Windows packaging scripts and a build guide (``installer/``, ``docs/how-to/installer-build.md``)
+* TI wheel dependencies are declared as direct URLs in ``setup.py`` because ``uv`` rejects transitive URL dependencies
+* ``run.py`` no longer forces ``quantization`` to 0 when it is not supplied
+
 Version 1.6.0
 -------------
 
-*Current Release (2026-Oct)*
+*Released 2026-Oct*
 
 **Radar:**
 

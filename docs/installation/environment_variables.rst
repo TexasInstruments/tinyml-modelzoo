@@ -30,7 +30,7 @@ ModelMaker uses ``<TOOLS_PATH>/<default folder name>``.
      - ``$TOOLS_PATH/ti-cgt-c2000_25.11.1.LTS``
      - TI C2000 CGT (``bin/cl2000``) for F28x devices
    * - ``CG_TOOL_ROOT``
-     - ``$TOOLS_PATH/ti-cgt-c29_2.2.1.LTS``
+     - ``$TOOLS_PATH/ti-cgt-c29_2.2.2.LTS``
      - TI C29 Clang (``bin/c29clang``) for F29x devices
    * - ``ARM_LLVM_CGT_PATH``
      - ``$TOOLS_PATH/ti-cgt-armllvm_5.1.1.LTS``
@@ -77,7 +77,7 @@ Setting Variables
 
          export TOOLS_PATH=$HOME/ti
          export C2000_CG_ROOT=$HOME/ti/ti-cgt-c2000_25.11.1.LTS
-         export CG_TOOL_ROOT=$HOME/ti/ti-cgt-c29_2.2.1.LTS
+         export CG_TOOL_ROOT=$HOME/ti/ti-cgt-c29_2.2.2.LTS
          export ARM_LLVM_CGT_PATH=$HOME/ti/ti-cgt-armllvm_5.1.1.LTS
 
    .. tab:: Windows (PowerShell)

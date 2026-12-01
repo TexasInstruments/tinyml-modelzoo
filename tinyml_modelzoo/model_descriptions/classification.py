@@ -1506,7 +1506,7 @@ _model_descriptions = {
     }),
     'WiFiPresDet_4.7k_CDE': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            task_type=constants.TASK_TYPE_WIFI_CSI_PRESENCE_DETECTION,
             generic_model=False,
             model_details='Simple CNN model for Wifi CSI occupancy detection, 4.7k params',
         ),
@@ -1516,8 +1516,8 @@ _model_descriptions = {
                 target_devices=[
                     constants.TARGET_DEVICE_CC35X1,
                 ],
-            properties=[dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
-                        dict(type="group", dynamic=True, script="generictimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+            properties=[dict(type="group", dynamic=True, script="wifipresencedetection.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="wifipresencedetection.py", name="train_group", label="Training Parameters", default=[])]
         ),
     }),
     'RF_MLP_3L_11K': deep_update_dict(deepcopy(template_model_description), {
@@ -1540,19 +1540,20 @@ _model_descriptions = {
     }),
     'WiFiProxDet_6.8k_CDE': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_FEW_SHOT_TS_CLASSIFICATION,
+            task_type=constants.TASK_TYPE_WIFI_CSI_PROXIMITY_DETECTION,
+            task_category=constants.TASK_CATEGORY_TS_CLASSIFICATION_FEW_SHOT,
             generic_model=False,
             model_details='Prototypical encoder model for Wifi CSI proximity detection, 6.8k params',
         ),
         'training': dict(
             model_training_id='ProximityProtoEncoder',
-            dataset_loader='FewShotTSDatasetClassification',  # few-shot: uses k_shot, batch_size as q_query (n_episodes optional)
+            dataset_loader='GenericTSClassificationFewShot',  # few-shot: uses k_shot, batch_size as q_query (n_episodes optional)
             model_name='WiFiProxDet_6.8k_CDE',
                 target_devices=[
                     constants.TARGET_DEVICE_CC35X1
                 ],
-            properties=[dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
-                        dict(type="group", dynamic=True, script="fewshottimeseriesclassification.py", name="train_group", label="Training Parameters", default=[])]
+            properties=[dict(type="group", dynamic=True, script="wifiproximitydetection.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="wifiproximitydetection.py", name="train_group", label="Training Parameters", default=[])]
         ),
     }),
     'RF_MLP_4L_19K': deep_update_dict(deepcopy(template_model_description), {

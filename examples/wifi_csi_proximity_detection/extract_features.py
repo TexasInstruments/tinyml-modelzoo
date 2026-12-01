@@ -105,15 +105,15 @@ def compute_features(csi_path):
     # Compute all 6 features for one window and return as a dict
     timestamps, amplitudes = unpack_amplitudes(csi_path)
     X = interpolate_to_grid(timestamps, l2_normalize(amplitudes))
-    return X
-    # return {
-    #     'M_rho':        float(_adjacent_corrs(X, lag=1).mean()),
-    #     'M_gamma':      _mean_cov(X, lag=1),
-    #     'M_rho_k2':     float(_adjacent_corrs(X, lag=2).mean()),
-    #     'M_gamma_k2':   _mean_cov(X, lag=2),
-    #     'temporal_var': float(X.var(axis=0).mean()),
-    #     'mean_roc':     float(np.abs(np.diff(X, axis=0)).mean()),
-    # }
+    # return X
+    return {
+        'M_rho':        float(_adjacent_corrs(X, lag=1).mean()),
+        'M_gamma':      _mean_cov(X, lag=1),
+        'M_rho_k2':     float(_adjacent_corrs(X, lag=2).mean()),
+        'M_gamma_k2':   _mean_cov(X, lag=2),
+        'temporal_var': float(X.var(axis=0).mean()),
+        'mean_roc':     float(np.abs(np.diff(X, axis=0)).mean()),
+    }
 
 
 def csi_path_for(sample_id, session):

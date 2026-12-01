@@ -36,7 +36,7 @@ Two dataset packages are provided for this example. Both contain CSI recordings 
 
 ### wifi_presence_detection_dsi.zip
 
-Compact in-house dataset and the default for the example `config.yaml` (`input_data_path` is set to `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi.zip`, so it is downloaded automatically). Already preprocessed — no preprocessing required.
+Compact in-house dataset and the default for the example `config_5ghz.yaml` (`input_data_path` is set to `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi.zip`, so it is downloaded automatically). Already preprocessed — no preprocessing required.
 
 **Hardware:**
 - Receiver: CC35X1 LP with XDS110 Debugger
@@ -51,7 +51,7 @@ Compact in-house dataset and the default for the example `config.yaml` (`input_d
 
 ### wifi_presence_detection_dsd.zip
 
-Larger, more diverse dataset intended for robust model evaluation. Requires running `preprocess_dsd.py` before training — update `IN_ROOT` and `OUT_ROOT` in the script, run it, then point `input_data_path` in `config.yaml` to the output directory.
+Larger, more diverse dataset intended for robust model evaluation. Already preprocessed — no need to run `preprocess_dsd.py` on it (see [Preprocessing](#preprocessing)).
 
 - 2GB+ compressed; over 6.4 million data points
 - Captured across 8 recording days
@@ -87,7 +87,7 @@ evenly among `presence`, and `no_presence` classes. Maintains dataset diversity 
 5. Resamples each session to a uniform grid at 128 Hz via linear interpolation
 6. Writes output CSVs with 52 subcarrier magnitude columns
 
-**Note:** The provided `wifi_presence_detection_dsi/` dataset is already preprocessed and ready to use — no need to run  `preprocess.py` on it again.
+**Note:** The provided `wifi_presence_detection_dsi/` dataset is already preprocessed and ready to use — no need to run `preprocess.py` on it again.
 
 **DSD dataset — `preprocess_dsd.py`:**
 
@@ -100,6 +100,10 @@ evenly among `presence`, and `no_presence` classes. Maintains dataset diversity 
    - **Test:** 2025-12-20, 2026-01-23
    - **Val:** 20% of train pool via `GroupShuffleSplit` (grouped by date)
 6. Writes output CSVs, file lists (`instances_train_list.txt`, `instances_val_list.txt`, `instances_test_list.txt`), and `metadata.csv`
+
+**Note:** The provided `wifi_presence_detection_dsd` datasets (including the `_2000` and `_4400` subsets) are already preprocessed with `preprocess_dsd.py` — no need to run it again.
+
+**Why you don't need to run these scripts:** `preprocess.py` and `preprocess_dsd.py` are provided for information only, to show how the datasets supplied with this example were prepared. In essence they interpolate the CSI onto a uniform 128 Hz grid and extract the amplitude (magnitude) of each subcarrier. The same interpolation and amplitude extraction is now done on the embedded side during data capture in the SimpleLink Edge AI example, so data you capture yourself does not need to be preprocessed with these scripts either.
 
 ## Feature Extraction Pipeline
 
@@ -166,11 +170,10 @@ The numbers below are from an earlier release and were not re-measured with the 
 
 NOTE: Running the config YAML handles everything including feature extraction, training, quantization, and compilation.
 
-1. **Preprocessing (one-time):**
-   - Only needed if you start from raw data; the default config downloads the already preprocessed DSI dataset.
-   - DSI raw data: `python preprocess.py` (update `IN_ROOT` and `OUT_ROOT` in the script)
-   - DSD raw data: `python preprocess_dsd.py` (update `IN_ROOT` and `OUT_ROOT` in the script)
-   - To use your own preprocessed data, set `input_data_path` in `config.yaml` to the preprocessed output directory
+1. **Preprocessing (not required):**
+   - The DSI and DSD datasets provided with this example are already preprocessed, and the default config downloads the preprocessed DSI dataset. `preprocess.py` and `preprocess_dsd.py` are included only as a reference for how they were prepared.
+   - Data captured with the SimpleLink Edge AI example is already interpolated and amplitude-extracted on the embedded side, so it needs no preprocessing either.
+   - To use your own data, set `input_data_path` in `config_5ghz.yaml` to its directory
 
 2. **Training:**
    - Use TI Edge AI Studio (GUI) or tinyml-modelzoo (CLI)
@@ -191,12 +194,12 @@ After completing the repository setup, run the following command from the `tinym
 
 **Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config.yaml
+.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config_5ghz.yaml
 ```
 
 **Linux:**
 ```bash
-./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config.yaml
+./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config_5ghz.yaml
 ```
 
 ## References

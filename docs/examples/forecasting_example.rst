@@ -9,7 +9,7 @@ that matter for them. Each example has its own page with the full configuration.
 Forecasting Examples in 1.5.0
 -----------------------------
 
-All use ``task_type: generic_timeseries_forecasting`` and are run from the ``tinyml-modelzoo`` folder with
+All use ``application_type: generic_timeseries_forecasting`` and are run from the ``tinyml-modelzoo`` folder with
 ``./run_tinyml_modelzoo.sh examples/<folder>/<config>.yaml`` (Windows: see :doc:`/getting_started/running_examples`).
 
 .. list-table::

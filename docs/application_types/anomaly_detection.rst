@@ -318,10 +318,10 @@ Configuration
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``generic_timeseries_anomalydetection``
    * - ``target_module``
-     - ``timeseries`` (inferred from ``task_type``)
+     - ``timeseries`` (inferred from ``application_type``)
    * - Data folder
      - ``classes/`` with ``Normal/`` and ``Anomaly/`` subfolders
    * - Early stopping
@@ -334,7 +334,7 @@ This is ``examples/generic_timeseries_anomalydetection/config_NPU.yaml``, which 
 
    common:
      target_module: 'timeseries'
-     task_type: 'generic_timeseries_anomalydetection'
+     application_type: 'generic_timeseries_anomalydetection'
      target_device: 'F28P55'
 
    dataset:
@@ -897,7 +897,7 @@ Example: Motor Bearing Anomaly
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_anomalydetection'
+     application_type: 'generic_timeseries_anomalydetection'
      target_device: 'F28P55'
 
    dataset:

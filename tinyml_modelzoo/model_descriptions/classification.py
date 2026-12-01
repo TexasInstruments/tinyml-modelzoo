@@ -45,7 +45,7 @@ template_gui_model_properties = []
 template_model_description = dict(
     common=dict(
         task_category=constants.TASK_CATEGORY_TS_CLASSIFICATION,
-        task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+        application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
         generic_model=True,
         model_details='',
     ),
@@ -57,7 +57,7 @@ template_model_description = dict(
         model_name='',
         learning_rate=2e-3,
         model_spec=None,
-        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION],
+        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION],
         target_devices=[],
         training_devices={constants.TRAINING_DEVICE_CPU: True, constants.TRAINING_DEVICE_CUDA: True, constants.TRAINING_DEVICE_MPS: True,},
     ),
@@ -314,7 +314,7 @@ _model_descriptions = {
     }),
     'CLS_1.2k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~1.2K params.\nCompact 3-layer CNN with expanding channels (4->8->12->16).\nOptimized for TI NPU acceleration',
         ),
@@ -356,7 +356,7 @@ _model_descriptions = {
     }),
     'CLS_1.5k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~1.5K params.\n4-layer CNN with expansion-contraction-expansion pattern (12->12->8->16).\nOptimized for TI NPU acceleration',
         ),
@@ -398,7 +398,7 @@ _model_descriptions = {
     }),
     'CLS_1.9k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~1.9K params.\n4-layer CNN with constant-width Conv3x1 (16->16->16).\nOptimized for TI NPU acceleration.',
         ),
@@ -481,7 +481,7 @@ _model_descriptions = {
     }),
     'CLS_2.8k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~2.8K params.\n5-layer CNN with gradual expansion (8->8->12->12->16) + 2 FC layers.\nOptimized for TI NPU acceleration.',
         ),
@@ -523,7 +523,7 @@ _model_descriptions = {
     }),
     'CLS_3.1k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~3.1K params.\n4-layer CNN with steady expansion (8->16->20->24).\nOptimized for TI NPU acceleration',
         ),
@@ -565,7 +565,7 @@ _model_descriptions = {
     }),
     'CLS_3.9k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~3.9K params.\n4-layer CNN with aggressive expansion and contraction (8->28->20->20).\nOptimized for TI NPU acceleration',
         ),
@@ -648,7 +648,7 @@ _model_descriptions = {
     }),
     'CLS_4.2k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~4.2K params.\n3-layer CNN (12->24->28) + 3 FC layers (28->20->16). No MaxPool.\nOptimized for TI NPU acceleration',
         ),
@@ -690,7 +690,7 @@ _model_descriptions = {
     }),
     'CLS_5k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~5K params.\n4-layer CNN with expansion (12->16->24->32).\nOptimized for TI NPU acceleration',
         ),
@@ -895,7 +895,7 @@ _model_descriptions = {
     }),
     'CLS_40k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='Electrical Fault Classification Model with ~40k params.\n3 Conv layers (16->40->68) + 3 FC layers.\nOptimized for TI NPU acceleration',
         ),
@@ -977,7 +977,7 @@ _model_descriptions = {
     }),
     'ECG_55k_NPU': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_ECG_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_ECG_CLASSIFICATION,
             generic_model=False,
             model_details='NPU-Optimized Classification Model with ~55k params.\n12 Conv+BatchNorm+Relu layers + MaxPool + Linear Layer.\nLarge kernels decomposed into smaller compliant kernels. Optimized for TI NPU acceleration.',
             # help_url="file://docs/NPU_CONFIGURATION_GUIDELINES.md"
@@ -1005,7 +1005,7 @@ _model_descriptions = {
     }),
     'ArcFault_model_1400_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_ARC_FAULT,
+            application_type=constants.APPLICATION_TYPE_ARC_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 1400+ params.\nMost accurate model, use for complex data scenarios.',
             help_url="file://models/ArcFault_model_1400_t/ArcFault_model_1400_t.md"
@@ -1015,7 +1015,7 @@ _model_descriptions = {
             model_name='ArcFault_model_1400_t',
             learning_rate=0.04,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_af_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_ARC_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_ARC_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1042,7 +1042,7 @@ _model_descriptions = {
     }),
     'ArcFault_model_700_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_ARC_FAULT,
+            application_type=constants.APPLICATION_TYPE_ARC_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 700+ params.\nLarge model, sweet spot between inference speed & memory occupied.',
             help_url="file://models/ArcFault_model_700_t/ArcFault_model_700_t.md"
@@ -1052,7 +1052,7 @@ _model_descriptions = {
             model_name='ArcFault_model_700_t',
             learning_rate=0.04,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_af_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_ARC_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_ARC_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1080,7 +1080,7 @@ _model_descriptions = {
     }),
     'ArcFault_model_300_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_ARC_FAULT,
+            application_type=constants.APPLICATION_TYPE_ARC_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 300+ params. Faster than the 700 & 1400 variant, but also handles less complex data.',
             help_url="file://models/ArcFault_model_300_t/ArcFault_model_300_t.md"
@@ -1090,7 +1090,7 @@ _model_descriptions = {
             model_name='ArcFault_model_300_t',
             learning_rate=0.04,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_af_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_ARC_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_ARC_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1117,7 +1117,7 @@ _model_descriptions = {
     }),
     'ArcFault_model_200_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_ARC_FAULT,
+            application_type=constants.APPLICATION_TYPE_ARC_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 200+ params.\nSimplest, smallest & fastest model.',
             help_url="file://models/ArcFault_model_200_t/ArcFault_model_200_t.md"
@@ -1127,7 +1127,7 @@ _model_descriptions = {
             model_name='ArcFault_model_200_t',
             learning_rate=0.04,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_af_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_ARC_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_ARC_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1154,7 +1154,7 @@ _model_descriptions = {
     }),
     'MotorFault_model_1_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_MOTOR_FAULT,
+            application_type=constants.APPLICATION_TYPE_MOTOR_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with ~0.6k params.\nSimplest model.',
             help_url="file://models/MotorFault_model_1_t/MotorFault_model_1_t.md"
@@ -1164,7 +1164,7 @@ _model_descriptions = {
             model_name='MotorFault_model_1_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_1l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_MOTOR_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_MOTOR_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1199,7 +1199,7 @@ _model_descriptions = {
     }),
     'MotorFault_model_2_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_MOTOR_FAULT,
+            application_type=constants.APPLICATION_TYPE_MOTOR_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 3k params.\nBest & largest of the 3 models, hardest to train.',
             help_url="file://models/MotorFault_model_2_t/MotorFault_model_2_t.md"
@@ -1209,7 +1209,7 @@ _model_descriptions = {
             model_name='MotorFault_model_2_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_2l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_MOTOR_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_MOTOR_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1244,7 +1244,7 @@ _model_descriptions = {
     }),
     'MotorFault_model_3_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_MOTOR_FAULT,
+            application_type=constants.APPLICATION_TYPE_MOTOR_FAULT,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 1k params.\nMiddle of the 3 CNN based models.',
             help_url="file://models/MotorFault_model_3_t/MotorFault_model_3_t.md"
@@ -1254,7 +1254,7 @@ _model_descriptions = {
             model_name='MotorFault_model_3_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_MOTOR_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_MOTOR_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1289,7 +1289,7 @@ _model_descriptions = {
     }),
     'FanImbalance_model_1_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_BLOWER_IMBALANCE,
+            application_type=constants.APPLICATION_TYPE_BLOWER_IMBALANCE,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with ~0.6k params.\nSimplest model.',
         ),
@@ -1298,7 +1298,7 @@ _model_descriptions = {
             model_name='FanImbalance_model_1_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_1l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_BLOWER_IMBALANCE],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_BLOWER_IMBALANCE],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1323,7 +1323,7 @@ _model_descriptions = {
     }),
     'FanImbalance_model_2_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_BLOWER_IMBALANCE,
+            application_type=constants.APPLICATION_TYPE_BLOWER_IMBALANCE,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 3k params.\nBest & largest of the 3 models, hardest to train.',
         ),
@@ -1332,7 +1332,7 @@ _model_descriptions = {
             model_name='FanImbalance_model_2_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_2l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_BLOWER_IMBALANCE],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_BLOWER_IMBALANCE],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1357,7 +1357,7 @@ _model_descriptions = {
     }),
     'FanImbalance_model_3_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_BLOWER_IMBALANCE,
+            application_type=constants.APPLICATION_TYPE_BLOWER_IMBALANCE,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 1k params.\nMiddle of the 3 CNN based models.',
         ),
@@ -1366,7 +1366,7 @@ _model_descriptions = {
             model_name='FanImbalance_model_3_t',
             learning_rate=0.01,
             model_spec=os.path.join(repo_parent_path, 'tinyml-mlbackend', 'tinyml_proprietary_models', 'cnn_mf_3l.py'),
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_BLOWER_IMBALANCE],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_BLOWER_IMBALANCE],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1396,7 +1396,7 @@ _model_descriptions = {
             model_name='NAS',
             learning_rate=0.01,
             model_spec='',
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_MOTOR_FAULT],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_MOTOR_FAULT],
             target_devices=[
                 constants.TARGET_DEVICE_F280013,
                 constants.TARGET_DEVICE_F2807x,
@@ -1423,7 +1423,7 @@ _model_descriptions = {
     }),
     'PIRDetection_model_1_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_PIR_DETECTION,
+            application_type=constants.APPLICATION_TYPE_PIR_DETECTION,
             generic_model=False,
             model_details='TI\u2122 handcrafted model.\nClassification Model with 53k+ params.\n2-D CNN based model for multiple motion source detection.',
             help_url="file://models/PIRDetection_model_1_t/PIRDetection_model_1_t.md"
@@ -1432,7 +1432,7 @@ _model_descriptions = {
             model_training_id='CNN_TS_PIR2D_BASE',
             model_name='PIRDetection_model_1_t',
             learning_rate=0.04,
-            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_PIR_DETECTION],
+            batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_PIR_DETECTION],
             target_devices=[
                 constants.TARGET_DEVICE_CC2755,
                 constants.TARGET_DEVICE_CC2745,
@@ -1452,7 +1452,7 @@ _model_descriptions = {
     }),
     'ElectricalFault_model_40k_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='Electrical Fault Classification Model with ~40k params.\n3 Conv layers (16->40->68) + 3 FC layers.\nInput: 6 channels, 128 time steps. Output: 6 fault classes.\nOptimized for TI NPU acceleration',
         ),
@@ -1470,7 +1470,7 @@ _model_descriptions = {
     }),
     'GearboxFault_model_1.2k_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='Gearbox NPU Model with ~1.2K params.\nCompact 3-layer CNN with expanding channels (4->8->12->16).\nInput: 4 channels, 256 time steps. Output: 2 classes.\nOptimized for TI NPU acceleration',
         ),
@@ -1488,7 +1488,7 @@ _model_descriptions = {
     }),
     'GearboxFault_model_1.5k_t': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
-            task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
             generic_model=False,
             model_details='Gearbox NPU Model with ~1.5K params.\n4-layer CNN with expansion-contraction-expansion pattern (12->12->8->16).\nInput: 4 channels, 256 time steps. Output: 2 classes.\nOptimized for TI NPU acceleration',
         ),
@@ -1506,7 +1506,7 @@ _model_descriptions = {
     }),
     'WiFiPresDet_4.7k_CDE': deep_update_dict(deepcopy(template_model_description), {
     'common': dict(
-        task_type=constants.TASK_TYPE_GENERIC_TS_CLASSIFICATION,
+        application_type=constants.APPLICATION_TYPE_GENERIC_TS_CLASSIFICATION,
         generic_model=False,
         model_details='Simple CNN model for Wifi CSI occupancy detection, 4.7k params',
     ),
@@ -1523,7 +1523,7 @@ _model_descriptions = {
     'RF_MLP_3L_11K': deep_update_dict(deepcopy(template_model_description), {
             'common': dict(
                 generic_model=False,
-                task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
+                application_type=constants.APPLICATION_TYPE_RADAR_SURFACE_CLASSIFICATION,
                 task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
                 model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
             ),
@@ -1541,7 +1541,7 @@ _model_descriptions = {
     'RF_MLP_4L_19K': deep_update_dict(deepcopy(template_model_description), {
         'common': dict(
             generic_model=False,
-            task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
+            application_type=constants.APPLICATION_TYPE_RADAR_SURFACE_CLASSIFICATION,
             task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
             model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
         ),
@@ -1559,7 +1559,7 @@ _model_descriptions = {
     'RF_DualStream_PointCloud_19K': deep_update_dict(deepcopy(template_model_description), {
             'common': dict(
                 generic_model=False,
-                task_type=constants.TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,
+                application_type=constants.APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,
                 task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
                 model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame. '
             ),
@@ -1607,8 +1607,8 @@ enabled_models_list = [
 ]
 
 
-def get_model_descriptions(task_type=None):
-    return get_model_descriptions_filtered(_model_descriptions, enabled_models_list, task_type)
+def get_model_descriptions(application_type=None):
+    return get_model_descriptions_filtered(_model_descriptions, enabled_models_list, application_type)
 
 
 def get_model_description(model_name):

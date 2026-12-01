@@ -34,7 +34,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: radar_surface_classification
+     application_type: radar_surface_classification
      target_module: radar
      target_device: xWRL6432
    dataset:
@@ -67,5 +67,5 @@ Configuration
 See Also
 --------
 
-* :doc:`/task_types/radar_classification`
+* :doc:`/application_types/radar_classification`
 * :doc:`radar_posture_and_fall_detection`

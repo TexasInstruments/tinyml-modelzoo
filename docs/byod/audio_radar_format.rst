@@ -14,7 +14,7 @@ Read this page together with :doc:`data_splitting`, which applies unchanged.
 Audio Classification
 --------------------
 
-Task overview: :doc:`/task_types/audio_classification`.
+Task overview: :doc:`/application_types/audio_classification`.
 
 Directory structure
 ^^^^^^^^^^^^^^^^^^^
@@ -75,7 +75,7 @@ Config
 .. code-block:: yaml
 
    common:
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
 
    dataset:
@@ -90,7 +90,7 @@ Config
 Radar Classification
 --------------------
 
-Task overview: :doc:`/task_types/radar_classification`.
+Task overview: :doc:`/application_types/radar_classification`.
 
 Directory structure
 ^^^^^^^^^^^^^^^^^^^
@@ -137,7 +137,7 @@ This is the configuration of ``examples/radar_posture_and_fall_detection/config.
 .. code-block:: yaml
 
    common:
-     task_type: radar_point_cloud_classification
+     application_type: radar_point_cloud_classification
      target_module: radar
      target_device: xWRL6432
 

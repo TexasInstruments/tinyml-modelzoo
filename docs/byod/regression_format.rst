@@ -159,7 +159,7 @@ Complete Example
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_regression'
+     application_type: 'generic_timeseries_regression'
      target_device: 'F28P55'
 
    dataset:
@@ -265,7 +265,7 @@ Check that files have at least ``frame_size`` rows.
 See Also
 --------
 
-* :doc:`/task_types/timeseries_regression` - Regression task overview
+* :doc:`/application_types/timeseries_regression` - Regression task overview
 * :doc:`/examples/generic_regression` - Complete example with a public dataset
 * :doc:`data_splitting` - Data splitting strategies
 * :doc:`/features/early_stopping` - Early stopping (default on in 1.5.0)

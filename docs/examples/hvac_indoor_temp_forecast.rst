@@ -69,7 +69,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_forecasting
+     application_type: generic_timeseries_forecasting
      target_device: F28P55
    dataset:
      dataset_name: hvac_indoor_temp_forecast

@@ -68,7 +68,7 @@ Configuration
 
    common:
      target_module: timeseries
-     task_type: generic_timeseries_regression
+     application_type: generic_timeseries_regression
      target_device: MSPM0G5187
      run_name: '{date-time}/{model_name}'
    dataset:

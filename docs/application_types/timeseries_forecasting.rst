@@ -25,7 +25,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_forecasting'
+     application_type: 'generic_timeseries_forecasting'
      target_device: 'F28P55'
 
    dataset:
@@ -114,10 +114,10 @@ Task Settings
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``generic_timeseries_forecasting``
    * - ``target_module``
-     - ``timeseries`` (inferred from ``task_type``)
+     - ``timeseries`` (inferred from ``application_type``)
    * - Data folder
      - ``files/``
    * - Early stopping
@@ -161,7 +161,7 @@ From ``examples/forecasting_pmsm_rotor_temp/config.yaml``:
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_forecasting
+     application_type: generic_timeseries_forecasting
      target_device: F28P55
 
    dataset:

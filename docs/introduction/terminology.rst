@@ -127,7 +127,7 @@ Configuration Terms
 .. glossary::
    :sorted:
 
-   task_type
+   application_type
       The ML task, for example ``generic_timeseries_classification``,
       ``generic_timeseries_regression``, ``generic_timeseries_forecasting``,
       ``generic_timeseries_anomalydetection``, ``arc_fault``, ``audio_classification``,

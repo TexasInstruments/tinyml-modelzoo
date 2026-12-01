@@ -85,7 +85,7 @@ Configuration
 
    common:
      target_module: vision
-     task_type: image_classification
+     application_type: image_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: machine_readable_code_classification
@@ -105,7 +105,7 @@ Configuration
 
 The preset ``MachineReadable_Default`` converts to grayscale, resizes to 28x28 and normalizes with mean 0.5 and
 scale 0.5. The image models enabled in 1.5.0 are ``Lenet5``, ``MobileNetV1_28k_NPU`` and ``MobileNetV2_58k_NPU``.
-For the image task type see :doc:`/task_types/image_classification`.
+For the image task type see :doc:`/application_types/image_classification`.
 
 Results
 -------

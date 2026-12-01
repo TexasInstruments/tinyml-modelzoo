@@ -26,10 +26,10 @@ Task Settings
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``audio_classification``
    * - ``target_module``
-     - ``audio`` (inferred from ``task_type`` if you omit it)
+     - ``audio`` (inferred from ``application_type`` if you omit it)
    * - Target device
      - ``MSPM0G5187`` (the only audio target device in 1.5.0)
    * - Data folder
@@ -47,7 +47,7 @@ This is ``examples/google_speech_command/config_MSPM0.yaml``:
 
    common:
      target_module: audio
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
 
    dataset:

@@ -20,7 +20,7 @@ Step 1: The Configuration
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: F28P55
    dataset:
      dataset_name: dc_arc_fault_example_dsk
@@ -38,7 +38,7 @@ Step 1: The Configuration
    compilation: {}
 
 ``common``
-   ``task_type: arc_fault`` selects the arc fault classification task and
+   ``application_type: arc_fault`` selects the arc fault classification task and
    ``target_device: F28P55`` is an NPU device.
 
 ``dataset``

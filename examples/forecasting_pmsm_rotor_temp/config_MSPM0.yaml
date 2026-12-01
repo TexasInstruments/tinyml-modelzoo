@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_forecasting
+  application_type: generic_timeseries_forecasting
   target_device: MSPM0G5187
 dataset:
   dataset_name: forecasting_pmsm_rotor_temp

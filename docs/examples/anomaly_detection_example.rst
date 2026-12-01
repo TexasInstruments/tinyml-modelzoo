@@ -7,12 +7,12 @@ detection configs are part of several example folders, so this page is an overvi
 and collects the common workflow: normal-only training, thresholds and how to read the outputs.
 
 For a minimal first run use :doc:`generic_anomaly_detection`. For the theory and dataset format see
-:doc:`/task_types/anomaly_detection` and :doc:`/byod/anomaly_detection_format`.
+:doc:`/application_types/anomaly_detection` and :doc:`/byod/anomaly_detection_format`.
 
 Anomaly Detection Configs in 1.5.0
 ----------------------------------
 
-All of them use ``task_type: generic_timeseries_anomalydetection`` and are run from the ``tinyml-modelzoo``
+All of them use ``application_type: generic_timeseries_anomalydetection`` and are run from the ``tinyml-modelzoo``
 folder with ``./run_tinyml_modelzoo.sh examples/<folder>/<config>.yaml`` (Windows: see
 :doc:`/getting_started/running_examples`).
 
@@ -78,7 +78,7 @@ elements:
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_anomalydetection
+     application_type: generic_timeseries_anomalydetection
      target_device: F28P55
    dataset:
      dataset_name: <name>

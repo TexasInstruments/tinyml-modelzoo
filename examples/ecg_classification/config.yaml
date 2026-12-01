@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_classification
+  application_type: generic_timeseries_classification
   target_device: AM13E2
 dataset:
   dataset_name: ecg

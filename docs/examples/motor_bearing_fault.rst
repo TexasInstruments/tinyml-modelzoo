@@ -12,7 +12,7 @@ Example folder: ``examples/motor_bearing_fault``
 Overview
 --------
 
-* **Task**: multi-class classification (``task_type: motor_fault``) and autoencoder anomaly detection
+* **Task**: multi-class classification (``application_type: motor_fault``) and autoencoder anomaly detection
 * **Application**: predictive maintenance for motors
 * **Dataset**: 3-axis accelerometer vibration data from bearing experiments (``variables: 3``)
 * **Models**: ``CLS_1k_NPU`` (default), ``MotorFault_model_1_t`` to ``MotorFault_model_3_t``; ``AD_Linear`` / ``AD_500_NPU`` for anomaly detection
@@ -83,7 +83,7 @@ Configuration (``config.yaml``)
 .. code-block:: yaml
 
    common:
-     task_type: motor_fault
+     application_type: motor_fault
      target_device: F28P55
    dataset:
      dataset_name: motor_fault_example_dsk
@@ -183,7 +183,7 @@ Anomaly Detection Variant
 -------------------------
 
 If you only have healthy data, use ``config_anomaly_detection.yaml``
-(``task_type: generic_timeseries_anomalydetection``). The model is an autoencoder trained on normal vibration
+(``application_type: generic_timeseries_anomalydetection``). The model is an autoencoder trained on normal vibration
 only; faults are detected as a high reconstruction error. The dataset has 36 normal files and 180 anomaly
 files (216 files, three test motors). Normal data is split 60/30/10 into train, validation and test.
 

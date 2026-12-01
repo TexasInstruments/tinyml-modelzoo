@@ -81,7 +81,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: radar_point_cloud_classification
+     application_type: radar_point_cloud_classification
      target_module: radar
      target_device: xWRL6432
    dataset:
@@ -113,12 +113,12 @@ Output Location
 
 Results are written to ``./data/projects/radar_point_cloud_classification/run/<date-time>_RF_DualStream_PointCloud_19K/``.
 The trained model is in ``training/base`` and the compiled model in ``compilation``. See
-:doc:`/getting_started/understanding_run_output` and :doc:`/task_types/radar_classification`.
+:doc:`/getting_started/understanding_run_output` and :doc:`/application_types/radar_classification`.
 
 See Also
 --------
 
-* :doc:`/task_types/radar_classification`
+* :doc:`/application_types/radar_classification`
 * :doc:`radar_surface_classification`
 * :doc:`dynamic_hand_gesture_recognition`
 * :doc:`fall_detection_classification`

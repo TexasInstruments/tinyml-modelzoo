@@ -101,7 +101,7 @@ Step 4: Read the Config
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
    dataset:
      dataset_name: generic_timeseries_classification
@@ -118,7 +118,7 @@ Step 4: Read the Config
    testing: {}
    compilation: {}
 
-* ``task_type``: the ML task
+* ``application_type``: the ML task
 * ``target_device``: the MCU to compile for
 * ``dataset_name``: a built-in dataset preset, downloaded automatically
 * ``feature_extraction_name``: how raw data is preprocessed

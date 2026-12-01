@@ -213,7 +213,7 @@ python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tin
    'MyCustomRadarModel': deep_update_dict(deepcopy(template_model_description), {
        'common': dict(
            generic_model=False,
-           task_type=constants.TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,  # or RADAR_SURFACE_CLASSIFICATION
+           application_type=constants.APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,  # or RADAR_SURFACE_CLASSIFICATION
            task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
            model_details='Custom radar model for posture detection'
        ),

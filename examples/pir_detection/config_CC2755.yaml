@@ -1,5 +1,5 @@
 common:
-  task_type: pir_detection
+  application_type: pir_detection
   target_device: CC2755
 dataset:
   dataset_name: pir_detection_classification

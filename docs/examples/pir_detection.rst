@@ -17,7 +17,7 @@ This example classifies PIR sensor signals into motion categories, which reduces
 detection sensitivity.
 
 * **Application**: security systems, smart home automation, occupancy sensing
-* **Task**: classification (``task_type: pir_detection``), 3 classes
+* **Task**: classification (``application_type: pir_detection``), 3 classes
 * **Primary device**: MSPM0G5187
 * **Model**: ``PIRDetection_model_1_t``
 * **Targets of the reference solution**: real-time classification, more than 90% accuracy, low power
@@ -129,7 +129,7 @@ Configuration (``config_MSPM0.yaml``)
 .. code-block:: yaml
 
    common:
-     task_type: pir_detection
+     application_type: pir_detection
      target_device: MSPM0G5187
    dataset:
      dataset_name: pir_detection_classification

@@ -5,12 +5,12 @@ Image Classification Examples Guide
 In 1.4.0 this page was a generic image classification tutorial that pointed to an ``examples/image_classification``
 folder. That folder does not exist in 1.5.0. This page is now a short guide to the three image classification
 examples and the settings they share. Each example has its own page with the full configuration. For the task type
-itself see :doc:`/task_types/image_classification`.
+itself see :doc:`/application_types/image_classification`.
 
 Image Examples in 1.5.0
 -----------------------
 
-All use ``task_type: image_classification`` with ``target_module: vision`` on the MSPM0G5187 and are run from the
+All use ``application_type: image_classification`` with ``target_module: vision`` on the MSPM0G5187 and are run from the
 ``tinyml-modelzoo`` folder with ``./run_tinyml_modelzoo.sh examples/<folder>/<config>.yaml`` (Windows: see
 :doc:`/getting_started/running_examples`).
 

@@ -24,7 +24,7 @@ Disable the dataset and training stages and give the path of the ONNX file under
 
    common:
      target_module: 'timeseries'
-     task_type: 'generic_timeseries_classification'
+     application_type: 'generic_timeseries_classification'
      target_device: 'F28P55'
      run_name: '{date-time}/{model_name}'
 

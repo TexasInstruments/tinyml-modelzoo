@@ -149,7 +149,7 @@ The full training run is specified in `config.yaml`:
 ```yaml
 common:
   target_module: audio
-  task_type: audio_classification
+  application_type: audio_classification
   target_device: MSPM0G5187
 
 dataset:

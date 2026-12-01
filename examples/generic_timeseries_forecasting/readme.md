@@ -86,7 +86,7 @@ The YAML configuration file is where you define all the parameters for your fore
 ### `common` section
 
 In the `common` section, you must specify:
-- **task_type**: Must be set to `generic_timeseries_forecasting` for forecasting tasks
+- **application_type**: Must be set to `generic_timeseries_forecasting` for forecasting tasks
 - **target_device**: The target hardware device for deployment
 
 **Supported Target Devices:**
@@ -102,7 +102,7 @@ Here we will be compiling for F28P55 device:
 
 ```yaml
 common:
-    task_type: generic_timeseries_forecasting
+    application_type: generic_timeseries_forecasting
     target_device: F28P55
 ```
 

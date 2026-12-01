@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_regression
+  application_type: generic_timeseries_regression
   target_device: F29H85
 dataset:
   dataset_name: mosfet_temp_prediction

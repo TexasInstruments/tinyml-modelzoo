@@ -254,7 +254,7 @@ html, body {
         <div class="slide-sub">Every example in <code style="font-family:var(--mono);font-size:14px">examples/</code> follows the same 6-section skeleton</div>
         <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:20px;flex:1;min-height:0;align-items:stretch">
           <div class="code-block" style="font-size:clamp(10px,1.85vh,16px);line-height:1.65;overflow:hidden;white-space:pre"><span class="hl">common:</span>                          <span class="dim"># WHAT task, WHICH device</span>
-  task_type: generic_timeseries_classification
+  application_type: generic_timeseries_classification
   target_device: F28P55          <span class="dim"># F28P55, MSPM0G5187, CC2755, ...</span>
 
 <span class="hl">dataset:</span>                         <span class="dim"># WHERE the data is</span>
@@ -281,7 +281,7 @@ html, body {
             </div>
             <div class="card blue" style="flex:1;padding:14px 18px;display:flex;flex-direction:column;gap:6px">
               <div class="card-title" style="margin-bottom:0;font-size:clamp(13px,2.4vh,20px)">2 · Set <code style="font-family:var(--mono);font-size:0.9em">common</code></div>
-              <div class="card-body" style="font-size:clamp(12px,2.25vh,19px);line-height:1.5">Pick <code style="font-family:var(--mono);font-size:0.9em">task_type</code> and <code style="font-family:var(--mono);font-size:0.9em">target_device</code>. Device variants exist: <code style="font-family:var(--mono);font-size:0.9em">config_MSPM0.yaml</code>, <code style="font-family:var(--mono);font-size:0.9em">config_CC2755.yaml</code>, ...</div>
+              <div class="card-body" style="font-size:clamp(12px,2.25vh,19px);line-height:1.5">Pick <code style="font-family:var(--mono);font-size:0.9em">application_type</code> and <code style="font-family:var(--mono);font-size:0.9em">target_device</code>. Device variants exist: <code style="font-family:var(--mono);font-size:0.9em">config_MSPM0.yaml</code>, <code style="font-family:var(--mono);font-size:0.9em">config_CC2755.yaml</code>, ...</div>
             </div>
             <div class="card blue" style="flex:1;padding:14px 18px;display:flex;flex-direction:column;gap:6px">
               <div class="card-title" style="margin-bottom:0;font-size:clamp(13px,2.4vh,20px)">3 · Point <code style="font-family:var(--mono);font-size:0.9em">dataset</code> at your data</div>

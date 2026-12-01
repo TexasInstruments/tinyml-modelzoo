@@ -60,7 +60,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: fall_detection_classification

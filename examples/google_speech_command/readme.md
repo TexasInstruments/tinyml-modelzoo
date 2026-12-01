@@ -106,7 +106,7 @@
           data_proc_transforms=[],
       ),
       common=dict(
-          task_type=TASK_TYPE_AUDIO_CLASSIFICATION,
+          application_type=APPLICATION_TYPE_AUDIO_CLASSIFICATION,
       ),
   )
 ```

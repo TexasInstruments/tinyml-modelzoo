@@ -86,7 +86,7 @@ Set the task type to `generic_timeseries_forecasting` along with other basic par
 
 ```yaml
 common:
-    task_type: generic_timeseries_forecasting
+    application_type: generic_timeseries_forecasting
     target_device: F28P55
 ```
 

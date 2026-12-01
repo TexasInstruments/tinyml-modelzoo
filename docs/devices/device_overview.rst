@@ -25,11 +25,11 @@ the tables below (it is case sensitive):
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
 
 ModelMaker checks the combination before it starts. If the device is unknown, or no
-model for the ``task_type`` supports the device, the run stops with an error that lists
+model for the ``application_type`` supports the device, the run stops with an error that lists
 the supported devices or tasks.
 
 Complete Device List

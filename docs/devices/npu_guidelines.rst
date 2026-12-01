@@ -51,7 +51,7 @@ Three things must line up:
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: F28P55
    training:
      model_name: CLS_1k_NPU

@@ -69,7 +69,7 @@ Deployment Workflow
    :doc:`/getting_started/quickstart`). Check the device-support matrix in :doc:`/devices/device_overview`.
 2. Open the run folder ``data/projects/<project_name>/run/<date-time>/<model_name>/`` (see
    :doc:`/getting_started/understanding_run_output`).
-3. Pick the SDK and example for your ``target_device`` and ``task_type``
+3. Pick the SDK and example for your ``target_device`` and ``application_type``
    (tables in :doc:`/DEPLOYING_TO_SDK_EXAMPLE`).
 4. Import the example in CCS, replace the four files, build, flash.
 5. Read the console: ``Feature extraction mismatches 0``, ``All tests have passed.``,

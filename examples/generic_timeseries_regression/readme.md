@@ -85,7 +85,7 @@ Set the task type to `generic_timeseries_regression` along with other basic para
 
 ```yaml
 common:
-    task_type: generic_timeseries_regression
+    application_type: generic_timeseries_regression
     target_device: F28P55
 ```
 

@@ -14,7 +14,7 @@ For AC arc faults on MSPM0, see :doc:`ac_arc_fault`.
 Overview
 --------
 
-* **Task**: binary classification (normal vs. arc), ``task_type: arc_fault``; anomaly detection variants use ``generic_timeseries_anomalydetection``
+* **Task**: binary classification (normal vs. arc), ``application_type: arc_fault``; anomaly detection variants use ``generic_timeseries_anomalydetection``
 * **Application**: solar inverters, battery systems, DC distribution
 * **Datasets**: real current waveforms from arc fault experiments (DSK and DSI captures)
 * **Default device**: F28P55 (NPU)
@@ -96,7 +96,7 @@ Configuration (``config_dsk.yaml``)
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: F28P55
    dataset:
      dataset_name: dc_arc_fault_example_dsk

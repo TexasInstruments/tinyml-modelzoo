@@ -89,7 +89,7 @@ Example of an exported configuration (shape only; the values are from a 1.4.0 ex
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_classification'
+     application_type: 'generic_timeseries_classification'
      target_device: 'F28P55'
    dataset:
      dataset_name: 'dc_arc_fault_example_dsk'

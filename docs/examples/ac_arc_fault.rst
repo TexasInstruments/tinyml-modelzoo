@@ -15,7 +15,7 @@ For DC arc faults, see :doc:`arc_fault`.
 Overview
 --------
 
-* **Task**: binary classification (``task_type: arc_fault``)
+* **Task**: binary classification (``application_type: arc_fault``)
 * **Device**: MSPM0G5187 (Arm Cortex-M0+ with NPU), config ``config_MSPM0.yaml``
 * **Dataset**: ``ac_arc_fault_log300_example_dsk``
 * **Model**: ``CLS_1k_NPU``
@@ -74,7 +74,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: MSPM0G5187
    dataset:
      dataset_name: ac_arc_fault_log300_example_dsk

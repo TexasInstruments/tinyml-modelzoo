@@ -27,7 +27,7 @@ Task Settings
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``radar_point_cloud_classification`` or ``radar_surface_classification``
        (both belong to the task category ``radar_classification``)
    * - ``target_module``
@@ -53,7 +53,7 @@ Point cloud classification, from ``examples/radar_posture_and_fall_detection/con
 .. code-block:: yaml
 
    common:
-     task_type: radar_point_cloud_classification
+     application_type: radar_point_cloud_classification
      target_module: radar
      target_device: xWRL6432
 
@@ -85,7 +85,7 @@ Surface classification, from ``examples/radar_surface_classification/config.yaml
 .. code-block:: yaml
 
    common:
-     task_type: radar_surface_classification
+     application_type: radar_surface_classification
      target_module: radar
      target_device: xWRL6432
 

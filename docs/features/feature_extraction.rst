@@ -407,7 +407,7 @@ Audio presets:
    * - ``GlassBreakDetection_512FFT_Default``
      - Q15 FFT, binning and concatenation (512 point FFT, 32 features per frame), used with ``DSCNN_GB_NPU``.
 
-See :doc:`/task_types/audio_classification`, :doc:`/examples/wake_word_detection` and
+See :doc:`/application_types/audio_classification`, :doc:`/examples/wake_word_detection` and
 :doc:`/examples/glass_break_detection`.
 
 Radar and image inputs
@@ -439,11 +439,11 @@ the time series transforms above. The stages run in this order, and a preset or 
 
 The radar presets are ``Generic_248Input_Posture_and_Fall_Detection``, ``Generic_130Input_Radar_SurfaceClassification``,
 ``Generic_392Input_PointCloudWithTrack_SimpleWindow`` and ``Generic_Radar_SimpleWindowOnly``. See
-:doc:`/task_types/radar_classification` and the full parameter reference in :doc:`/RADAR_PROCESSING_PIPELINE`.
+:doc:`/application_types/radar_classification` and the full parameter reference in :doc:`/RADAR_PROCESSING_PIPELINE`.
 
 **Image** classification is the one that uses image-style parameters: its presets (for example ``Mnist_Default``) set
 ``image_height``, ``image_width``, ``image_num_channel``, ``image_mean`` and ``image_scale``. See
-:doc:`/task_types/image_classification`.
+:doc:`/application_types/image_classification`.
 
 Evaluating feature extraction quality
 =====================================
@@ -507,4 +507,4 @@ Next steps
 
 * :doc:`/features/goodness_of_fit` to analyze dataset quality
 * :doc:`/features/quantization` for model compression
-* :doc:`/task_types/timeseries_classification`
+* :doc:`/application_types/timeseries_classification`

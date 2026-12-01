@@ -45,7 +45,7 @@ Available Configurations
    * - ``config_MSPM0.yaml``
      - MSPM0G5187
      - ``ECG_55k_NPU``
-     - ``task_type: ecg_classification``, dataset ``ecg_classification_4class``, preset ``ECG2500Input_Roundoff_1Frame``
+     - ``application_type: ecg_classification``, dataset ``ecg_classification_4class``, preset ``ECG2500Input_Roundoff_1Frame``
    * - ``config.yaml``
      - AM13E2
      - ``CLS_4k_NPU``
@@ -115,7 +115,7 @@ Model and Training (MSPM0 config)
 .. code-block:: yaml
 
    common:
-     task_type: ecg_classification
+     application_type: ecg_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: ecg_classification_4class

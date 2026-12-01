@@ -193,7 +193,7 @@ def get_args_parser():
     parser.add_argument('--quantization-method', type=str, default='QAT', choices=['QAT', 'PTQ'],
                          help='quantization flavour used when --quantization is non-zero (default: QAT, '
                               'matching train_base.py)')
-    parser.add_argument('--weight-bitwidth', type=int, default=8, choices=[16, 8, 4, 2],
+    parser.add_argument('--weight-bitwidth', type=int, default=8, choices=[16, 8, 4, 2, 1],
                          help='weight bitwidth used when --quantization is non-zero (default: 8)')
     parser.add_argument('--activation-bitwidth', type=int, default=8,
                          help='activation bitwidth used when --quantization is non-zero (default: 8)')

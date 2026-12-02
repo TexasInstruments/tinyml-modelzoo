@@ -24,7 +24,7 @@ and save each window as a (256, 52) CSV (columns sub_0..sub_51) in the class-fol
 No feature extraction or scaling is done here; both happen downstream in the modelmaker pipeline.
 The annotation lists are written because the few-shot loader needs the source / target domain split.
 
-Run: python preprocess_interp_l2norm_amplitude.py --raw-root PATH [--out-root PATH]
+Run: python preprocess_final_proximity.py --raw-root PATH [--out-root PATH]
 """
 
 import argparse

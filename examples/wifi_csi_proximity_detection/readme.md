@@ -54,13 +54,12 @@ The expected layout of one dataset folder (one folder per source-to-target direc
 - Class folders must be named `class_<id>_<name>`. The `<id>` sets the label order.
 - Each line in a list file is a path relative to `classes/`, for example `class_0_empty/S1_F2000_sample_00001.csv`.
 - **Train and val** lists must contain only **source-domain** samples. **Test** must contain only **target-domain** samples (for example a different room, setup or frequency).
-- To compare both directions, create one dataset folder per direction (for example `f1tof2` and `f2tof1`). `split_setups.py` turns a multi-setup dataset (`annotations/<setup>/instances_*_list.txt` next to one shared `classes/`) into one folder per setup.
 
 ## Preprocessing
 
 **The datasets provided with this example are already preprocessed. You do not need to run any preprocessing script on them.**
 
-`preprocessing_modelmaker.py` (the script that produced the data used by `config_5GHz.yaml`) is included only as a reference for how the dataset was prepared. For each annotated window of a raw session it:
+`preprocess_final_proximity.py` (the script that produced the data used by `config_5GHz.yaml`) is included only as a reference for how the dataset was prepared. For each annotated window of a raw session it:
 
 1. Extracts the amplitude (magnitude) of the complex CSI of the 52 non-DC subcarriers
 2. L2-normalises each packet (row) across the subcarriers
@@ -70,8 +69,6 @@ The expected layout of one dataset folder (one folder per source-to-target direc
 In other words, it only interpolates, takes the L2 norm and extracts amplitude. **The same steps are handled on the embedded side during data capture**, so any new dataset you capture does not need to be preprocessed with this script either.
 
 The window-level features are computed downstream by the modelmaker feature extraction pipeline (the `WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers` preset: adjacent-subcarrier correlation and covariance, temporal variance and mean absolute difference), not by the preprocessing script.
-
-`preprocessing.py` and `preprocess.py` are alternative variants that compute features offline. `config_5GHz.yaml` does not use them.
 
 ## Training
 

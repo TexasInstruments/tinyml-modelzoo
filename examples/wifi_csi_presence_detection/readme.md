@@ -36,7 +36,7 @@ Two dataset packages are provided for this example. Both contain CSI recordings 
 
 ### wifi_presence_detection_dsi.zip
 
-Compact in-house dataset and the default for the example `config_5ghz.yaml` (`input_data_path` is set to `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi.zip`, so it is downloaded automatically). Already preprocessed — no preprocessing required.
+Compact in-house dataset and the default for the example `config_5GHz.yaml` (`input_data_path` is set to `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi.zip`, so it is downloaded automatically). Already preprocessed — no preprocessing required.
 
 **Hardware:**
 - Receiver: CC35X1 LP with XDS110 Debugger
@@ -173,7 +173,7 @@ NOTE: Running the config YAML handles everything including feature extraction, t
 1. **Preprocessing (not required):**
    - The DSI and DSD datasets provided with this example are already preprocessed, and the default config downloads the preprocessed DSI dataset. `preprocess.py` and `preprocess_dsd.py` are included only as a reference for how they were prepared.
    - Data captured with the SimpleLink Edge AI example is already interpolated and amplitude-extracted on the embedded side, so it needs no preprocessing either.
-   - To use your own data, set `input_data_path` in `config_5ghz.yaml` to its directory
+   - To use your own data, set `input_data_path` in `config_5GHz.yaml` to its directory
 
 2. **Training:**
    - Use TI Edge AI Studio (GUI) or tinyml-modelzoo (CLI)
@@ -194,12 +194,12 @@ After completing the repository setup, run the following command from the `tinym
 
 **Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config_5ghz.yaml
+.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config_5GHz.yaml
 ```
 
 **Linux:**
 ```bash
-./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config_5ghz.yaml
+./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config_5GHz.yaml
 ```
 
 ## References

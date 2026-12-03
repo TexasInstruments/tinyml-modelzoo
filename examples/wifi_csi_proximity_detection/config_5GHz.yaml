@@ -5,7 +5,7 @@ common:
 
 dataset:
   dataset_name: proximity_first_run
-  input_data_path: /home/tushxr16/tinyml-tensorlab/tinyml-modelzoo/final_preprocessed_data_modelmaker_normalized_f1tof2/f1tof2
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_proximity_detection_dsd_5G.zip
   k_shot: 10            # support examples per class per training episode (and headline k at test time)
   n_episodes: 300       # episodes (optimizer steps) per epoch; total = n_episodes * training_epochs
   test_draws: 300        # random support draws per k at test time (more = lower-variance accuracy, slower test)

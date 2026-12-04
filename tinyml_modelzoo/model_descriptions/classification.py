@@ -1525,14 +1525,14 @@ _model_descriptions = {
                 generic_model=False,
                 task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
                 task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
-                model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
+                model_details='Simple 3 Layer MLP model for Surface Classification, 11k params'
             ),
             'training': dict(
                 model_training_id='RF_MLP_3L_11K',
                 model_name='RF_MLP_3L_11K',
                 quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
-                properties=[dict(type="group", dynamic=True, script="radarclassification.py",
-                               name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
+                properties=[dict(type="group", dynamic=True, script="radarclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                            dict(type="group", dynamic=True, script="radarclassification.py", name="train_group", label="Training Parameters", default=[])],
                 target_devices=[
                     constants.TARGET_DEVICE_xWRL6432,
                 ],
@@ -1543,14 +1543,14 @@ _model_descriptions = {
             generic_model=False,
             task_type=constants.TASK_TYPE_RADAR_SURFACE_CLASSIFICATION,
             task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
-            model_details='Classifier model for Surface Classification and Posture Detection Radar Applications. '
+            model_details='Simple 4 Layer MLP model for Surface Classification and Posture and Fall Detection, 19k params'
         ),
         'training': dict(
             model_training_id='RF_MLP_4L_19K',
             model_name='RF_MLP_4L_19K',
             quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
-            properties=[dict(type="group", dynamic=True, script="radarclassification.py",
-                           name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
+            properties=[dict(type="group", dynamic=True, script="radarclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                        dict(type="group", dynamic=True, script="radarclassification.py", name="train_group", label="Training Parameters", default=[])],
             target_devices=[
                 constants.TARGET_DEVICE_xWRL6432,
             ],
@@ -1561,14 +1561,14 @@ _model_descriptions = {
                 generic_model=False,
                 task_type=constants.TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,
                 task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
-                model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame. '
+                model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame, 19k params'
             ),
             'training': dict(
                 model_training_id='RF_DualStream_PointCloud_19K',  # Must match class name in models/!
                 model_name='RF_DualStream_PointCloud_19K',
                 quantization=TinyMLQuantizationVersion.NO_QUANTIZATION,
-                properties=[dict(type="group", dynamic=True, script="radarclassification.py",
-                               name="preprocessing_group", label="Preprocessing Parameters", default=[])] + template_gui_model_properties,
+                properties=[dict(type="group", dynamic=True, script="radarclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]),
+                            dict(type="group", dynamic=True, script="radarclassification.py", name="train_group", label="Training Parameters", default=[])],
                 target_devices=[
                     constants.TARGET_DEVICE_xWRL6432,
                 ],

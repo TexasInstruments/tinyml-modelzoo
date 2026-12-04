@@ -4,7 +4,7 @@ common:
   target_device: AM13E2
 dataset:
   dataset_name: visual_wake_words
-  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww2017.zip
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww_ti_mcu.zip
 data_processing_feature_extraction:
   feature_extraction_name: VWW_Default    # RGB 96x96, flip + colour jitter
 training:

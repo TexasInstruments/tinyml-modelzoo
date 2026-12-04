@@ -4,7 +4,7 @@ common:
   target_device: AM13E2
 dataset:
   dataset_name: widerface
-  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface.zip
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip
   split_names: [train]
   split_factor: [1.0]
 data_processing_feature_extraction:

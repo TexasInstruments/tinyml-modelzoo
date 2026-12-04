@@ -14,6 +14,15 @@ This example detects faces in 96x192 grayscale images with YuNet (`YUNET_NPU`), 
 - Training: batch size 32, 120 epochs, learning rate 0.01, `num_gpus: 1`, `quantization: 2`, `output_int: false`
 - Testing and compilation: default settings
 
+## Results
+
+Modelmaker run of this config (WiderFace val, faces smaller than 10 px in the model input ignored) with 120 epochs:
+
+- AP: float 0.53, **QAT (int8 ONNX) 0.53**
+- Compiled for AM13E2: RW 78,780 B, RO 200,649 B, code 43,700 B. All convolutions run on the TI NPU except
+  the 9 final 3x3 prediction convs.
+- Input `(1, 1, 96, 192) uint8` grayscale; 9 float32 outputs (cls / bbox / obj at strides 8, 16, 32)
+
 ## How to Run
 
 Run the following command from the `tinyml-modelzoo` directory:

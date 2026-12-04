@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-# This preprocessing script was used to preprocess the wifi_presence_detection_dsi dataset.
+# This preprocessing script was used to preprocess the wifi_presence_detection_dsi_5G dataset.
 
-# NOTE: You don't have to run this script again on the wifi_presence_detection_dsi dataset since it has already been preprocessed.
+# NOTE: You don't have to run this script again on the wifi_presence_detection_dsi_5G dataset since it has already been preprocessed.
 # This script is provided as a reference for the user to understand how the dsi dataset was preprocessed prior to model training.
 
 IN_ROOT  = Path("/path/to/captured/csi/dataset")
@@ -101,7 +101,7 @@ def main():
     for class_dir in sorted((IN_ROOT / "classes").iterdir()):
         if not class_dir.is_dir() or class_dir.name not in FOLDER_TO_LABEL:
             continue
-        for p in sorted(class_dir.glob("*.csv")):
+        for p in sorted((class_dir).glob("*.csv")):
             csv_files.append((p, class_dir.name))
     print(f"Found {len(csv_files)} CSV files\n")
 

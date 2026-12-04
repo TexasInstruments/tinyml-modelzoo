@@ -94,7 +94,7 @@ Common section
   ``generic_timeseries_forecasting``, ``generic_timeseries_anomalydetection``
 * Timeseries application aliases mapped to classification: ``arc_fault``, ``motor_fault``, ``ecg_classification``,
   ``blower_imbalance``, ``pir_detection``
-* Other modules: ``audio_classification``, ``radar_classification``, ``image_classification``
+* Other modules: ``audio_classification``, ``radar_point_cloud_classification``, ``radar_surface_classification``, ``image_classification``
 
 The ``byom_compilation`` task type and the ``BYOM`` section of the 1.4.0 reference are not present in the 1.5.0 code
 (no match in ``tinyml_modelmaker``). To use your own model see :doc:`/BRING_YOUR_OWN_MODEL`.
@@ -410,16 +410,16 @@ Training defaults are overridden per model by the model description (for example
      - Run only the quantization training step.
    * - ``ondevice_training``
      - ``False``
-     - Mark the model as trainable on device. See :doc:`/ondevice_training/readme`.
+     - Enable the on-device training export (frozen model plus trainable model configuration and data files). Float ODT uses ``quantization: 0``, integer ODT requires ``quantization: 2``. See :doc:`/features/ondevice_training`.
    * - ``trainable_layers_from_last``
      - ``1``
-     - Number of trainable layers from the end for on-device training.
+     - Number of main layers (Linear/Conv) from the end that are trainable on device. Activation and reshape layers do not count.
    * - ``target_device_flash_kb``
      - ``100``
      - Flash size of the target in KB.
    * - ``export_samples_per_class``
      - ``(10, 10, 10)``
-     - Samples exported per class for (train, val, test), used for the golden vectors.
+     - Samples exported per class for (train, val, test), embedded as C arrays in the on-device training data files (``ondevice_training_data.c`` for float ODT, ``train_data.c`` for integer ODT).
    * - ``nas_enabled``
      - ``False``
      - Neural architecture search.

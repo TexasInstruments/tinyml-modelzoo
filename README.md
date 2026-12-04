@@ -55,7 +55,7 @@ tinyml-modelzoo/
    no need to clone anything else.
 3. (or) if you want to directly use this as a Python package and plan to make no model additions/changes, you might as well install the python package directly:
     ```commandline
-    pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_modelzoo-1.6.0-py3-none-any.whl
+    pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_modelzoo-1.7.0-py3-none-any.whl
     ```
 
 ### Running an Example
@@ -243,14 +243,14 @@ purpose-built config for that specific use case.
 
 | Example | Data Type | Description |
 |---------|-----------|--------------|
-| [radar_posture_and_fall_detection](examples/radar_posture_and_fall_detection/) | Radar point cloud | Human posture and fall detection from radar point-cloud frames. |
-| [radar_surface_classification](examples/radar_surface_classification/) | Radar range profile | Classify surface/material type from 1-D FFT range-profile data using xWRL6432. |
+| [radar_posture_and_fall_detection](examples/radar_posture_and_fall_detection/) | Radar point cloud + track | Classify 5 postures (falling, laying, sitting, standing, walking) with `RF_DualStream_PointCloud_19K` on xWRL6432. |
+| [radar_surface_classification](examples/radar_surface_classification/) | Radar range profile | Classify surface/material (e.g. grass vs not grass) from 1-D FFT range-profile data (130 inputs) with `RF_MLP_3L_11K` on xWRL6432. |
 
 ---
 
 ## Available Models
 
-**85 models** are enabled in 1.6.0:
+**85 models** are enabled in 1.7.0:
 
 | Task | Models |
 |------|--------|
@@ -400,9 +400,9 @@ Note: LSTM models are not NPU-supported.
 
 | Model Name | Parameters | Architecture | NPU | Description |
 |------------|------------|--------------|-----|-------------|
-| `RF_MLP_3L_11K` | ~11K | Linear (3-layer) | No | Surface/material classification and posture detection from radar range-profile data |
-| `RF_MLP_4L_19K` | ~19K | Linear (4-layer) | No | Human posture and fall detection from radar point-cloud data |
-| `RF_DualStream_PointCloud_19K` | ~19K | Dual-stream MLP | No | Pose and fall detection — splits velocity and position features from radar point-cloud frames |
+| `RF_MLP_3L_11K` | ~11K (10,982 at 130 inputs) | Linear (3-layer MLP) | No | Surface classification (default for `radar_surface_classification`); also usable for posture detection. xWRL6432 |
+| `RF_MLP_4L_19K` | ~19K (19,298 at 248 inputs; 11,510 at 130) | Linear (4-layer MLP) | No | Flat-vector MLP for posture/fall detection or surface classification; size scales with input features. xWRL6432 |
+| `RF_DualStream_PointCloud_19K` | ~19K (19,421 at frame_size 4; 18,941 at 8, 248 inputs, 5 classes) | Dual-stream MLP (position + velocity) | No | Default for `radar_posture_and_fall_detection`; splits velocity and position features. xWRL6432 |
 
 ---
 
@@ -449,15 +449,31 @@ These categories can look similar from a distance, so here's how to tell them ap
 
 
 
+- [2026-Dec] Release version 1.7.0 of the software
+  <details>
+
+  - Compiler toolchains: C29 CGT updated to `ti-cgt-c29_2.2.2.LTS` and C2000 CGT to `ti-cgt-c2000_25.11.1.LTS`
+  - ModelZoo:
+    - Added a getting-started guide for the TinyML agent skill (beta) in TI CCStudio / VS Code
+    - Documentation refresh (devices, features, on-device training, radar classification); added `LICENSE`
+  - ModelMaker:
+    - Added custom data preparation for time-series tasks (`dataset.custom_data_prep_script`)
+    - `get_set_go` is imported lazily, removing the `runpy` warning for `python -m tinyml_modelmaker.run_tinyml_modelmaker`
+  - TinyVerse:
+    - Multi-GPU (DDP) fixes for export, quantization/QAT, float-metric hand-off and file-level summary
+    - Automatic CPU thread-count tuning for training; `input_names` support in `export_model` and a fixed radar ONNX input node name
+    - Sanity check for validation set size leaving a final batch of one; data loading workers default to 0 on macOS
+  - ModelOptimization: auto-quantization Hessian calculation limited to 8 threads for speed
+  - MLBackend: new `uv`-based desktop installer (Linux/macOS/Windows) and direct-URL TI wheel dependencies
+
+  </details>
 - [2026-Oct] Release version 1.6.0 of the software
   <details>
 
   - Radar:
     - Added `radar_surface_classification` example — classify floor/terrain type from 1-D FFT range-profile data on xWRL6432
-    - Renamed `radar_pose_and_fall_detection` → `radar_posture_and_fall_detection`; updated README and config
     - Added two new radar models: `RF_MLP_3L_11K` (surface + posture classification) and `RF_DualStream_PointCloud_19K` (dual-stream velocity/position split for pose and fall detection)
     - Added `docs/RADAR_PROCESSING_PIPELINE.md` covering the end-to-end radar pre-processing and inference pipeline
-    - Added `examples/radar_posture_and_fall_detection/annotate_radar_dataset.py` for dataset annotation
   - Models: 85 total (up from 83 in 1.5.0)
 
   </details>
@@ -644,7 +660,7 @@ These categories can look similar from a distance, so here's how to tell them ap
 ## Additional Resources
 
 - [User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/index.html) - install methods (pip install or clone), the full examples and applications list, and a section-by-section YAML config reference
-- **Full User Guide (Sphinx)** - the 1.6.0 user guide source lives in [docs/](docs/index.rst): installation (wheel or clone), task types, bring-your-own-data, devices, every example, features, deployment, troubleshooting and a config reference. Build it with `pip install -r docs/requirements.txt && make -C docs html`, then open `docs/_build/html/index.html`.
+- **Full User Guide (Sphinx)** - the 1.7.0 user guide source lives in [docs/](docs/index.rst): installation (wheel or clone), task types, bring-your-own-data, devices, every example, features, deployment, troubleshooting and a config reference. Build it with `pip install -r docs/requirements.txt && make -C docs html`, then open `docs/_build/html/index.html`.
 - [Config YAML Guide](docs/CONFIG_YAML_GUIDE.md) - How to create and adapt an example config YAML: section-by-section skeleton, feature extraction options and useful knobs
 - [Bring Your Own Model (BYOM) Guide](docs/BRING_YOUR_OWN_MODEL.md) - Add your own model to the ModelZoo, train it on an example, and design it for NPU acceleration
 - [Deploying to an SDK Example](docs/DEPLOYING_TO_SDK_EXAMPLE.md) - Copy a run's compiled model, feature-extraction config and golden vectors into an SDK example, then verify on the device

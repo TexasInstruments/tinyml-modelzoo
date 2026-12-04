@@ -58,7 +58,8 @@ _MODEL_MODULES = [
     'feature_extraction',
     'image',
     'radar',
-    'audio'
+    'audio',
+    'object_detection',
 ]
 
 # Central model registry - built dynamically

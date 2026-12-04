@@ -53,13 +53,13 @@ Task Overview
 Task Type Strings and Modules
 -----------------------------
 
-``target_module`` is inferred from ``task_type`` when you leave it out of the config.
+``target_module`` is inferred from ``application_type`` when you leave it out of the config.
 
 .. list-table::
    :header-rows: 1
    :widths: 40 20 40
 
-   * - ``task_type``
+   * - ``application_type``
      - ``target_module``
      - Dataset folder
    * - ``generic_timeseries_classification`` (also ``arc_fault``, ``motor_fault``, ``ecg_classification``,

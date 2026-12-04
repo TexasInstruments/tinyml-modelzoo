@@ -106,7 +106,7 @@ TINPU quantization so that the hardware NPU is used:
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: F28P55
    dataset:
      dataset_name: dc_arc_fault_example_dsk
@@ -132,7 +132,7 @@ used; they are compiled for the CPU:
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_regression
+     application_type: generic_timeseries_regression
      target_device: F28E12
    training:
      model_name: REGR_2k_NPU
@@ -171,7 +171,7 @@ F29H85. Several examples ship an F29H85 configuration, for example
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F29H85
 
 SDKs and Tools

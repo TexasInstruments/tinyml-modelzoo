@@ -15,7 +15,7 @@ example uses signal analysis on a 3-channel input to detect imbalance conditions
 equipment failure.
 
 * **Application**: HVAC systems, industrial fans, predictive maintenance
-* **Task**: time series classification (``task_type: motor_fault``)
+* **Task**: time series classification (``application_type: motor_fault``)
 * **Data**: multivariate, 3 input variables (``variables: 3``)
 * **Dataset**: ``fan_blower_imbalance_dsh`` (resolved from the dataset name)
 * **Device**: F28P55 (``config.yaml``)
@@ -54,7 +54,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: motor_fault
+     application_type: motor_fault
      target_device: F28P55
    dataset:
      dataset_name: fan_blower_imbalance_dsh

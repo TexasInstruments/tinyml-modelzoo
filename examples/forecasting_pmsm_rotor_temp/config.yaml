@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_forecasting
+  application_type: generic_timeseries_forecasting
   target_device: F28P55
 dataset:
   dataset_name: forecasting_pmsm_rotor_temp

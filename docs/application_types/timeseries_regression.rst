@@ -26,7 +26,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_regression'
+     application_type: 'generic_timeseries_regression'
      target_device: 'F28P55'
 
    dataset:
@@ -81,10 +81,10 @@ Task Settings
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``generic_timeseries_regression``
    * - ``target_module``
-     - ``timeseries`` (inferred from ``task_type``)
+     - ``timeseries`` (inferred from ``application_type``)
    * - Data folder
      - ``files/``
    * - Early stopping
@@ -146,7 +146,7 @@ Example: Torque Measurement
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_regression'
+     application_type: 'generic_timeseries_regression'
      target_device: 'F28P55'
 
    dataset:

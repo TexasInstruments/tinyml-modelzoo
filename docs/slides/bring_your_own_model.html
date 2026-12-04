@@ -502,7 +502,7 @@ python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml</div>
             <ul class="checklist">
               <li class="info" style="font-size:clamp(12px,2vh,17px)">Start from <code style="font-family:var(--mono);font-size:0.9em">template_model_description</code> and override only what is specific to your model.</li>
               <li class="info" style="font-size:clamp(12px,2vh,17px)">List every <code style="font-family:var(--mono);font-size:0.9em">target_devices</code> entry you plan to compile for.</li>
-              <li class="info" style="font-size:clamp(12px,2vh,17px)">The description does not need to match the config&#39;s <code style="font-family:var(--mono);font-size:0.9em">task_type</code>: generic models like <code style="font-family:var(--mono);font-size:0.9em">CLS_1k_NPU</code> serve every classification example.</li>
+              <li class="info" style="font-size:clamp(12px,2vh,17px)">The description does not need to match the config&#39;s <code style="font-family:var(--mono);font-size:0.9em">application_type</code>: generic models like <code style="font-family:var(--mono);font-size:0.9em">CLS_1k_NPU</code> serve every classification example.</li>
             </ul>
             <div class="callout red" style="margin:0;font-size:clamp(12px,2vh,17px)"><strong>Watch the comma.</strong> Without a trailing comma on the last existing entry, Python silently joins two strings and your model is reported as <em>not supported</em>.</div>
             <div class="card green" style="display:flex;flex-direction:column;gap:8px;padding:16px 22px;margin-top:auto">

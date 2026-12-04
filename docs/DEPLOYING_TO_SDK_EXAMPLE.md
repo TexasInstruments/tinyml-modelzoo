@@ -54,7 +54,7 @@ Use **`training/quantization/golden_vectors`** (not `training/base/golden_vector
 `mod.a` is compiled for one device (instruction set, NPU or not). Use the device folder that
 matches `target_device` in your config.
 
-**Example by `common.task_type`:**
+**Example by `common.application_type`:**
 
 | Task | Examples (any of them works) |
 |------|------------------------------|

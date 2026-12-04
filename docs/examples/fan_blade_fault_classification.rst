@@ -12,7 +12,7 @@ Example folder: ``examples/fan_blade_fault_classification``
 Overview
 --------
 
-* **Task**: classification of 4 conditions (``task_type: motor_fault``); an anomaly detection variant is also provided
+* **Task**: classification of 4 conditions (``application_type: motor_fault``); an anomaly detection variant is also provided
 * **Sensor**: ADXL355-PMDZ accelerometer (X, Y, Z), 3 variables, default 4 kHz sampling in the capture firmware
 * **Dataset**: ``fan_blade_fault`` from ``https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/fan_blade_fault_dsi.zip``
 * **Model**: ``CLS_4k_NPU`` for the main configs
@@ -114,7 +114,7 @@ Configuration (``config.yaml``)
 .. code-block:: yaml
 
    common:
-     task_type: motor_fault
+     application_type: motor_fault
      target_device: F28P55
    dataset:
      dataset_name: fan_blade_fault

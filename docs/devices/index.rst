@@ -11,7 +11,7 @@ you find your device, see what it supports, and choose the right compilation pre
    Device support in 1.5.0 is **derived from the models**: a device is offered for a
    task only if at least one model for that task lists the device in its
    ``target_devices``. A device that has no model for your task is rejected by
-   ModelMaker with a "task_type ... is not supported for device ..." error. The full
+   ModelMaker with a "application_type ... is not supported for device ..." error. The full
    per-device matrix is in :doc:`device_overview`.
 
 .. toctree::

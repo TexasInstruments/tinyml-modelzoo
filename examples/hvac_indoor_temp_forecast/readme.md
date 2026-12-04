@@ -51,7 +51,7 @@ The YAML file is the core configuration file used in Tiny ML ModelMaker to defin
 ```yaml
 common:
     target_module: 'timeseries'
-    task_type: 'generic_timeseries_forecasting'
+    application_type: 'generic_timeseries_forecasting'
     target_device: 'F28P55'
     run_name: '{date-time}/{model_name}'
     
@@ -62,7 +62,7 @@ dataset:
     input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/hvac_indoor_temp_forecast_dataset.zip
 ```
 
-Important parameters configured here are: task_type set to `generic_timeseries_forecasting`, indicating the type of task being performed.`target_device` set to F28P55, ensuring that the compiled output is optimized for this device. Dataset loading is enabled, with the correct path to the dataset zip folder provided (`input_data_path`). The `data_dir` parameter is automatically detected based on the task type (forecasting tasks use 'files').
+Important parameters configured here are: application_type set to `generic_timeseries_forecasting`, indicating the type of task being performed.`target_device` set to F28P55, ensuring that the compiled output is optimized for this device. Dataset loading is enabled, with the correct path to the dataset zip folder provided (`input_data_path`). The `data_dir` parameter is automatically detected based on the task type (forecasting tasks use 'files').
 
 ### data_processing_feature_extraction section
 

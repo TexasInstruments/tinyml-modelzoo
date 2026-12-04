@@ -21,7 +21,7 @@ Set ``gof_test: True`` and a ``frame_size`` in the ``data_processing_feature_ext
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_classification'
+     application_type: 'generic_timeseries_classification'
      target_device: 'F28P55'
 
    dataset:

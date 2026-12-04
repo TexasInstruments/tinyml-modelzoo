@@ -1,6 +1,6 @@
 common:
     target_module: 'timeseries'
-    task_type: 'generic_timeseries_anomalydetection'
+    application_type: 'generic_timeseries_anomalydetection'
     target_device: 'F28P55'
     run_name: '{date-time}/{model_name}'
 

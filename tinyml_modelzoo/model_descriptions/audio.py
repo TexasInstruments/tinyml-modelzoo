@@ -39,7 +39,7 @@ from ._base import get_model_descriptions_filtered, get_model_description_by_nam
 template_model_description = dict(
     common=dict(
         task_category=constants.TASK_CATEGORY_AUDIO_CLASSIFICATION,
-        task_type=constants.TASK_TYPE_AUDIO_CLASSIFICATION,
+        application_type=constants.APPLICATION_TYPE_AUDIO_CLASSIFICATION,
         generic_model=True,
         model_details='',
     ),
@@ -52,7 +52,7 @@ template_model_description = dict(
         model_name='',
         learning_rate=2e-3,
         model_spec=None,
-        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_AUDIO_CLASSIFICATION],
+        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_AUDIO_CLASSIFICATION],
         target_devices=[],
         training_devices={constants.TRAINING_DEVICE_CPU: True, constants.TRAINING_DEVICE_CUDA: True, constants.TRAINING_DEVICE_MPS: True,},
     ),
@@ -146,11 +146,11 @@ _model_descriptions = {
 enabled_models_list = ['DSCNN_NPU', 'DSCNN_32K_NPU', 'DSCNN_GB_NPU', 'TCDS_ResNet_NPU', 'TCDS_ResNet_FB_NPU']
 
 
-def get_model_descriptions(task_type=None):
+def get_model_descriptions(application_type=None):
     return get_model_descriptions_filtered(
         _model_descriptions,
         enabled_models_list,
-        task_type=task_type,
+        application_type=application_type,
     )
 
 

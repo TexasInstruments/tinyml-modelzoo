@@ -48,7 +48,7 @@ MSPM0G5187 is the most-used target in the 1.5.0 examples: most examples ship a
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: hello_world_example_dsg
@@ -72,7 +72,7 @@ Use ``compile_preset_name: compress_npu_layer_data`` to reduce Flash use, or
 ``MobileNetV2_58k_NPU``, for example in
 `MNIST_image_classification <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/MNIST_image_classification>`_
 and `coffee_bean_classification <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/coffee_bean_classification>`_.
-See :doc:`/task_types/image_classification`.
+See :doc:`/application_types/image_classification`.
 
 MSPM0G3507 and MSPM0G3519
 -------------------------

@@ -28,10 +28,10 @@ Task Settings
 .. list-table::
    :widths: 30 70
 
-   * - ``task_type``
+   * - ``application_type``
      - ``image_classification``
    * - ``target_module``
-     - ``vision`` (inferred from ``task_type`` if you omit it)
+     - ``vision`` (inferred from ``application_type`` if you omit it)
    * - Data folder
      - ``classes/``
    * - Early stopping
@@ -46,7 +46,7 @@ This is ``examples/MNIST_image_classification/config_image_classification_mnist.
 
    common:
      target_module: vision
-     task_type: image_classification
+     application_type: image_classification
      target_device: MSPM0G5187
 
    dataset:

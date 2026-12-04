@@ -187,13 +187,13 @@ Set the task type to `generic_timeseries_anomalydetection` along with other basi
 ```yaml
 common:
     target_module: 'timeseries'
-    task_type: 'generic_timeseries_anomalydetection'
+    application_type: 'generic_timeseries_anomalydetection'
     target_device: 'F28P55'
     run_name: '{date-time}/{model_name}'
 ```
 
 **Key parameters:**
-- `task_type`: Must be `generic_timeseries_anomalydetection` for anomaly detection tasks
+- `application_type`: Must be `generic_timeseries_anomalydetection` for anomaly detection tasks
 - `target_device`: Target MCU (F28P55X in this example)
 
 

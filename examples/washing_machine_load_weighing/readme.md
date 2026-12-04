@@ -68,7 +68,7 @@ The YAML file contains the configurations to define pipelines for dataset loadin
 
 For regression tasks in the common section 
 ``` 
-task_type: 'generic_timeseries_regression'
+application_type: 'generic_timeseries_regression'
 target_device: 'F28P55'
 ``` 
 

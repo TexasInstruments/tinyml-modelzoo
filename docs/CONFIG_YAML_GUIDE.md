@@ -18,7 +18,7 @@ Almost every config follows the same 6-section skeleton
 
 ```yaml
 common:                          # WHAT task, WHICH device
-  task_type: generic_timeseries_classification
+  application_type: generic_timeseries_classification
   target_device: F28P55          # F28P55, MSPM0G5187, F29H85, CC2755, AM263 ...
 
 dataset:                         # WHERE the data is
@@ -55,7 +55,7 @@ compilation: {}                  # {} = default_preset
    If none does, use the generic example for your task:
    `generic_timeseries_classification`, `generic_timeseries_regression`,
    `generic_timeseries_forecasting` or `generic_timeseries_anomalydetection`.
-2. **Set `common`.** Pick `task_type` and `target_device`. Many examples already
+2. **Set `common`.** Pick `application_type` and `target_device`. Many examples already
    ship device-specific variants such as `config_MSPM0.yaml`,
    `config_CC2755.yaml` or `config_CC1352.yaml`. Start from those when available.
 3. **Point `dataset` at your data.** Set `input_data_path` (URL, `.zip` or local

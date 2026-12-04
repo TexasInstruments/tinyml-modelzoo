@@ -28,7 +28,7 @@ Configuration
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_classification'
+     application_type: 'generic_timeseries_classification'
      target_device: 'F28P55'
 
    dataset:
@@ -76,12 +76,12 @@ Task Types and Related Settings
 .. list-table::
    :widths: 35 65
 
-   * - ``task_type``
+   * - ``application_type``
      - ``generic_timeseries_classification`` for your own data. The task types ``arc_fault``,
        ``motor_fault``, ``ecg_classification``, ``blower_imbalance`` and ``pir_detection`` are
        classification variants used by specific examples; they behave the same way.
    * - ``target_module``
-     - ``timeseries`` (inferred from ``task_type`` if you leave it out)
+     - ``timeseries`` (inferred from ``application_type`` if you leave it out)
    * - Data folder
      - ``classes/`` (``dataset.data_dir`` default)
    * - Annotations
@@ -158,7 +158,7 @@ Example: Arc Fault Detection
 .. code-block:: yaml
 
    common:
-     task_type: 'arc_fault'
+     application_type: 'arc_fault'
      target_device: 'F28P55'
 
    dataset:

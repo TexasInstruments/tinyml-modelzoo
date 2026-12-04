@@ -85,7 +85,7 @@ The prepared zip is downloaded automatically from the URL in the config.
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
    dataset:
      dataset_name: esda_nilm_2021_5_variable_4_class_dataset
@@ -112,7 +112,7 @@ microwave, vacuum and washing machine. The example uses a subset (``plaid_nilm_s
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
    dataset:
      dataset_name: plaid_submetered

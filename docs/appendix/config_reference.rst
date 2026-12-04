@@ -62,12 +62,12 @@ Common section
    * - ``target_module``
      - ``'timeseries'``
      - ``timeseries``, ``audio``, ``radar`` or ``image`` (vision module).
-   * - ``task_type``
+   * - ``application_type``
      - ``None`` (required)
      - See the task type list below.
    * - ``task_category``
      - ``None``
-     - Filled in from ``task_type``.
+     - Filled in from ``application_type``.
    * - ``target_device``
      - ``None`` (required)
      - Target MCU, for example ``F28P55``. See the device list below.
@@ -88,7 +88,7 @@ Common section
      - ``False``
      - Set from the model description.
 
-**Task types** (``common.task_type``):
+**Task types** (``common.application_type``):
 
 * Timeseries: ``generic_timeseries_classification``, ``generic_timeseries_regression``,
   ``generic_timeseries_forecasting``, ``generic_timeseries_anomalydetection``
@@ -510,7 +510,7 @@ This is ``examples/dc_arc_fault/config_dsk.yaml`` without comments:
 .. code-block:: yaml
 
    common:
-     task_type: arc_fault
+     application_type: arc_fault
      target_device: F28P55
    dataset:
      dataset_name: dc_arc_fault_example_dsk

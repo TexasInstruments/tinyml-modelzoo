@@ -53,7 +53,7 @@ Users can configure the model pipeline using a YAML configuration file (like sho
 ```yaml
 common:
     target_module: 'timeseries'
-    task_type: 'generic_timeseries_classification'
+    application_type: 'generic_timeseries_classification'
     target_device: 'F28P55'
     run_name: '{date-time}/{model_name}'
 dataset:

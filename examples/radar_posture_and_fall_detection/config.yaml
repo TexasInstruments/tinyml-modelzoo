@@ -2,7 +2,7 @@
 # RADAR POSE & FALL DETECTION APPLICATION 
 ################################################################################
 common:
-  task_type: radar_point_cloud_classification
+  application_type: radar_point_cloud_classification
   target_module: radar
   target_device: xWRL6432
   run_name: '{date-time}_{model_name}'

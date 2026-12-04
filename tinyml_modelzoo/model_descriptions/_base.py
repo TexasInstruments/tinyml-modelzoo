@@ -33,14 +33,14 @@ Base helper functions for model descriptions.
 """
 
 
-def get_model_descriptions_filtered(model_descriptions, enabled_models_list, task_type=None):
+def get_model_descriptions_filtered(model_descriptions, enabled_models_list, application_type=None):
     """
     Filter model descriptions based on enabled models list.
 
     Args:
         model_descriptions: Dictionary of all model descriptions
         enabled_models_list: List of enabled model names
-        task_type: Optional task type filter (not currently used but available for future)
+        application_type: Optional task type filter (not currently used but available for future)
 
     Returns:
         dict: Filtered model descriptions, ordered per enabled_models_list

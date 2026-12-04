@@ -120,7 +120,7 @@ Documentation Structure
    introduction/index
    installation/index
    getting_started/index
-   task_types/index
+   application_types/index
    byod/index
    devices/index
    examples/index
@@ -136,7 +136,7 @@ Documentation Structure
    then follow the :doc:`installation/index` guide to set up your environment.
 
 **Task Types**
-   Learn about the different :doc:`task_types/index` supported and choose the right one for your application.
+   Learn about the different :doc:`application_types/index` supported and choose the right one for your application.
 
 **Working with Data**
    The :doc:`byod/index` (Bring Your Own Data) section explains dataset formats and preparation.

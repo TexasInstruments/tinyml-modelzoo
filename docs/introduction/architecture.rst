@@ -190,7 +190,7 @@ The workflow is driven by one YAML file:
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
    dataset:
      dataset_name: my_dataset

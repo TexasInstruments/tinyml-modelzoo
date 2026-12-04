@@ -12,7 +12,7 @@ defaults, so ``testing: {}`` and ``compilation: {}`` are valid as written.
    * - Section
      - Purpose
    * - ``common``
-     - ``task_type``, ``target_device``; optionally ``projects_path``, ``run_name``
+     - ``application_type``, ``target_device``; optionally ``projects_path``, ``run_name``
    * - ``dataset``
      - ``dataset_name`` and where the data comes from (``input_data_path``: URL, ``.zip`` or folder)
    * - ``data_processing_feature_extraction``
@@ -30,7 +30,7 @@ Minimal Config
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_classification
+     application_type: generic_timeseries_classification
      target_device: F28P55
    dataset:
      dataset_name: generic_timeseries_classification

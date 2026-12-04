@@ -102,7 +102,7 @@ Generic_248Input_Posture_and_Fall_Detection = dict(
         radar_frames_quality_index='per_window',
         radar_feature_ordering='frame_major',
     ),
-    common=dict(task_type=TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION),
+    common=dict(application_type=APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION),
 )
 ```
 
@@ -138,7 +138,7 @@ Generic_130Input_Radar_SurfaceClassification = dict(
         radar_frames_quality_index=None,
         variables=1,
     ),
-    common=dict(task_type=TASK_TYPE_RADAR_SURFACE_CLASSIFICATION),
+    common=dict(application_type=APPLICATION_TYPE_RADAR_SURFACE_CLASSIFICATION),
 )
 ```
 **Result**: 26 bins (6-31 inclusive) x 5 frames = 130 features
@@ -155,7 +155,7 @@ Generic_Radar_SimpleWindowOnly = dict(
         frame_size=8,
         stride_size=0.125,
     ),
-    common=dict(task_type=TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION),
+    common=dict(application_type=APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION),
 )
 ```
 **Notes**:
@@ -189,7 +189,7 @@ Generic_392Input_PointCloudWithTrack_SimpleWindow=dict(
         radar_frames_quality_index='per_window',
         radar_feature_ordering='frame_major',
     ),
-    common=dict(task_type=TASK_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION), )
+    common=dict(application_type=APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION), )
 ```
 
 ---

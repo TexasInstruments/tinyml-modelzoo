@@ -167,7 +167,7 @@ Configuration
 
    common:
      target_module: audio
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: cough_detection
@@ -189,7 +189,7 @@ Configuration
 
 ``num_gpus: 1`` expects a CUDA GPU; use 0 for CPU. The learning rate is kept low for the small dataset. The
 compilation step runs the TI Neural Network Compiler and produces ``model.a`` and ``tvmgen_default.h`` for the
-MSPM0G5187 NPU. For the audio task type see :doc:`/task_types/audio_classification`.
+MSPM0G5187 NPU. For the audio task type see :doc:`/application_types/audio_classification`.
 
 Results
 -------

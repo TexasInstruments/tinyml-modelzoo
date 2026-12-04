@@ -182,7 +182,7 @@ MachineReadable_Default = dict(
         augmentation_transform=[],
     ),
     common=dict(
-        task_type=TASK_TYPE_IMAGE_CLASSIFICATION,
+        application_type=APPLICATION_TYPE_IMAGE_CLASSIFICATION,
     ),
 )
 ``` 
@@ -204,7 +204,7 @@ A later version can extend this dataset to 32x32 or 64x64 for better preservatio
 
 ## Training Configuration and How to Run
 
-The example config `config_MSPM0.yaml` targets `MSPM0G5187` (`task_type: image_classification`, `target_module: vision`) and downloads the prepared dataset from
+The example config `config_MSPM0.yaml` targets `MSPM0G5187` (`application_type: image_classification`, `target_module: vision`) and downloads the prepared dataset from
 `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/machine_readable_code_classification.zip`. It uses the `MachineReadable_Default` feature extraction preset and trains the `Lenet5` model with
 `batch_size: 64`, `training_epochs: 10`, `learning_rate: 0.1`, `weight_decay: 1e-5`, `num_gpus: 0` and `quantization: 2`.
 

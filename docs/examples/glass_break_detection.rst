@@ -87,7 +87,7 @@ Configuration
 
    common:
      target_module: audio
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: glass_break_detection
@@ -109,7 +109,7 @@ Configuration
    compilation: {}
 
 ``quantization: 2`` with ``auto_quantization: False`` runs quantization-aware training with the mixed-precision
-scheme. For the audio task type see :doc:`/task_types/audio_classification`.
+scheme. For the audio task type see :doc:`/application_types/audio_classification`.
 
 Results
 -------

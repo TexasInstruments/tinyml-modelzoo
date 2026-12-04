@@ -152,7 +152,7 @@ Regression with auto-quantization, from ``examples/washing_machine_load_weighing
 .. code-block:: yaml
 
    common:
-     task_type: generic_timeseries_regression
+     application_type: generic_timeseries_regression
      target_device: F28P55
 
    dataset:

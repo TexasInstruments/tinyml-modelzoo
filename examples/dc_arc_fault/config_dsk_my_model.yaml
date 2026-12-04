@@ -1,5 +1,5 @@
 common:
-  task_type: arc_fault
+  application_type: arc_fault
   target_device: F28P55
 dataset:
   dataset_name: dc_arc_fault_example_dsk

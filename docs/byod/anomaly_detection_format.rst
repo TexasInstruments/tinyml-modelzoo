@@ -201,7 +201,7 @@ variables in your configuration:
 See Also
 --------
 
-* :doc:`/task_types/anomaly_detection` - Anomaly detection task type overview
+* :doc:`/application_types/anomaly_detection` - Anomaly detection task type overview
 * :doc:`classification_format` - Classification dataset format
 * :doc:`data_splitting` - Data splitting strategies
 * :doc:`/examples/generic_anomaly_detection` - Complete example

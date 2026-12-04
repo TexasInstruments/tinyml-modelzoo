@@ -1,5 +1,5 @@
 common:
-  task_type: motor_fault
+  application_type: motor_fault
   target_device: CC2755
 dataset:
   dataset_name: fan_blade_fault

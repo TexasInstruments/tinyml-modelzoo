@@ -33,8 +33,8 @@ lookup is case sensitive.
 file and to ``enabled_models_list``, as described in :doc:`/BRING_YOUR_OWN_MODEL`. If you already set
 ``custom_model_path`` and still get ``please check if the given model_name is a supported one``, the installed
 ``tinyml-modelmaker`` predates that option. A related error is
-``task_type: <x> does not match the pretrained model``: the model belongs to a different task than
-``common.task_type``.
+``application_type: <x> does not match the pretrained model``: the model belongs to a different task than
+``common.application_type``.
 
 .. _err-custom-model:
 

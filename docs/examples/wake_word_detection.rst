@@ -102,7 +102,7 @@ Configuration
 
    common:
      target_module: audio
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: wake_word_detection
@@ -126,7 +126,7 @@ Configuration
 ``quantization: 2`` with ``auto_quantization: False`` runs quantization-aware training with the mixed-precision
 scheme above. The example uses a batch size of 4096 and a learning rate of 0.01, as in the config shown here.
 ``num_gpus: 1`` expects a GPU; use 0 for CPU. For the audio
-task type see :doc:`/task_types/audio_classification`.
+task type see :doc:`/application_types/audio_classification`.
 
 Results
 -------

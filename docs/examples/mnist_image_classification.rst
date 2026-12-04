@@ -64,7 +64,7 @@ Configuration
 
    common:
      target_module: vision
-     task_type: image_classification
+     application_type: image_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: mnist_image_classification
@@ -83,7 +83,7 @@ Configuration
 
 ``quantization: 2`` gives INT8 quantization for a smaller model. ``num_gpus: 1`` expects a GPU; use 0 for CPU.
 The image models enabled in 1.5.0 are ``Lenet5``, ``MobileNetV1_28k_NPU`` and ``MobileNetV2_58k_NPU``. For
-the image task type see :doc:`/task_types/image_classification`.
+the image task type see :doc:`/application_types/image_classification`.
 
 Results
 -------

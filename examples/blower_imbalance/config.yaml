@@ -1,5 +1,5 @@
 common:
-  task_type: motor_fault
+  application_type: motor_fault
   target_device: F28P55
 dataset:
   dataset_name: fan_blower_imbalance_dsh

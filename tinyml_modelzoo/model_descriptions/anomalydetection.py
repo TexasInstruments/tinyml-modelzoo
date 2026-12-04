@@ -45,7 +45,7 @@ template_gui_model_properties = []
 template_model_description = dict(
     common=dict(
         task_category=constants.TASK_CATEGORY_TS_ANOMALYDETECTION,
-        task_type=constants.TASK_TYPE_GENERIC_TS_ANOMALYDETECTION,
+        application_type=constants.APPLICATION_TYPE_GENERIC_TS_ANOMALYDETECTION,
         generic_model=True,
         model_details='',
     ),
@@ -58,7 +58,7 @@ template_model_description = dict(
         model_name='',
         learning_rate=2e-3,
         model_spec=None,
-        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.TASK_TYPE_GENERIC_TS_ANOMALYDETECTION],
+        batch_size=constants.TRAINING_BATCH_SIZE_DEFAULT[constants.APPLICATION_TYPE_GENERIC_TS_ANOMALYDETECTION],
         target_devices=[],
         training_devices={constants.TRAINING_DEVICE_CPU: True, constants.TRAINING_DEVICE_CUDA: True, constants.TRAINING_DEVICE_MPS: True,},
     ),
@@ -542,8 +542,8 @@ enabled_models_list = [
 ]
 
 
-def get_model_descriptions(task_type=None):
-    return get_model_descriptions_filtered(_model_descriptions, enabled_models_list, task_type)
+def get_model_descriptions(application_type=None):
+    return get_model_descriptions_filtered(_model_descriptions, enabled_models_list, application_type)
 
 
 def get_model_description(model_name):

@@ -167,7 +167,7 @@ Complete Example
 .. code-block:: yaml
 
    common:
-     task_type: 'generic_timeseries_forecasting'
+     application_type: 'generic_timeseries_forecasting'
      target_device: 'F28P55'
 
    dataset:
@@ -227,6 +227,6 @@ If they are missing, ModelMaker generates ``train``, ``val`` and ``test`` lists 
 See Also
 --------
 
-* :doc:`/task_types/timeseries_forecasting` - Forecasting task overview
+* :doc:`/application_types/timeseries_forecasting` - Forecasting task overview
 * :doc:`/examples/generic_forecasting` - Complete example
 * :doc:`/features/early_stopping` - Early stopping (default on in 1.5.0)

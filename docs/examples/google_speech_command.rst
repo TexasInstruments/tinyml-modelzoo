@@ -115,7 +115,7 @@ Configuration
 
    common:
      target_module: audio
-     task_type: audio_classification
+     application_type: audio_classification
      target_device: MSPM0G5187
    dataset:
      dataset_name: google_speech_commands_12class
@@ -136,7 +136,7 @@ Configuration
    compilation: {}
 
 ``num_gpus: 1`` expects a GPU; use 0 for CPU. Training on this dataset is long compared with the other examples.
-See :doc:`/task_types/audio_classification` for the audio task type.
+See :doc:`/application_types/audio_classification` for the audio task type.
 
 Results
 -------

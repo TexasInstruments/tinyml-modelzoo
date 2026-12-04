@@ -168,7 +168,7 @@ Full example
 .. code-block:: yaml
 
    common:
-     task_type: 'arc_fault'
+     application_type: 'arc_fault'
      target_device: 'F28P55'
 
    dataset:

@@ -370,8 +370,8 @@ model:
 ```
 
 The template marks the model as a generic time series classification model.
-It does not have to match the `task_type` of the example config
-(`config_dsk.yaml` uses `task_type: arc_fault`). Generic classification models
+It does not have to match the `application_type` of the example config
+(`config_dsk.yaml` uses `application_type: arc_fault`). Generic classification models
 such as `CLS_1k_NPU` are used across all classification examples in the same way.
 
 Then add the description name to `enabled_models_list` at the bottom of the

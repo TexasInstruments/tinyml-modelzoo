@@ -4,8 +4,8 @@ common:
   run_name: '{date-time}/{model_name}'
 
 dataset:
-  dataset_name: wifi_csi_occupancy_detection
-  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi.zip
+  dataset_name: wifi_csi_occupancy_detection_5G
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/wifi_presence_detection_dsi_5G.zip
 data_processing_feature_extraction:
   feature_extraction_name: WiFiCSI_128Input_L2Norm2DFFT_64x26Feature_1Frame_52Subcarriers
   # Downsample: 128 Hz -> 64 Hz  (factor = sampling_rate / new_sr = 128 / 64 = 2)

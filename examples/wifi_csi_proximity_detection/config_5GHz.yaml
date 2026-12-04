@@ -1,5 +1,5 @@
 common:
-  task_type: wifi_csi_proximity_detection
+  application_type: wifi_csi_proximity_detection
   target_device: CC35X1
   run_name: '{date-time}/{model_name}'
 

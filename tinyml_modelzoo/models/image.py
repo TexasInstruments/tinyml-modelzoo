@@ -125,6 +125,51 @@ class CNN_IMG_MOBILENETV1_28K_NPU(GenericModelWithSpec):
         model_spec = dict(model_spec=layers)
         return model_spec
 
+class CNN_IMG_MOBILENETV1_025_NPU(GenericModelWithSpec):
+    """
+    NPU-compliant MobileNetV1 with width multiplier 0.25 (the MLPerf Tiny Visual Wake Words reference architecture).
+    - ~214K parameters, ~7.5M MACs at 3x96x96
+    - Built for Visual Wake Words (person / no person, 2 classes) at 96x96 RGB; any input size / class count works.
+
+    Architecture (channels at width 0.25):
+    BatchNorm -> Conv3x3/s2 (8) -> 13 x [DWConv3x3 + PWConv1x1] with strides 1,2,1,2,1,2,1,1,1,1,1,2,1 and
+    output channels 16, 32, 32, 64, 64, 128, 128 x5, 256, 256 -> AdaptiveAvgPool -> FC
+
+    Differences from the reference: ReLU instead of ReLU6 (TINPU clips ReLU outputs to the uint8 range, a ReLU6 would
+    add a float Clip) and a leading BatchNorm for input normalization, like the other NPU image models. No residual adds.
+    Compiled for AM13E2 (TI NPU, 3x96x96, trained): RW ~78 KB unpatched, so it fits the 88 KB SRAM without patching.
+    """
+    WIDTH_MULT = 0.25
+    # (output channels at width 1.0, stride) of the 13 depthwise-separable blocks
+    BLOCKS = [(64, 1), (128, 2), (128, 1), (256, 2), (256, 1), (512, 2)] + [(512, 1)] * 5 + [(1024, 2), (1024, 1)]
+
+    def __init__(self, config, input_features=(96, 96), variables=3, num_classes=2):
+        super().__init__(config, input_features=input_features, variables=variables,
+                         num_classes=num_classes)
+        self.model_spec = self.gen_model_spec()
+        self._init_model_from_spec(model_spec=self.model_spec, variables=self.variables,
+                                   input_features=self.input_features, num_classes=self.num_classes)
+
+    def gen_model_spec(self):
+        layers = py_utils.DictPlus()
+        layers += {'0': dict(type='BatchNormLayer', num_features=self.variables)}
+        c = int(32 * self.WIDTH_MULT)
+        layers += {'1': dict(type='ConvBNReLULayer', in_channels=self.variables, out_channels=c, kernel_size=(3, 3),
+                             stride=(2, 2), padding=(1, 1))}
+        k = 2
+        for co, s in self.BLOCKS:
+            co = int(co * self.WIDTH_MULT)
+            layers += {str(k): dict(type='ConvBNReLULayer', in_channels=c, out_channels=c, kernel_size=(3, 3),
+                                    stride=(s, s), padding=(1, 1), groups=c)}
+            layers += {str(k + 1): dict(type='ConvBNReLULayer', in_channels=c, out_channels=co, kernel_size=(1, 1),
+                                        stride=(1, 1), padding=(0, 0))}
+            c, k = co, k + 2
+        layers += {str(k): dict(type='AdaptiveAvgPoolLayer', output_size=(1, 1))}
+        layers += {str(k + 1): dict(type='ReshapeLayer', ndim=2)}
+        layers += {str(k + 2): dict(type='LinearLayer', in_features=c, out_features=self.num_classes)}
+        return dict(model_spec=layers)
+
+
 class CNN_IMG_MOBILENETV2_58K_NPU(GenericModelWithSpec):
     """
     NPU-compliant MobileNetV2-inspired probe model.                                                                                                                          Closest possible sequential approximation of MobileNetV2
@@ -257,5 +302,6 @@ class InvertedResidualBlockTinyQuantFriendly(torch.nn.Module):
 __all__ = [
     'CNN_LENET5',
     'CNN_IMG_MOBILENETV1_28K_NPU',
+    'CNN_IMG_MOBILENETV1_025_NPU',
     'CNN_IMG_MOBILENETV2_58K_NPU',
 ]

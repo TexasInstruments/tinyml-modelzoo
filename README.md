@@ -191,6 +191,7 @@ purpose-built config for that specific use case.
 | [nilm_appliance_usage_classification](examples/nilm_appliance_usage_classification/) | Voltage/Current | Non-Intrusive Load Monitoring - identify active appliances. |
 | [PLAID_nilm_classification](examples/PLAID_nilm_classification/) | Voltage/Current | Appliance identification using the PLAID dataset. |
 | [wifi_csi_presence_detection](examples/wifi_csi_presence_detection/) | Wi-Fi CSI | Device-free human presence detection from Wi-Fi Channel State Information. |
+| [wifi_csi_proximity_detection](examples/wifi_csi_proximity_detection/) | Wi-Fi CSI | Few-shot proximity detection (empty / near / far) from Wi-Fi CSI with a prototypical network. |
 
 ### Regression
 
@@ -238,6 +239,13 @@ purpose-built config for that specific use case.
 | [MNIST_image_classification](examples/MNIST_image_classification/) | Image | Handwritten digit recognition (MNIST dataset). |
 | [machine_readable_code_classification](examples/machine_readable_code_classification/) | Image | Classify QR codes, barcodes, and other symbols (28×28 images). |
 | [coffee_bean_classification](examples/coffee_bean_classification/) | Image | Classify coffee bean quality from images. |
+| [visual_wake_words](examples/visual_wake_words/) | Image | Person / no person detection (Visual Wake Words, COCO) with `MobileNetV1_025_NPU` on AM13E2. |
+
+### Object Detection
+
+| Example | Data Type | Description |
+|---------|-----------|--------------|
+| [widerface](examples/widerface/) | Image | Face detection (WiderFace) with `YUNET_NPU` on AM13E2. |
 
 ### Radar Classification
 
@@ -250,18 +258,19 @@ purpose-built config for that specific use case.
 
 ## Available Models
 
-**85 models** are enabled in 1.7.0:
+**88 models** are enabled in 1.7.0:
 
 | Task | Models |
 |------|--------|
-| Classification (timeseries) | 38 |
+| Classification (timeseries) | 39 |
 | Regression | 11 |
 | Forecasting | 12 |
 | Anomaly Detection | 13 |
 | Audio Classification | 5 |
-| Image Classification | 3 |
+| Image Classification | 4 |
+| Object Detection | 1 |
 | Radar Classification | 3 |
-| **Total** | **85** |
+| **Total** | **88** |
 
 The counts are the entries of each task's `enabled_models_list` (radar models are part of the classification list; audio and image lists live in `tinyml-modelmaker`). A model must be in this list to be selectable through `training.model_name`.
 
@@ -320,6 +329,7 @@ For detailed guidelines, see [NPU Configuration Guidelines](docs/NPU_CONFIGURATI
 | `FanImbalance_model_3_t` | Varies | Specialized | No | Fan imbalance variant 3 |
 | `PIRDetection_model_1_t` | Varies | Specialized | No | PIR-based presence detection |
 | `WiFiPresDet_4.7k_CDE` | ~4.7K | CNN | No | Wi-Fi CSI presence detection. CC35X1 only. |
+| `WiFiProxDet_6.8k_CDE` | ~6.8K | Prototypical encoder (CNN) | No | Few-shot Wi-Fi CSI proximity detection (empty / near / far); outputs a 32-d embedding. CC35X1 only. |
 | `ECG_55k_NPU` | ~55K | CNN | Yes | ECG classification: 12 Conv+BatchNorm+ReLU layers, MaxPool and a Linear layer |
 | `ElectricalFault_model_40k_t` | ~40K | CNN | Yes | Electrical (transmission line) fault classification: 6 channels x 128 steps, 6 fault classes. MSPM0 only |
 
@@ -394,7 +404,14 @@ Note: LSTM models are not NPU-supported.
 |------------|------------|--------------|-----|-------------|
 | `Lenet5` | ~60K | LeNet-5 | No | Classic CNN for image classification |
 | `MobileNetV1_28k_NPU` | ~28K | MobileNetV1-style DW-Sep | Yes | Compact NPU-optimized image classifier |
+| `MobileNetV1_025_NPU` | ~214K | MobileNetV1-0.25 DW-Sep | Yes | Visual Wake Words (person / no person), 3x96x96 RGB. AM13E2 only. |
 | `MobileNetV2_58k_NPU` | ~58K | MobileNetV2-style DW-Sep | Yes | Inverted residual image classifier |
+
+### Object Detection Models
+
+| Model Name | Parameters | Architecture | NPU | Description |
+|------------|------------|--------------|-----|-------------|
+| `YUNET_NPU` | Varies | YuNet-style anchor-free detector (DW-Sep + FPN) | Yes | Face detection, 1x96x192 grayscale, 3-level head (strides 8/16/32). AM13E2 only. |
 
 ### Radar Classification Models
 
@@ -435,6 +452,8 @@ No changes required outside this repo.
 
 **Anomaly Detection** uses autoencoders to learn "normal" patterns; reconstruction error indicates anomalies. Best for: "Is this behavior normal?"
 
+**Object Detection** locates objects in an image and returns bounding boxes with scores. Best for: "Where are the faces in this frame?"
+
 **Audio Classification** extracts MFCC features from a fixed-length audio window and classifies into keyword or sound categories. Best for: "What keyword was spoken?", "What sound event occurred?"
 
 These categories can look similar from a distance, so here's how to tell them apart:
@@ -452,6 +471,13 @@ These categories can look similar from a distance, so here's how to tell them ap
 - [2026-Dec] Release version 1.7.0 of the software
   <details>
 
+  - Compiler: TI MCU Neural Network Compiler (`ti-mcu-nnc` / `ti_mcu_nnc`) upgraded to 2.1.3 (was 2.1.2)
+  - Applications Supported: new object detection, person detection and proximity detection applications
+    - **Object detection** (new task type `object_detection`): face detection on AM13E2 with the new `YUNET_NPU` model, trained on WiderFace (`examples/widerface`). Float training, QAT, ONNX export and WiderFace AP scoring in one run; reference AP 0.53 float and QAT
+    - **Person detection** (Visual Wake Words): new `MobileNetV1_025_NPU` image classifier and `VWW_Default` preset on AM13E2 (`examples/visual_wake_words`); 84.1% int8 test accuracy, 48.7 ms per image on AM13E230
+    - **Proximity detection**: few-shot Wi-Fi CSI proximity detection (empty / near / far) on CC35X1 with the new `WiFiProxDet_6.8k_CDE` prototypical encoder (`examples/wifi_csi_proximity_detection`). Adds the `timeseries_classification_few_shot` task category, episodic training and the `dataset.k_shot`, `dataset.n_episodes` and `dataset.test_draws` settings
+  - Models: 88 total (up from 85 in 1.6.0): +1 timeseries classification, +1 image classification, +1 object detection
+  - Documentation: user guide rebuilt for 1.7.0 with new Object Detection and Few-Shot Learning pages and three new example pages
   - Compiler toolchains: C29 CGT updated to `ti-cgt-c29_2.2.2.LTS` and C2000 CGT to `ti-cgt-c2000_25.11.1.LTS`
   - ModelZoo:
     - Added a getting-started guide for the TinyML agent skill (beta) in TI CCStudio / VS Code

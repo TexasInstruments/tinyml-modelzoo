@@ -30,7 +30,7 @@ Python
 
    * ``tinyml_modelzoo`` declares ``requires-python >=3.10,<3.15`` and 1.5.0 added
      Python 3.14 / PyTorch 2.11 compatibility, so training works on Python 3.10 to 3.14.
-   * The TI Neural Network Compiler wheel (``ti_mcu_nnc 2.1.2``) that ModelMaker uses for
+   * The TI Neural Network Compiler wheel (``ti_mcu_nnc 2.1.3``) that ModelMaker uses for
      compilation is only installed on Python 3.10 (its dependency marker is
      ``python_version < '3.11'``). On Python 3.11 or later, pip skips it silently and the
      compile step is not available.

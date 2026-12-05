@@ -117,6 +117,8 @@ The preset sets image size, channels and normalization:
      - RGB, resized, 3 channels
    * - ``CoffeeBean_Augmentation_Default``
      - RGB, 128x128, with random flips, rotation and colour jitter
+   * - ``VWW_Default``
+     - RGB, 96x96, mean and scale 0.5, random flip and colour jitter (Visual Wake Words, new in 1.7.0)
 
 Available Models
 ----------------
@@ -133,6 +135,8 @@ Enabled in ``tinyml-modelmaker`` for this task (``enabled_models_list``):
      - Classic CNN for small grayscale images (MNIST example)
    * - ``MobileNetV1_28k_NPU``
      - NPU-friendly MobileNetV1 variant (about 28k parameters, used in the coffee-bean example)
+   * - ``MobileNetV1_025_NPU``
+     - MobileNetV1 width 0.25, the MLPerf Tiny Visual Wake Words reference (about 214k parameters, AM13E2, new in 1.7.0)
    * - ``MobileNetV2_58k_NPU``
      - NPU-friendly MobileNetV2 variant (about 58k parameters)
 
@@ -140,7 +144,7 @@ Current Limitations
 -------------------
 
 * Small image sizes are recommended (28x28 up to about 128x128).
-* Only classification is supported; there is no detection or segmentation task.
+* This task only classifies whole images. For bounding boxes see :doc:`object_detection` (new in 1.7.0); there is no segmentation task.
 
 Examples
 --------
@@ -148,6 +152,7 @@ Examples
 * :doc:`/examples/mnist_image_classification` - Handwritten digits (``Lenet5``)
 * :doc:`/examples/coffee_bean_classification` - Coffee bean classification (``MobileNetV1_28k_NPU``)
 * :doc:`/examples/machine_readable_code_classification` - Machine-readable code classification
+* :doc:`/examples/visual_wake_words` - Person / no person detection (``MobileNetV1_025_NPU``, AM13E2, new in 1.7.0)
 
 Preparing Image Data
 --------------------
@@ -184,6 +189,7 @@ Tips
 See Also
 --------
 
+* :doc:`object_detection` - Object detection
 * :doc:`timeseries_classification` - Time series classification
 * :doc:`/byod/data_splitting` - Splits
 * `TI Edge AI <https://www.ti.com/tool/EDGE-AI-STUDIO>`_ - For advanced image tasks

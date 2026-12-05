@@ -13,6 +13,7 @@ Features of Tiny ML ModelZoo that help you prepare data, make models smaller and
    early_stopping
    training_performance
    neural_architecture_search
+   few_shot_learning
 
 .. toctree::
    :maxdepth: 2
@@ -35,6 +36,12 @@ Features of Tiny ML ModelZoo that help you prepare data, make models smaller and
    :caption: On-device training
 
    ondevice_training
+
+New in 1.7.0
+============
+
+* :doc:`few_shot_learning`: episodic prototypical-network training for classes defined on the device (Wi-Fi CSI proximity detection).
+* :doc:`feature_extraction`: the ``WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers`` and ``VWW_Default`` presets.
 
 New in 1.5.0
 ============

@@ -110,6 +110,8 @@ Timeseries Classification
      - Hand gestures from a 3-axis accelerometer.
    * - :doc:`wifi_csi_presence_detection`
      - Presence detection from Wi-Fi CSI on CC35X1 (new in 1.5.0).
+   * - :doc:`wifi_csi_proximity_detection`
+     - Few-shot proximity (empty / near / far) from Wi-Fi CSI on CC35X1 (new in 1.7.0).
 
 Timeseries Regression
 ---------------------
@@ -188,6 +190,20 @@ Image Classification
      - QR code vs barcode vs other.
    * - :doc:`coffee_bean_classification`
      - Coffee roast level classification.
+   * - :doc:`visual_wake_words`
+     - Person / no person detection on AM13E2 with MobileNetV1-0.25 (new in 1.7.0).
+
+Object Detection
+----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Example
+     - Description
+   * - :doc:`widerface_face_detection`
+     - Face detection with YuNet (``YUNET_NPU``) on AM13E2 (new in 1.7.0).
 
 Radar
 -----
@@ -231,6 +247,7 @@ All Example Pages
    fall_detection_classification
    dynamic_hand_gesture_recognition
    wifi_csi_presence_detection
+   wifi_csi_proximity_detection
    torque_measurement_regression
    induction_motor_speed_prediction
    washing_machine_regression
@@ -247,6 +264,8 @@ All Example Pages
    mnist_image_classification
    machine_readable_code_classification
    coffee_bean_classification
+   visual_wake_words
+   widerface_face_detection
    image_classification_example
    radar_posture_and_fall_detection
    radar_surface_classification

@@ -2,7 +2,7 @@
 Supported Task Types
 ====================
 
-Tiny ML ModelZoo supports seven machine learning tasks, all optimized
+Tiny ML ModelZoo supports eight machine learning tasks, all optimized
 for deployment on resource-constrained microcontrollers.
 
 .. toctree::
@@ -14,6 +14,7 @@ for deployment on resource-constrained microcontrollers.
    timeseries_forecasting
    anomaly_detection
    image_classification
+   object_detection
    audio_classification
    radar_classification
    /RADAR_PROCESSING_PIPELINE
@@ -41,8 +42,11 @@ Task Overview
      - Identify abnormal patterns using autoencoders
      - Equipment health monitoring, predictive maintenance
    * - :doc:`image_classification`
-     - Categorize images into classes
-     - Visual inspection, digit recognition
+     - Categorize images into classes (Visual Wake Words person detection in 1.7.0)
+     - Visual inspection, digit recognition, person / no person
+   * - :doc:`object_detection`
+     - Locate objects in an image with bounding boxes and scores (new in 1.7.0)
+     - Face detection (WiderFace)
    * - :doc:`audio_classification`
      - Categorize short audio clips (new in 1.5.0)
      - Keyword spotting, wake word, cough and glass break detection
@@ -78,6 +82,12 @@ Task Type Strings and Modules
    * - ``image_classification``
      - ``vision``
      - ``classes/``
+   * - ``object_detection``
+     - ``vision``
+     - ``images/`` and ``annotations/`` (WiderFace format)
+   * - ``wifi_csi_proximity_detection`` (few-shot, new in 1.7.0)
+     - ``timeseries``
+     - ``classes/`` and required ``annotations/`` lists
    * - ``audio_classification``
      - ``audio``
      - ``classes/``

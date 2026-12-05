@@ -42,7 +42,7 @@ Target Applications
    radar point cloud and surface classification.
 
 **Audio and vision**
-   Keyword and wake word detection, cough and glass break detection, image classification.
+   Keyword and wake word detection, cough and glass break detection, image classification, person detection and face detection.
 
 Key Capabilities
 ----------------
@@ -64,6 +64,8 @@ Key Capabilities
      - Classify audio from MFCC features
    * - Image Classification
      - Categorize images into classes
+   * - Object Detection
+     - Locate objects in an image with bounding boxes (new in 1.7.0)
    * - Radar Classification
      - Classify point-cloud frames or FFT range profiles from radar sensors
 
@@ -85,7 +87,7 @@ families. See :doc:`/devices/index` for details.
 
 The ``examples/`` folder ships ready-to-run applications (the generic ones for each task
 plus dedicated applications such as arc fault, motor bearing fault, ECG, wake word and
-Wi-Fi presence detection), and the model zoo contains 85 models. See
+Wi-Fi presence and proximity detection, face detection and person detection), and the model zoo contains 88 models. See
 :doc:`/examples/index` and :doc:`/appendix/model_zoo_reference`.
 
 **Model optimization**
@@ -99,6 +101,15 @@ Wi-Fi presence detection), and the model zoo contains 85 models. See
 Select devices (F28P55, MSPM0G5187, AM13E2) include TI's TinyEngine NPU for
 hardware-accelerated inference with faster execution and lower power. See
 :doc:`/NPU_CONFIGURATION_GUIDELINES`.
+
+What's New in 1.7.0
+-------------------
+
+* **Object detection**: a new task type with the ``YUNET_NPU`` face detector on AM13E2 (``examples/widerface``). See :doc:`/application_types/object_detection`
+* **Person detection**: Visual Wake Words with ``MobileNetV1_025_NPU`` on AM13E2 (``examples/visual_wake_words``). See :doc:`/examples/visual_wake_words`
+* **Proximity detection**: few-shot Wi-Fi CSI proximity detection with ``WiFiProxDet_6.8k_CDE`` on CC35X1. See :doc:`/features/few_shot_learning`
+* TI MCU Neural Network Compiler (``ti_mcu_nnc``) upgraded to 2.1.3
+* 88 models (was 85)
 
 What's New in 1.6.0
 -------------------

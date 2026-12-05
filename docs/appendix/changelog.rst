@@ -9,8 +9,16 @@ Version 1.7.0
 
 *Current Release (2026-Dec)*
 
+**New applications and task types:**
+
+* **Object detection** (new task type ``object_detection``): face detection on AM13E2 with the new ``YUNET_NPU`` model, a YuNet-style anchor-free detector (3-level head at strides 8/16/32, SimOTA assignment, EIoU box loss) trained on WiderFace. The example is ``examples/widerface`` (``GenericFaceDetectionDataset``, 96x192 grayscale, float training, QAT, ONNX export with landmark outputs pruned, WiderFace AP scoring). Reference run: AP 0.53 float and 0.53 QAT; compiled RW 78,780 B, RO 200,649 B, code 43,700 B. See :doc:`/application_types/object_detection`
+* **Person detection** (Visual Wake Words): new ``MobileNetV1_025_NPU`` image classification model (about 214K parameters, AM13E2), the ``VWW_Default`` feature-extraction preset and the ``examples/visual_wake_words`` example. Reference run: 84.1 % int8 test accuracy, 48.7 ms per image on an AM13E230 LaunchPad. See :doc:`/examples/visual_wake_words`
+* **Proximity detection** (few-shot): new task category ``timeseries_classification_few_shot`` with an episodic prototypical-network trainer, new ``wifi_csi_proximity_detection`` application type, the ``WiFiProxDet_6.8k_CDE`` model (6.8K parameters, 32-dimensional embedding) for CC35X1, the ``GenericTSClassificationFewShot`` dataset loader, new ``dataset.k_shot``, ``dataset.n_episodes`` and ``dataset.test_draws`` keys and the ``WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers`` preset. The example is ``examples/wifi_csi_proximity_detection``. See :doc:`/features/few_shot_learning`
+* Models: 88 enabled (was 85): 1 new classification model, 1 new image classification model and the first object detection model
+
 **Compiler toolchains:**
 
+* TI MCU Neural Network Compiler (``ti_mcu_nnc``) upgraded to **2.1.3** (was 2.1.2)
 * C29 code generation tools updated to ``ti-cgt-c29_2.2.2.LTS`` (was 2.2.1) and C2000 tools to ``ti-cgt-c2000_25.11.1.LTS`` (the vision module was on 25.11.0). The ``setup_f29clang_tools.sh`` installer scripts in ModelMaker and MLBackend download the 2.2.2 installer.
 
 **ModelZoo:**

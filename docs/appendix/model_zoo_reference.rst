@@ -19,13 +19,13 @@ config YAML. Set ``training.model_name`` to one of the names below.
      classification descriptions but is not in ``enabled_models_list``, so it is not selectable until you follow
      that guide to enable it. It is not counted below.
 
-Count: 41 classification (38 timeseries + 3 radar) + 11 regression + 12 forecasting + 13 anomaly detection = 77 models, plus
-5 audio and 3 image classification models, 85 enabled models in total (the README lists the same 85).
+Count: 42 classification (39 timeseries + 3 radar) + 11 regression + 12 forecasting + 13 anomaly detection = 78 models, plus
+5 audio, 4 image classification and 1 object detection models, 88 enabled models in total (the README lists the same 88).
 
 Timeseries classification (also used by radar classification)
 -------------------------------------------------------------
 
-Source: ``tinyml_modelzoo/model_descriptions/classification.py`` (39 models).
+Source: ``tinyml_modelzoo/model_descriptions/classification.py`` (42 models, 39 timeseries + 3 radar).
 
 .. list-table::
    :header-rows: 1
@@ -199,6 +199,10 @@ Source: ``tinyml_modelzoo/model_descriptions/classification.py`` (39 models).
      - 4.7k
      - no
      - CC35X1
+   * - ``WiFiProxDet_6.8k_CDE``
+     - 6.8k
+     - no
+     - CC35X1 (few-shot prototypical encoder, new in 1.7.0)
 
 Timeseries regression
 ---------------------
@@ -423,7 +427,7 @@ Source: ``tinyml_modelmaker/ai_modules/audio/training/tinyml_tinyverse/audio_cla
 Image classification
 --------------------
 
-Source: ``tinyml_modelmaker/ai_modules/vision/training/tinyml_tinyverse/image_classification.py`` (3 models).
+Source: ``tinyml_modelmaker/ai_modules/vision/training/tinyml_tinyverse/image_classification.py`` (4 models).
 
 .. list-table::
    :header-rows: 1
@@ -441,10 +445,32 @@ Source: ``tinyml_modelmaker/ai_modules/vision/training/tinyml_tinyverse/image_cl
      - ~28k (from name)
      - yes
      - MSPM0G3507, MSPM0G3519, MSPM0G5187, AM13E2
+   * - ``MobileNetV1_025_NPU``
+     - ~214k
+     - yes
+     - AM13E2 (Visual Wake Words, new in 1.7.0)
    * - ``MobileNetV2_58k_NPU``
      - ~58k (from name)
      - yes
      - MSPM0G3507, MSPM0G3519, MSPM0G5187, AM13E2
+
+Object detection
+----------------
+
+Source: ``tinyml_modelmaker/ai_modules/vision/training/tinyml_tinyverse/object_detection.py`` (1 model, new in 1.7.0).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 8 62
+
+   * - Model
+     - Params
+     - NPU
+     - Target devices
+   * - ``YUNET_NPU``
+     - -
+     - yes
+     - AM13E2
 
 Model counts
 ------------
@@ -454,8 +480,8 @@ Model counts
 
    * - Group
      - Enabled models
-   * - Classification (38 timeseries + 3 radar)
-     - 41
+   * - Classification (39 timeseries + 3 radar)
+     - 42
    * - Timeseries regression
      - 11
    * - Timeseries forecasting
@@ -465,11 +491,13 @@ Model counts
    * - Audio classification
      - 5
    * - Image classification
-     - 3
+     - 4
+   * - Object detection
+     - 1
    * - Total
-     - 85
+     - 88
 
-The total is the number of entries in the enabled model lists of the 1.7.0 source: 85.
+The total is the number of entries in the enabled model lists of the 1.7.0 source: 88.
 
 See also :doc:`/BRING_YOUR_OWN_MODEL` to add your own model, and :doc:`config_reference` for the
 ``training`` section keys.

@@ -157,6 +157,8 @@ features per frame, and concatenates 8 frames (512 features to the model).
      - Fall detection
    * - ``WiFiCSI_128Input_L2Norm2DFFT_64x26Feature_1Frame_52Subcarriers``
      - WiFi CSI presence detection
+   * - ``WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers``
+     - WiFi CSI proximity detection (few-shot, new in 1.7.0)
    * - ``ECG2500Input_Roundoff_1Frame``
      - ECG classification
    * - ``Custom_ArcFault``, ``Custom_ArcFault_MSPM0``,``Custom_MotorFault``, ``Custom_MotorFault_MSPM0``,

@@ -403,7 +403,7 @@ Choosing a Device
 -----------------
 
 * **Start from the task.** Check the *Tasks* column. Image classification runs on
-  MSPM0 and AM13E2, audio classification on MSPM0G5187, radar classification on
+  MSPM0 and AM13E2, object detection on AM13E2, audio classification on MSPM0G5187, radar classification on
   xWRL6432, and F28E12 supports regression, forecasting and anomaly detection only.
 * **Prefer an NPU device** (F28P55, MSPM0G5187, AM13E2) for larger convolutional models
   or tight latency budgets.

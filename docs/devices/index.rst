@@ -70,6 +70,14 @@ Device Families at a Glance
      - Arm Cortex-M4
      - None
 
+What's New for Devices in 1.7.0
+-------------------------------
+
+* **AM13E2 object detection and person detection.** ``YUNET_NPU`` (face detection) and
+  ``MobileNetV1_025_NPU`` (Visual Wake Words) run on the AM13E2 NPU.
+* **CC35X1 proximity detection.** The few-shot ``WiFiProxDet_6.8k_CDE`` model targets the CC35X1.
+* **Compiler.** ``ti_mcu_nnc`` 2.1.3.
+
 What's New for Devices in 1.5.0
 -------------------------------
 

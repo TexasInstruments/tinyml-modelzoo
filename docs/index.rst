@@ -58,7 +58,7 @@ Quick Links
       :link-type: doc
       :class-card: sd-border-0 sd-shadow-sm
 
-      Ready-to-run examples: arc fault, motor bearing fault, wake word, radar and more.
+      Ready-to-run examples: arc fault, motor bearing fault, wake word, radar, face and person detection and more.
 
       +++
       :bdg-success:`Ready-to-Run`
@@ -101,7 +101,7 @@ What is Tiny ML ModelZoo?
 Tiny ML ModelZoo is Texas Instruments' complete solution for bringing AI to microcontrollers.
 The toolchain enables you to:
 
-* **Train** machine learning models for time series, audio, image and radar tasks
+* **Train** machine learning models for time series, audio, image, object detection and radar tasks
 * **Optimize** models using quantization (2-bit, 4-bit, 8-bit, mixed precision) for embedded deployment
 * **Compile** models to run efficiently on TI MCUs, with optional NPU acceleration
 * **Deploy** models using Code Composer Studio (CCS) and the device SDK examples

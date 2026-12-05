@@ -22,7 +22,7 @@ docs/source/generated/
 docs/source/models/generated/
 # pytorch-sphinx-theme gets installed here
 docs/src
-
+user_guide
 .coverage
 htmlcov
 .*.swp

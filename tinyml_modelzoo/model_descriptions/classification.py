@@ -1579,7 +1579,8 @@ _model_descriptions = {
                 generic_model=False,
                 application_type=constants.APPLICATION_TYPE_RADAR_POINT_CLOUD_CLASSIFICATION,
                 task_category=constants.TASK_CATEGORY_RADAR_CLASSIFICATION,
-                model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame, 19k params'
+                model_details='Pose and Fall Detection model for Radar Point Cloud data enabling splitting of velocity and position features in a radar frame, 19k params',
+                help_url="file://models/RF_DualStream_PointCloud_19K/RF_DualStream_PointCloud_19K.md"
             ),
             'training': dict(
                 model_training_id='RF_DualStream_PointCloud_19K',  # Must match class name in models/!

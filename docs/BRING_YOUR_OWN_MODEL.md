@@ -140,6 +140,7 @@ What you get:
 |---|---|---|
 | `custom_model_path does not exist or is not a file` | Path typo or file not deployed | Use an absolute path |
 | `BYOM: model 'MyModel' not found in '/path/to/my_model.py'` | Class name doesn't match `model_name` | Class name and `training.model_name` must be identical |
+| `AttributeError: module 'tinyml_proprietary_models' has no attribute 'MyModel'` | Backend 1.6.0 (`tinyml-mlbackend`) raised for names that are not proprietary models, so `custom_model_path` was never read | Update the backend. Also, do not name your model after a proprietary one (e.g. `ArcFault_model_200_t`): that one is used instead |
 | `UserWarning: BYOM model 'MyModel' __init__ did not accept variables/...` | Plain `nn.Module` constructor ignores shape params | Add `variables=1, num_classes=2, input_features=512, **kwargs` to `__init__` |
 
 > **Note:** If your file also defines a `get_model(model_name)` function, that takes priority over bare class discovery.

@@ -48,17 +48,22 @@ Custom model file (``custom_model_path``) errors
    training.custom_model_path does not exist or is not a file: /path/to/my_model.py
    ValueError: BYOM: model 'MyModel' not found in '/path/to/my_model.py'. Define a class named 'MyModel' or a get_model() function in that file.
    UserWarning: BYOM model 'MyModel' __init__ did not accept variables/num_classes/input_features kwargs. Instantiating with no arguments.
+   AttributeError: module 'tinyml_proprietary_models' has no attribute 'MyModel'
 
 **Cause** The first message means the path is wrong (use an absolute path). The second means the file has no class
 whose name equals ``training.model_name`` (the match is exact and case sensitive). The warning means a plain
 ``torch.nn.Module`` has an ``__init__`` that does not take ``variables``, ``num_classes`` and ``input_features``, so it was
-built with no arguments and the model will not fit your data.
+built with no arguments and the model will not fit your data. The ``AttributeError`` comes from the 1.6.0 backend
+(``tinyml-mlbackend``): its ``tinyml_proprietary_models`` lookup raised an error for any name that is not a proprietary
+model, so the file in ``custom_model_path`` was never read. Later builds fall through to your file.
 
 **Fix** Correct the path or the class name. Declare
 ``def __init__(self, variables=1, num_classes=2, input_features=512, **kwargs)``. The model must return
 ``(batch, num_classes)``. If the run instead stops with
 ``please check if the given model_name is a supported one: <name>``, the installed ``tinyml-modelmaker`` predates
-``custom_model_path``; update it. See :doc:`/BRING_YOUR_OWN_MODEL`.
+``custom_model_path``; update it. For the ``AttributeError``, update the backend. Do not give your model the name of a
+proprietary model (for example ``ArcFault_model_200_t``), because the proprietary model is used instead of your file.
+See :doc:`/BRING_YOUR_OWN_MODEL`.
 
 .. _err-python-311:
 

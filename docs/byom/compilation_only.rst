@@ -57,8 +57,17 @@ ONNX file is already an NPU-quantized model, set the level so that the NPU targe
      model_name: 'my_model'
      quantization: 2
 
+``training.quantization: 2`` only selects the compile target. It does not convert the model, and ModelMaker does not
+check the ONNX file. A model exported with ``quantization: 1`` (generic quantization) still compiles with
+``ti-npu type=hard``, but the compiler reports ``skip_normalize failed to find input feature normalization sequence``
+(the library still expects floating point input), and layers such as ``MAXPOOL`` may not be offloaded. For NPU
+deployment, bring an ONNX file that was trained and exported with ``quantization: 2``.
+
 A float model compiles for the software path and is not accelerated by the NPU. Quantize it first, for example with
 the wrappers described in :doc:`/features/quantization`.
+
+The ``data_processing_feature_extraction`` section is not needed. If it is missing, the default feature extraction
+preset is used, which has no effect on a compile-only run.
 
 Running the compilation
 =======================
@@ -95,6 +104,22 @@ The compiled artifacts are written to the ``compilation`` folder of the run
    used by the deployment guides come from a training run, and a compile-only run does not create them. See
    :doc:`/DEPLOYING_TO_SDK_EXAMPLE`. This page describes what the 1.5.0 ModelMaker code supports; the flow was not
    re-run end to end for this guide.
+
+Running with the backend ``run.py``
+===================================
+
+With ``tinyml-mlbackend`` pass the ONNX file as ``model_path`` in ``--run_args``, as an absolute path. The nested form
+``{"compilation": {"model_path": "..."}}`` is accepted as well. The application is given as ``application_type``
+(``task_type`` is not read):
+
+.. code-block:: bash
+
+   python run.py --run_type compile --run_args '{"application_type": "arc_fault", "target_device": "F28P55",
+     "model_name": "my_model", "quantization": 2, "compile_output_path": "/abs/path/output",
+     "model_path": "/abs/path/model.onnx"}'
+
+In JSON use forward slashes or ``\\`` for Windows paths (for example ``C:/Users/me/model.onnx``). The 1.6.0 backend
+drops ``model_path`` silently; update the backend if the compiler cannot find your file.
 
 Example: external PyTorch model
 ===============================

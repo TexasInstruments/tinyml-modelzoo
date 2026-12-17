@@ -76,7 +76,7 @@ Available Configurations
    * - ``config_MSPM0.yaml``
      - MSPM0G5187
      - ``CLS_1k_NPU``
-     - dataset ``fan_blower_imbalance_dataset``, preset ``MotorFault_256Input_FE_RFFT_16Feature_8Frame_3InputChannel_removeDC_2D1``, QAT with 4-bit weights
+     - dataset ``fan_blower_imbalance_dsi``, preset ``MotorFault_256Input_FE_RFFT_16Feature_8Frame_3InputChannel_removeDC_2D1``, QAT with 4-bit weights
    * - ``config_anomaly_detection.yaml``
      - F28P55
      - ``AD_17k``

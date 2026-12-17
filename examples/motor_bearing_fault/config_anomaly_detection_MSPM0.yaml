@@ -8,6 +8,7 @@ data_processing_feature_extraction:
   feature_extraction_name: MotorFault_128Input_RAW_128Feature_1Frame_3InputChannel_removeDC_2D1
   variables: 3
   feature_size_per_frame: 4
+  scale: 4096
 training:
   model_name: AD_500_NPU
   model_config: ''

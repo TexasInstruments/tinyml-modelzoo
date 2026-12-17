@@ -64,7 +64,7 @@ The model uses the radar's on-device signal chain outputs — point cloud detect
 | Python | 3.10.x | **Required** for ti_mcu_nnc compiler wheel |
 | Git | Latest | With core.longpaths=true |
 | Virtualenv | Built-in | python -m venv |
-| TI ARM Compiler | 5.1.1.LTS | For compilation only; set TI_CGT_ARMLLVM_PATH |
+| TI ARM Compiler | 5.1.1.LTS | For compilation only; set ARM_LLVM_CGT_PATH |
 | CUDA (optional) | 11.8+ | For GPU training; CPU works fine |
 
 ---
@@ -89,7 +89,7 @@ pip install -e .
 python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tinyml_modelzoo; print('All packages OK')"
 
 # 5. Set compiler for xWRL6432 (required for compilation step)
-export TI_CGT_ARMLLVM_PATH=/path/to/ti-cgt-armllvm_5.1.1.LTS  # Adjust path
+export ARM_LLVM_CGT_PATH=/path/to/ti-cgt-armllvm_5.1.1.LTS  # Adjust path
 
 # 6. Run training (outputs to ./data/projects/)
 ./run_tinyml_modelzoo.sh examples/radar_posture_and_fall_detection/config.yaml
@@ -117,7 +117,7 @@ pip install -e .
 python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tinyml_modelzoo; print('All packages OK')"
 
 # 5. Set compiler for xWRL6432 (required for compilation step)
-#$env:TI_CGT_ARMLLVM_PATH = "C:\path\to\ti-cgt-armllvm_5.1.1.LTS"  # Adjust path
+#$env:ARM_LLVM_CGT_PATH = "C:\path\to\ti-cgt-armllvm_5.1.1.LTS"  # Adjust path
 
 # 6. Run training (outputs to .\data\projects\)
 # If script blocked: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser

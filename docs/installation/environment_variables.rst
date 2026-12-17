@@ -24,7 +24,7 @@ ModelMaker uses ``<TOOLS_PATH>/<default folder name>``.
      - Default
      - Purpose
    * - ``TOOLS_PATH``
-     - ``~/ti`` (``$HOME/ti``)
+     - ``~/ti`` (``$HOME/ti``) on Linux/macOS, ``C:/ti`` on Windows
      - Parent folder searched for the compilers below
    * - ``C2000_CG_ROOT``
      - ``$TOOLS_PATH/ti-cgt-c2000_25.11.1.LTS``
@@ -34,14 +34,11 @@ ModelMaker uses ``<TOOLS_PATH>/<default folder name>``.
      - TI C29 Clang (``bin/c29clang``) for F29x devices
    * - ``ARM_LLVM_CGT_PATH``
      - ``$TOOLS_PATH/ti-cgt-armllvm_5.1.1.LTS``
-     - TI Arm Clang (``bin/tiarmclang``) for MSPM0, MSPM33C, AM13, AM26x and the CC13xx/CC27xx/CC35xx connectivity devices
-   * - ``xWRL6432_ARM_LLVM_CGT_PATH``
-     - ``$TOOLS_PATH/ti-cgt-armllvm_5.1.1.LTS``
-     - Arm Clang for the xWRL6432 radar device (radar tasks only)
+     - TI Arm Clang (``bin/tiarmclang``) for MSPM0, MSPM33C, AM13, AM26x, the CC13xx/CC27xx/CC35xx connectivity devices and the xWRL6432 radar device
 
 The defaults are in the ``constants.py`` of the ModelMaker modules
 (``tinyml_modelmaker/ai_modules/timeseries``, ``audio``, ``radar``). If you install a
-compiler in the default folder name under ``~/ti`` you do not need to set anything.
+compiler in the default folder name under ``~/ti`` (``C:/ti`` on Windows) you do not need to set anything.
 The compiler versions above are the ones 1.5.0 is built against.
 
 Which Variable for Which Device
@@ -57,10 +54,8 @@ Which Variable for Which Device
      - ``C2000_CG_ROOT``
    * - F29H85, F29P58, F29P32
      - ``CG_TOOL_ROOT``
-   * - MSPM0G3507, MSPM0G3519, MSPM0G5187, MSPM33C32/34, AM13E2, AM263, AM263P, AM261, CC2755, CC2745, CC1312, CC1314, CC1352, CC1354, CC35X1
+   * - MSPM0G3507, MSPM0G3519, MSPM0G5187, MSPM33C32/34, AM13E2, AM263, AM263P, AM261, CC2755, CC2745, CC1312, CC1314, CC1352, CC1354, CC35X1, xWRL6432
      - ``ARM_LLVM_CGT_PATH``
-   * - xWRL6432
-     - ``xWRL6432_ARM_LLVM_CGT_PATH``
 
 See :doc:`/devices/index` for the full device list.
 
@@ -103,7 +98,7 @@ Installing the Compilers
 * **Code Composer Studio** also installs compilers under ``<CCS_INSTALL>/tools/compiler/``; point the variables there.
 
 Install them with the vendor installer to any folder, then either set the variable or
-install into ``~/ti``.
+install into ``~/ti`` (``C:/ti`` on Windows).
 
 Verifying
 ---------

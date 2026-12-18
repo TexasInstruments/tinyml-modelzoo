@@ -1,0 +1,19 @@
+common:
+  target_module: vision
+  application_type: image_classification
+  target_device: AM13E2
+dataset:
+  dataset_name: visual_wake_words
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww_ti_mcu.zip
+data_processing_feature_extraction:
+  feature_extraction_name: VWW_Default    # RGB 96x96, flip + colour jitter
+training:
+  model_name: MobileNetV1_025_NPU
+  batch_size: 256
+  training_epochs: 100
+  num_gpus: 1
+  quantization: 2
+  learning_rate: 0.04
+  output_int: true
+testing: {}
+compilation: {}                 # AM13E2 default preset: TI NPU (type=hard), cortex-m33

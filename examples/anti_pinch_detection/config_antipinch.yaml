@@ -1,9 +1,9 @@
 common:
-  task_type: generic_timeseries_classification
+  application_type: generic_timeseries_classification
   target_device: F29H85
 dataset:
   dataset_name: anti_pinch_detection
-  input_data_path: http://software-dl.ti.com/C2000/esd/mcu_ai/datasets/anti_pinch_labeled_v2.zip
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/anti_pinch_labeled_v2.zip
   split_type: amongst_files
 data_processing_feature_extraction:
   data_proc_transforms: ['SimpleWindow']

@@ -1,0 +1,26 @@
+common:
+  target_module: vision
+  application_type: object_detection
+  target_device: AM13E2
+dataset:
+  dataset_name: widerface
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip
+  split_names: [train]
+  split_factor: [1.0]
+data_processing_feature_extraction:
+  image_height: 96              # H and W must each be divisible by 32
+  image_width: 192
+  image_num_channel: 1          # grayscale
+  image_mean: [0]               # raw 0-255 (model does its own uint8 quantiser)
+training:
+  dataset_loader: GenericFaceDetectionDataset
+  model_name: YUNET_NPU
+  batch_size: 32
+  training_epochs: 120          # float stage; QAT then runs 80 epochs (recipe qat_epochs)
+  num_gpus: 1
+  quantization: 2               # 0 = float only, 2 = TINPU QAT (float + QAT stages)
+  learning_rate: 0.01
+  weight_decay: 5.0e-4
+  output_int: false             # float32 model outputs (dequantized on the device)
+testing: {}                     # scored on annotations/val_label.txt (WiderFace has no labelled test set)
+compilation: {}                 # AM13E2 default preset: TI NPU (type=hard), cortex-m33

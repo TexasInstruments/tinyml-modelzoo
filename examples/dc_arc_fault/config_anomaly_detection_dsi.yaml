@@ -1,5 +1,5 @@
 common:
-  task_type: generic_timeseries_anomalydetection
+  application_type: generic_timeseries_anomalydetection
   target_device: F28P55
 dataset:
   dataset_name: arc_fault_example_dsi_ad

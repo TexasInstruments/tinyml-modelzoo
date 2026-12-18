@@ -193,7 +193,7 @@ def get_args_parser():
     parser.add_argument('--quantization-method', type=str, default='QAT', choices=['QAT', 'PTQ'],
                          help='quantization flavour used when --quantization is non-zero (default: QAT, '
                               'matching train_base.py)')
-    parser.add_argument('--weight-bitwidth', type=int, default=8, choices=[16, 8, 4, 2],
+    parser.add_argument('--weight-bitwidth', type=int, default=8, choices=[16, 8, 4, 2, 1],
                          help='weight bitwidth used when --quantization is non-zero (default: 8)')
     parser.add_argument('--activation-bitwidth', type=int, default=8,
                          help='activation bitwidth used when --quantization is non-zero (default: 8)')
@@ -225,19 +225,19 @@ def main(args):
         config['training']['model_name'] = args.model_name
 
     target_device = config['common']['target_device']
-    task_type = config['common']['task_type']
-    config['common']['task_type'] = task_type
+    application_type = config['common']['application_type']
+    config['common']['application_type'] = application_type
 
     import tinyml_modelmaker
-    task_category = tinyml_modelmaker.get_task_category_type_from_task_type(task_type)
+    task_category = tinyml_modelmaker.get_task_category_type_from_application_type(application_type)
     config['common']['task_category'] = task_category
 
     if 'target_module' in config['common']:
         target_module = config['common']['target_module']
     else:
-        target_module = tinyml_modelmaker.get_target_module_from_task_type(task_type)
+        target_module = tinyml_modelmaker.get_target_module_from_application_type(application_type)
         if target_module is None:
-            logger.error(f"Could not infer target_module from task_type '{task_type}'. "
+            logger.error(f"Could not infer target_module from application_type '{application_type}'. "
                          f"Please specify 'target_module' in config.")
             return 1
         config['common']['target_module'] = target_module
@@ -245,7 +245,7 @@ def main(args):
     if target_module != 'timeseries':
         logger.error(f"estimate_memory.py currently only supports target_module='timeseries' "
                      f"(memory pre-flight/FEL wiring for '{target_module}' is not available). "
-                     f"Got task_type='{task_type}' -> target_module='{target_module}'.")
+                     f"Got application_type='{application_type}' -> target_module='{target_module}'.")
         return 1
 
     ai_target_module = tinyml_modelmaker.ai_modules.get_target_module(target_module)
@@ -284,14 +284,14 @@ def main(args):
         logger.error(f"target_device '{target_device}' is not supported. "
                      f"Supported devices: {sorted(preset_descriptions.keys())}")
         return 1
-    if task_type not in preset_descriptions[target_device]:
-        logger.error(f"task_type '{task_type}' is not supported for device '{target_device}'. "
+    if application_type not in preset_descriptions[target_device]:
+        logger.error(f"application_type '{application_type}' is not supported for device '{target_device}'. "
                      f"Supported task types for this device: {sorted(preset_descriptions[target_device].keys())}")
         return 1
-    if compilation_preset_name not in preset_descriptions[target_device][task_type].keys():
+    if compilation_preset_name not in preset_descriptions[target_device][application_type].keys():
         logger.warning(f'Using "default_preset" for compilation since user choice-"{compilation_preset_name}" is unavailable')
         compilation_preset_name = 'default_preset'
-    compilation_preset_description = preset_descriptions[target_device][task_type][compilation_preset_name]
+    compilation_preset_description = preset_descriptions[target_device][application_type][compilation_preset_name]
 
     params = params.update(model_description or {}).update(dataset_preset_description) \
         .update(feature_extraction_preset_description).update(compilation_preset_description).update(config)

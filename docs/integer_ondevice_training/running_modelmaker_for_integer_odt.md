@@ -44,7 +44,7 @@ All standard classification fields work exactly as documented
 
 ```yaml
 common:
-  task_type: arc_fault
+  application_type: arc_fault
   target_device: AM13E2
 dataset:
   dataset_name: arc_fault_example_dsi_odl

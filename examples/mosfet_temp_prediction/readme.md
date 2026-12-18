@@ -55,27 +55,48 @@ The dataset contains temperature data for various ambient temperatures, coolant 
 
 ## Usage in Tiny ML ModelZoo
 
-The datset for this project is `mosfet_temp_prediction.zip`. The path of this zipped dataset file is already mentioned in [configuration](config.yaml) yaml, make sure it is same.
+### Custom data preprocessing (`custom_data_prep_script`)
+
+The raw data for this example is a zip of CSVs, one per operating condition (ambient temperature, coolant temperature, coolant flow rate). Each CSV holds `T_case`, `T_ntc` and `Power_loss` over time, plus the operating condition on its second line. The model cannot train on these directly. It needs 20 past NTC temperatures, 20 past power values, 3 operating-condition values, and a residue label (`T_case - T_linear`) that depends on a linear model fitted from the data.
+
+ModelZoo lets a config run a user script on the dataset before training, through `dataset.custom_data_prep_script`. The script's `main(dataset_dir)` is called once on the dataset folder, and everything after it (splitting, feature extraction, training) works on the files it writes. Here the script builds the dataset in the layout the model needs, so the raw data goes in and no manual preprocessing is required.
 
 ```yaml
 dataset:
-    input_data_path: 'https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip'
+    dataset_name: mosfet_temp_prediction
+    input_data_path: http://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction_raw.zip
+    custom_data_prep_script: mosfet_temp_data_ops.py
 ```
 
-This zipped dataset is designed to work with Tiny ML ModelMaker. Run the modelmaker with the yaml [configuration](config.yaml) using the below code.
+`input_data_path` points to the raw dataset (`mosfet_temp_prediction_raw.zip`), which ModelZoo downloads and extracts. A local folder with the same raw CSVs also works. `custom_data_prep_script` is a path to a Python file, and a relative path is resolved against the folder of `config.yaml`.
+
+To train on the already post-processed dataset instead, remove `custom_data_prep_script` and set `input_data_path` to `https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip`.
+
+`mosfet_temp_data_ops.py` does the following:
+
+1. Reads all raw CSVs under the dataset folder. Files in `files/` and `annotations/` are skipped, so earlier outputs are not read again.
+2. Fits one global first-order linear model `y[k] = a1*y[k-1] + b1*u[k]` (`y = T_case - T_ntc`, `u = Power_loss`) over all files by least squares.
+3. Builds one sample per time step: the linear model output, 20 past NTC temperatures, 20 past power values, and ambient, coolant and flow values.
+4. Adds the label `Target = T_case - T_linear_model`.
+5. Writes one CSV per raw file to `<dataset_dir>/files/class_<N>_<split>.csv`, with 45 columns: `Linear_model_output`, the 43 features, and `Target`. `N` is the rank of the file sorted by (ambient, coolant, flow).
+6. Writes `<dataset_dir>/annotations/` with `file_list.txt` and `instances_{train,val,test}_list.txt`. The train/val/test assignment is fixed and covers every ambient temperature in each split, so the model interpolates between operating conditions. ModelZoo uses these lists instead of its own random file split.
+
+The helper modules are in `data_processing_tools/`: `settings.py` (frame sizes, column names, split table), `utils.py` (CSV reading and least-squares fit), `extract_linear_model.py` (global a1/b1), `build_dataset.py` (frames and residue), and `write_samples.py` (CSV and annotation output).
+
+`Linear_model_output` is written to the file but is not a model input. The firmware adds it back to the model output. Select only the 43 features with `variables: [1,2,...,43]` in `config.yaml`.
+
+### Running
+
+Run the modelmaker with the yaml [configuration](config.yaml):
 
 ```bash
 ./run_tinyml_modelzoo.sh examples/mosfet_temp_prediction/config.yaml
 ```
 
-1. `run_tinyml_modelzoo.sh` is the script to run Tiny ML Modelzoo. 
-2. `examples/mosfet_temp_prediction/config.yaml` path of the yaml configuration to run
+1. `run_tinyml_modelzoo.sh` is the script to run Tiny ML Modelzoo.
+2. `examples/mosfet_temp_prediction/config.yaml` is the path of the yaml configuration to run.
 
-The users can configure the yaml [configuration](config.yaml) to change parameters related to **data preprocessing, feature extraction**, training, testing, model and model compilation. In this example, we will configure the parameters of feature extraction. In this example we will be using the REGR_3k model (target device `F29H85`).
-
-The default configuration uses `SimpleWindow` with `frame_size: 1` and `stride_size: 1` on 43 input variables (columns 1 to 43), and trains for up to 100 epochs (`batch_size: 128`, `learning_rate: 0.01`, early stopping with patience 5, `num_gpus: 0`, `quantization: 0`, i.e. a float model).
-
-REGR_3k is a regression model designed with MLP architecture. You can use any of the other models as well. There are plenty other Regression models (starting with REGR*) as mentioned in the main [readme](../../README.md)
+The users can configure the yaml [configuration](config.yaml) to change parameters related to **data preprocessing, feature extraction**, training, testing, model and model compilation. In this example we use the REGR_3k model, a regression model with an MLP architecture. You can use any of the other models as well. There are plenty of other regression models (starting with REGR*) as mentioned in the main [readme](../../README.md).
 
 
 ## How to run on device

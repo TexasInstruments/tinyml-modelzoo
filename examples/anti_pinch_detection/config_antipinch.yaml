@@ -1,0 +1,24 @@
+common:
+  application_type: generic_timeseries_classification
+  target_device: F29H85
+dataset:
+  dataset_name: anti_pinch_detection
+  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/anti_pinch_labeled_v2.zip
+  split_type: amongst_files
+data_processing_feature_extraction:
+  data_proc_transforms: ['SimpleWindow']
+  frame_size: 32
+  stride_size: 0.05
+  variables: 1
+training:
+  model_name: CLS_100_NPU
+  batch_size: 64
+  training_epochs: 20
+  num_gpus: 1
+  quantization: 0
+  output_int: False
+
+testing: {}
+
+compilation: {}
+

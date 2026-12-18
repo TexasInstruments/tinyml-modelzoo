@@ -13,33 +13,27 @@ System Preparation
    sudo apt update && sudo apt upgrade -y
    sudo apt install -y build-essential git curl wget
 
-Install Python 3.10
+Install Python 3.14
 -------------------
+
+Use `uv <https://docs.astral.sh/uv/>`_. It downloads Python 3.14 and creates the virtual environment, so you do
+not need to build Python or add a package repository:
 
 .. code-block:: bash
 
-   curl https://pyenv.run | bash
-   echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-   echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-   echo 'eval "$(pyenv init -)"' >> ~/.bashrc
-   source ~/.bashrc
-   pyenv install 3.10.14
-   pyenv global 3.10.14
-
-If ``pyenv install`` fails, install the build libraries it lists (for Ubuntu typically
-``libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libffi-dev liblzma-dev``).
-You can also use ``python3.10`` from your distribution or the deadsnakes PPA.
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   uv venv --python 3.14 venv
+   source venv/bin/activate
+   python --version
 
 Installation
 ------------
 
-Create a virtual environment, then choose one install path (details in
+Activate the virtual environment from the previous step, then choose one install path (details in
 :doc:`user_installation` and :doc:`developer_installation`):
 
 .. code-block:: bash
 
-   python -m venv venv
-   source venv/bin/activate
    python -m pip install --upgrade pip setuptools wheel
 
    # Wheel install (no model changes)

@@ -67,18 +67,19 @@ See :doc:`/BRING_YOUR_OWN_MODEL`.
 
 .. _err-python-311:
 
-Python 3.11 or newer cannot compile
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Compiler is not installed (wrong Python version)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Symptom** Training runs, but the compilation step fails with an import error for the TI compiler package
 (``ti_mcu_nnc`` / ``tvm``), or ``pip`` did not install it.
 
-**Cause** ``ti_mcu_nnc`` is only published for Python 3.10 (``cp310`` wheels). The dependency has the marker
-``python_version < '3.11'`` in ``tinyml_modelmaker/pyproject.toml``, so on Python 3.11 to 3.14 everything else installs
-(``requires-python = ">=3.10,<3.15"``) but the compiler does not.
+**Cause** The environment is not Python 3.14. ``ti_mcu_nnc`` is installed from the Python 3.14 wheels (Linux x86_64,
+Windows x86_64, macOS arm64) and is skipped on other Python versions, so everything else installs but the compiler
+does not.
 
-**Fix** Create a Python 3.10 environment for the whole flow (see :doc:`/installation/index`). If you only need training and ONNX export, newer
-Python versions work; set ``compilation.enable: False``.
+**Fix** Create a Python 3.14 environment for the whole flow, for example ``uv venv --python 3.14 .venv`` (see
+:doc:`/installation/index`), and reinstall. If you only need training and ONNX export, set
+``compilation.enable: False``.
 
 .. _err-no-examples:
 

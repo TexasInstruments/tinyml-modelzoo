@@ -374,7 +374,7 @@ buffers, and future model improvements.
 ### Prerequisites
 
 - tinyml-modelzoo installed (`pip install -e .`, see the repository README)
-- Python 3.10+, `numpy`, `pandas`, `scipy`
+- Python 3.14, `numpy`, `pandas`, `scipy`
 
 ### Step 1 — Prepare the dataset (if using your own recordings)
 

@@ -17,10 +17,10 @@ Quick checks
 
 Most problems fall into one of these groups. Start with the matching entry in :doc:`common_errors`.
 
-.. dropdown:: Is your Python version 3.10?
+.. dropdown:: Is your Python version 3.14?
 
-   Training works on Python 3.10 to 3.14, but compilation needs the TI neural network compiler (``ti_mcu_nnc``),
-   which is only installed on Python 3.10. See :ref:`err-python-311`.
+   Python 3.14 is the officially supported version. Compilation needs the TI neural network compiler (``ti_mcu_nnc``),
+   which is installed for Python 3.14. See :ref:`err-python-311`.
 
    .. code-block:: bash
 

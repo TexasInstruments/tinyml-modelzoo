@@ -47,7 +47,11 @@ tinyml-modelzoo/
 
 ### Prerequisites
 
-1. Python 3.10 environment
+1. Python 3.14 environment (the officially supported version). If you do not have it, [uv](https://docs.astral.sh/uv/) installs it and creates the environment:
+   ```bash
+   uv venv --python 3.14 .venv
+   source .venv/bin/activate      # Windows: .venv\Scripts\activate
+   ```
 2. Clone **only** this repository, then install it:
    ```bash
    cd tinyml-modelzoo

@@ -26,41 +26,37 @@ Python
 
 .. important::
 
-   **Use Python 3.10 if you want to compile models for a device.**
+   **Python 3.14 is the officially supported version.** Use it for the whole flow, including compilation.
 
-   * ``tinyml_modelzoo`` declares ``requires-python >=3.10,<3.15`` and 1.5.0 added
-     Python 3.14 / PyTorch 2.11 compatibility, so training works on Python 3.10 to 3.14.
-   * The TI Neural Network Compiler wheel (``ti_mcu_nnc 2.1.3``) that ModelMaker uses for
-     compilation is only installed on Python 3.10 (its dependency marker is
-     ``python_version < '3.11'``). On Python 3.11 or later, pip skips it silently and the
-     compile step is not available.
-   * The project README lists "Python 3.10 environment" as the prerequisite.
+   * ``tinyml_modelzoo`` declares ``requires-python >=3.10,<3.15``, but only Python 3.14 is supported and tested.
+   * The TI Neural Network Compiler wheel (``ti_mcu_nnc 2.1.3``) that ModelMaker uses for compilation is published
+     for Python 3.14 on Linux x86_64, Windows x86_64 and macOS arm64.
 
 Pinned dependencies installed by pip (from ``pyproject.toml``): ``torch==2.11.0``,
-``PyYAML==6.0.3``, ``numpy==2.2.6`` (Python 3.10) or ``numpy==2.5.2`` (Python 3.11+).
+``PyYAML==6.0.3``, ``numpy==2.2.6`` (older Python) or ``numpy==2.5.2`` (Python 3.14).
 Do not pre-install other versions of torch or numpy in the same environment.
+
+`uv <https://docs.astral.sh/uv/>`_ is the easiest way to get Python 3.14. It downloads the interpreter and
+creates the virtual environment:
 
 .. tabs::
 
    .. tab:: Linux / macOS
 
-      pyenv is a convenient way to get Python 3.10:
-
       .. code-block:: bash
 
-         curl https://pyenv.run | bash       # macOS: brew install pyenv
-         pyenv install 3.10.14
-         pyenv global 3.10.14
+         curl -LsSf https://astral.sh/uv/install.sh | sh      # macOS: brew install uv
+         uv venv --python 3.14 .venv
+         source .venv/bin/activate
          python --version
 
    .. tab:: Windows
 
-      Install Python 3.10 from https://www.python.org/downloads/ or use pyenv-win:
-
       .. code-block:: powershell
 
-         pyenv install 3.10.11
-         pyenv global 3.10.11
+         powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+         uv venv --python 3.14 .venv
+         .venv\Scripts\activate
          python --version
 
 pip and Git
@@ -92,7 +88,7 @@ Verification Checklist
 
 .. code-block:: bash
 
-   python --version     # 3.10.x for compilation support
+   python --version     # 3.14.x
    pip --version
    git --version        # clone install only
 

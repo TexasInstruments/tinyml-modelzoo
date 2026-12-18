@@ -15,7 +15,7 @@ Supported Hardware
 
 Apple Silicon (arm64) is the supported Mac platform: the compiler wheel
 (``ti_mcu_nnc``) used by ModelMaker is published for macOS arm64 (macOS 14 or later,
-Python 3.10).
+Python 3.14).
 
 Prerequisites
 -------------
@@ -25,23 +25,15 @@ Prerequisites
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
    eval "$(/opt/homebrew/bin/brew shellenv)"
-   brew install git pyenv
+   brew install git uv
 
-Add pyenv to ``~/.zshrc``:
-
-.. code-block:: bash
-
-   export PYENV_ROOT="$HOME/.pyenv"
-   export PATH="$PYENV_ROOT/bin:$PATH"
-   eval "$(pyenv init -)"
-
-then:
+Then create a Python 3.14 environment with uv, which downloads the interpreter for you:
 
 .. code-block:: bash
 
-   source ~/.zshrc
-   pyenv install 3.10.14
-   pyenv global 3.10.14
+   uv venv --python 3.14 venv
+   source venv/bin/activate
+   python --version
 
 Installation
 ------------
@@ -92,7 +84,7 @@ Notes
 * Some operations use OpenMP; if you see a libomp error, run ``brew install libomp``.
 * **SSL: CERTIFICATE_VERIFY_FAILED** while downloading datasets: run the "Install
   Certificates.command" shipped with the python.org installer, or ``pip install certifi``.
-* **pyenv: command not found**: reload your shell (``source ~/.zshrc``).
+* **uv: command not found**: reload your shell (``source ~/.zshrc``) or reinstall with ``brew install uv``.
 * **brew: command not found** on Apple Silicon: run ``eval "$(/opt/homebrew/bin/brew shellenv)"``.
 
 Next Steps

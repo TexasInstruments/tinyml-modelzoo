@@ -7,7 +7,7 @@ From zero to a trained and compiled model in a few minutes.
 Prerequisites
 -------------
 
-* Python 3.10 (needed for the compile step; see :doc:`/installation/prerequisites`)
+* Python 3.14 (see :doc:`/installation/prerequisites`)
 * Tiny ML ModelZoo installed (see :doc:`/installation/index`)
 * For the compile step: the compiler for your target device (see :doc:`/installation/environment_variables`).
   The hello world example targets the F28P55, so it needs ``C2000_CG_ROOT``

@@ -101,8 +101,8 @@ Troubleshooting
    ``which python`` (Linux/macOS) or ``where python`` (Windows) and ``python --version``.
 
 **ti_mcu_nnc is not installed / compilation is unavailable**
-   The TI Neural Network Compiler wheel is published for Python 3.10 only. On
-   Python 3.11 or later training works, but compilation does not. See :doc:`prerequisites`.
+   The TI Neural Network Compiler wheel is published for Python 3.14 (Linux x86_64, Windows x86_64 and
+   macOS arm64). Check that you are in a Python 3.14 environment (``python --version``). See :doc:`prerequisites`.
 
 **Version conflicts**
    Install into a fresh virtual environment:

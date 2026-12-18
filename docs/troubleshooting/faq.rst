@@ -38,8 +38,8 @@ Installation
 
 .. dropdown:: Which Python version?
 
-   Python 3.10 for the full flow. Newer versions (up to 3.14) can train, but the TI compiler ``ti_mcu_nnc`` is only
-   available for 3.10. See :ref:`err-python-311`.
+   Python 3.14, which is the officially supported version. The TI compiler ``ti_mcu_nnc`` is installed for it on
+   Linux x86_64, Windows x86_64 and macOS arm64. Get it with ``uv venv --python 3.14 .venv``. See :ref:`err-python-311`.
 
 .. dropdown:: Do I need the TI compilers to train?
 

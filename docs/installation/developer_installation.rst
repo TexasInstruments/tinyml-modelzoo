@@ -32,7 +32,7 @@ Step 2: Create a Virtual Environment and Install
 
       .. code-block:: bash
 
-         python3.10 -m venv venv
+         uv venv --python 3.14 venv
          source venv/bin/activate
          python -m pip install --upgrade pip setuptools wheel
          pip install -e .

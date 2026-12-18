@@ -8,7 +8,7 @@ work; Linux is the primary development platform.
 Native Windows
 --------------
 
-1. Install Python 3.10 (see :doc:`prerequisites`).
+1. Install Python 3.14 with uv (see :doc:`prerequisites`).
 2. Enable long paths in Git (only for the clone install), once per system:
 
    .. code-block:: powershell
@@ -41,7 +41,7 @@ Native Windows
    This works in cmd and PowerShell. With the wheel install, pass the path of your own config file
    (see :doc:`user_installation`).
 
-ti_mcu_nnc (the compiler) is published for Windows x86_64 on Python 3.10.
+ti_mcu_nnc (the compiler) is published for Windows x86_64 on Python 3.14.
 
 WSL2
 ----

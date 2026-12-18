@@ -70,7 +70,7 @@ Packages and How They Are Delivered
      - Dependency of ModelMaker (prebuilt wheel)
    * - ``ti_mcu_nnc``
      - TI Neural Network Compiler (TVM based)
-     - Dependency of ModelMaker (Python 3.10 only)
+     - Dependency of ModelMaker (prebuilt wheel)
 
 Only ``tinyml-modelzoo`` is cloned, and only if you want to add or change models
 (:doc:`/installation/index`).

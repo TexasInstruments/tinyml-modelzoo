@@ -57,7 +57,7 @@ The model uses the radar's on-device signal chain output — the FFT range profi
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| Python | 3.10.x | **Required** for ti_mcu_nnc compiler wheel |
+| Python | 3.14.x | **Required** (officially supported; ti_mcu_nnc compiler wheel) |
 | Git | Latest | With core.longpaths=true |
 | Virtualenv | Built-in | python -m venv |
 | TI ARM Compiler | 5.1.1.LTS | For compilation only; set ARM_LLVM_CGT_PATH |
@@ -74,7 +74,7 @@ git clone https://github.com/TexasInstruments/tinyml-modelzoo.git
 cd tinyml-modelzoo
 
 # 3. Create virtual environment & install (pulls modelmaker, tinyverse, torchmodelopt, ti_mcu_nnc as wheels)
-python3.10 -m venv venv
+uv venv --python 3.14 venv
 source venv/bin/activate
 python -m pip install --upgrade pip setuptools wheel
 pip install -e .

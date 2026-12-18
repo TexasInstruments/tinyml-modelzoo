@@ -3,7 +3,9 @@ common:
   target_device: F29H85
 dataset:
   dataset_name: mosfet_temp_prediction
-  input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip
+  # Raw dataset collected from the working setup
+  input_data_path: http://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction_raw.zip
+  custom_data_prep_script: mosfet_temp_data_ops.py
 data_processing_feature_extraction:
   data_proc_transforms: ['SimpleWindow']
   variables: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43]
@@ -14,8 +16,8 @@ training:
   batch_size: 128
   training_epochs: 100
   early_stopping: true
-  early_stopping_patience: 5
-  num_gpus: 0
+  early_stopping_patience: 15
+  num_gpus: 1
   learning_rate: 0.01
   quantization: 0
   output_int: false

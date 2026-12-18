@@ -91,26 +91,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from the
 ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         # 2-class fault detection on F28P55
-         ./run_tinyml_modelzoo.sh examples/electrical_fault/config.yaml
-
-         # 6-class fault type classification on MSPM0G5187
-         ./run_tinyml_modelzoo.sh examples/electrical_fault/config_MSPM0.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\electrical_fault\config.yaml
-         run_tinyml_modelzoo.bat examples\electrical_fault\config_MSPM0.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/electrical_fault/config.yaml
 
 Configuration (``config.yaml``)
 -------------------------------

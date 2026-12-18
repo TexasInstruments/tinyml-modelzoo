@@ -165,7 +165,8 @@ F29x Devices (C29x)
 F29x devices run the model on the C29x CPU. Feature-extraction memory is estimated for
 F29H85. Several examples ship an F29H85 configuration, for example
 `grid_fault_detection <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/grid_fault_detection>`_,
-`mosfet_temp_prediction <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/mosfet_temp_prediction>`_ and
+`mosfet_temp_prediction <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/mosfet_temp_prediction>`_,
+`anti_pinch_detection <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/anti_pinch_detection>`_ and
 `generic_timeseries_anomalydetection <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/examples/generic_timeseries_anomalydetection>`_.
 
 .. code-block:: yaml

@@ -64,7 +64,7 @@ Run the hello world example from the clone:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 Set the compiler variable first if you compile (:doc:`environment_variables`).
 

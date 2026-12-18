@@ -99,14 +99,8 @@ NOTE: Running the config yaml handles dataset loading, feature extraction and tr
 
 After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\anti_pinch_detection\config_antipinch.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/anti_pinch_detection/config_antipinch.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/anti_pinch_detection/config_antipinch.yaml
 ```
 
 Two training runs with the same `dataset_name` share one project folder and can delete each other's outputs, so do not run two trainings of this config at the same time.

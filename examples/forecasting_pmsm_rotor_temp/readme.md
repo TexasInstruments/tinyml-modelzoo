@@ -73,7 +73,7 @@ For this example, we have already prepared the dataset in the required format. Y
 You can run this example directly in **TinyML ModelMaker** using the following command:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/forecasting_pmsm_rotor_temp/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/forecasting_pmsm_rotor_temp/config.yaml
 ```
 
 The model pipeline is configured using a YAML file, where you can enable or disable different stages such as dataset loading, data processing, feature extraction, training, testing, and compilation depending on your needs.
@@ -173,7 +173,7 @@ training:
 A second config, `config_MSPM0.yaml`, targets `MSPM0G5187` with the same dataset, feature settings and model, but without early stopping:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/forecasting_pmsm_rotor_temp/config_MSPM0.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/forecasting_pmsm_rotor_temp/config_MSPM0.yaml
 ```
 
 ## `testing` and `compilation` section

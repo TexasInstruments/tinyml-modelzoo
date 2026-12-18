@@ -63,8 +63,7 @@ compilation: {}                  # {} = default_preset
 4. **Pick feature extraction and a model, then run:**
 
    ```bash
-   ./run_tinyml_modelzoo.sh examples/<name>/config.yaml       # Linux
-   run_tinyml_modelzoo.bat examples\<name>\config.yaml        # Windows
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/<name>/config.yaml   # any platform
    ```
 
 > **Tip:** Any key you leave out uses its default value, so `testing: {}` and

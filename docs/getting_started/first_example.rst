@@ -55,25 +55,9 @@ Step 1: The Configuration
 Step 2: Run
 -----------
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\dc_arc_fault\config_dsk.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 examples/dc_arc_fault/config_dsk.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml
 
 The console shows, in order: dataset download, feature extraction, float training,
 quantization-aware training, testing, and compilation.

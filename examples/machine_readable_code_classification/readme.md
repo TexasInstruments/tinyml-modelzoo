@@ -211,5 +211,5 @@ The example config `config_MSPM0.yaml` targets `MSPM0G5187` (`application_type: 
 From the `tinyml-modelzoo` directory:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/machine_readable_code_classification/config_MSPM0.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/machine_readable_code_classification/config_MSPM0.yaml
 ```

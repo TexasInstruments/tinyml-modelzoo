@@ -131,6 +131,12 @@ Dataset section
    * - ``input_annotation_path``
      - ``None``
      - Annotation file, if the format needs one.
+   * - ``custom_data_prep_script``
+     - ``None``
+     - Time-series tasks only (new in 1.7.0). Path to a Python file defining ``main(dataset_dir)``. It runs once on
+       the dataset folder before splitting and feature extraction, and its log output is shown in a separate
+       section. A relative path is resolved against the config file directory. See
+       :doc:`/examples/mosfet_temp_prediction`.
    * - ``dataset_path``, ``extract_path``
      - ``None``
      - Internal; where the split dataset is created.

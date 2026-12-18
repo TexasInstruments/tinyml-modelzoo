@@ -69,25 +69,9 @@ Set the environment variable for your target device so ModelMaker can compile. S
 Step 5: Run the Hello World Example
 -----------------------------------
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 The scripts only check that ``tinyml_modelmaker`` can be imported and then run
 ``python -m tinyml_modelmaker.run_tinyml_modelmaker <config>``. Output goes to
@@ -104,7 +88,7 @@ Folder Layout
    │   ├── models/              # model definitions
    │   └── model_descriptions/  # model names used in configs
    ├── docs/                    # guides
-   ├── run_tinyml_modelzoo.sh / .bat / .ps1
+   ├── python -m tinyml_modelmaker.run_tinyml_modelmaker / .bat / .ps1
    ├── estimate_memory.py / .sh
    └── ADDING_NEW_MODELS.md
 
@@ -132,7 +116,8 @@ Troubleshooting
    Activate your virtual environment and run ``pip install -e .`` inside ``tinyml-modelzoo``.
 
 **Permission denied on the .sh script**
-   ``chmod +x run_tinyml_modelzoo.sh``
+   ``chmod +x run_tinyml_modelzoo.sh`` (only needed if you use the optional wrapper script; the
+   ``python -m tinyml_modelmaker.run_tinyml_modelmaker`` command does not need it)
 
 **PowerShell blocks the .ps1 script**
    ``Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser``

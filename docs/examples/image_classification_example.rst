@@ -11,8 +11,7 @@ Image Examples in 1.5.0
 -----------------------
 
 All use ``application_type: image_classification`` with ``target_module: vision`` on the MSPM0G5187 and are run from the
-``tinyml-modelzoo`` folder with ``./run_tinyml_modelzoo.sh examples/<folder>/<config>.yaml`` (Windows: see
-:doc:`/getting_started/running_examples`).
+``tinyml-modelzoo`` folder with ``python -m tinyml_modelmaker.run_tinyml_modelmaker examples/<folder>/<config>.yaml``.
 
 .. list-table::
    :header-rows: 1

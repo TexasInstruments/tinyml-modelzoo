@@ -81,14 +81,8 @@
 
   After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-  **Windows:**
   ```bash
-  .\run_tinyml_modelzoo.bat examples\dynamic_hand_gesture_recognition\config_MSPM0.yaml
-  ```
-
-  **Linux:**
-  ```bash
-  ./run_tinyml_modelzoo.sh examples/dynamic_hand_gesture_recognition/config_MSPM0.yaml
+  python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dynamic_hand_gesture_recognition/config_MSPM0.yaml
   ```
 
 ## References

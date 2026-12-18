@@ -393,10 +393,8 @@ Verify that both classes have clips in overlapping RMS buckets before training.
 From the `tinyml-modelzoo` directory:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/cough_detection/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/cough_detection/config.yaml
 ```
-
-On Windows: `.\run_tinyml_modelzoo.bat examples\cough_detection\config.yaml`
 
 ModelZoo will:
 1. Load and preprocess WAVs using the `MSPM0_LPC_8820` preset

@@ -4,6 +4,8 @@ Texas Instruments' central repository for AI models, examples, and configuration
 
 Detailed User Guide: [TI Tiny ML Tensorlab User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/index.html)
 
+> **Looking for a model that fits your device automatically?** Try **[Tiny ML AutoNAS](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas)** (`tinyml-autonas`, new in 1.7.0): a Neural Architecture Search pipeline, driven step by step by Claude Code, that goes from a raw dataset to a quantized model sized for your MCU's Flash and SRAM budget. See the [Tiny ML AutoNAS User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas).
+
 ```
 tinyml-modelzoo/
 ├── examples/               # Ready-to-run example configurations
@@ -11,8 +13,8 @@ tinyml-modelzoo/
 │   ├── models/             # Neural network model definitions
 │   └── model_descriptions/ # Model metadata (names used in configs and the GUI)
 ├── docs/                   # Guides (config YAML, bring your own model, NPU guidelines)
-├── run_tinyml_modelzoo.sh  # Training wrapper (Linux)
-├── run_tinyml_modelzoo.bat # Training wrapper (Windows)
+├── run_tinyml_modelzoo.sh  # Optional training wrapper (Linux / macOS)
+├── run_tinyml_modelzoo.bat # Optional training wrapper (Windows)
 └── ADDING_NEW_MODELS.md    # Guide for adding custom models
 ```
 
@@ -58,25 +60,28 @@ tinyml-modelzoo/
     pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_modelzoo-1.7.0-py3-none-any.whl
     ```
 
+### Tiny ML AutoNAS (optional)
+
+Instead of picking a model from the zoo, **Tiny ML AutoNAS** can search for one that fits your device. It is a set of three MCP servers (dataset preparation, model recommendation, full training) that Claude Code runs as a single pipeline. It needs Linux (x86_64) and Python 3.14, and installs separately from `tinyml-modelzoo`:
+
+```bash
+python -m venv autonas_venv && source autonas_venv/bin/activate
+pip install http://software-dl.ti.com/C2000/esd/mcu_ai/wheel/tinyml_autonas-1.7.0-py3-none-any.whl
+autonas-init      # writes .mcp.json; then start Claude Code from this folder
+```
+
+See the [Tiny ML AutoNAS User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas) for prerequisites, workspace setup and worked examples (MOSFET temperature prediction and a bring-your-own-data hand gesture example).
+
 ### Running an Example
 
-**Linux:**
+Activate your Python virtual environment, then run (the same command works on Linux, macOS and Windows):
+
 ```bash
 cd tinyml-modelzoo
-./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 ```
 
-**Windows (cmd):**
-```bat
-cd tinyml-modelzoo
-run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
-```
-
-**Windows (PowerShell):**
-```powershell
-cd tinyml-modelzoo
-./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml
-```
+The optional wrapper scripts `run_tinyml_modelzoo.sh`, `.bat` and `.ps1` run the same command after checking the install and resolving the config path.
 
 ### What Happens When You Run an Example?
 
@@ -87,7 +92,7 @@ cd tinyml-modelzoo
 5. **Compilation** - TI's Neural Network Compiler generates device-ready code
 
 Output artifacts are saved to `./data/projects/<project_name>/`, relative to
-whichever directory you ran `run_tinyml_modelzoo.sh`/`.bat`/`.ps1` from. To use
+whichever directory you ran the command from. To use
 a different location, add this to the config's `common` section:
 ```yaml
 common:
@@ -182,6 +187,7 @@ purpose-built config for that specific use case.
 | [grid_fault_detection](examples/grid_fault_detection/) | Current | Detect electrical grid faults from sensor data. |
 | [ecg_classification](examples/ecg_classification/) | ECG | Classify normal vs anomalous heartbeats from ECG signals. |
 | [pir_detection](examples/pir_detection/) | PIR | Detect presence/motion using PIR sensor data. |
+| [anti_pinch_detection](examples/anti_pinch_detection/) | Motor current | Detect pinch events (normal vs pinch) for power windows and doors with `CLS_100_NPU` on F29H85. |
 | [fall_detection_classification](examples/fall_detection_classification/) | Accelerometer | Detect and classify Human Fall vs Activities of Daily Living (ADL). |
 | [dynamic_hand_gesture_recognition](examples/dynamic_hand_gesture_recognition/) | Accelerometer | Classify 4 dynamic hand gestures (circle, wave, tap, other) from 3-axis accelerometer data. |
 | [electrical_fault](examples/electrical_fault/) | Voltage/Current | Classify transmission line faults using voltage and current (2-class and 6-class variants). |
@@ -471,13 +477,16 @@ These categories can look similar from a distance, so here's how to tell them ap
 - [2026-Dec] Release version 1.7.0 of the software
   <details>
 
+  - **Tiny ML AutoNAS** (`tinyml-autonas`, new): automated Neural Architecture Search for TI MCUs. Three MCP servers (dataset preparation, model recommendation, full training) driven by Claude Code take a raw dataset to a quantized model that fits the device's Flash/SRAM budget. See the [Tiny ML AutoNAS User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas)
   - Compiler: TI MCU Neural Network Compiler (`ti-mcu-nnc` / `ti_mcu_nnc`) upgraded to 2.1.3 (was 2.1.2)
-  - Applications Supported: new object detection, person detection and proximity detection applications
+  - Applications Supported: 42 example applications (4 generic timeseries tasks + 38 specific applications, up from 37 in 1.5.0)
+    - **Anti-pinch detection**: classifies motor current into normal vs pinch for power windows and doors, `CLS_100_NPU` on F29H85 (`examples/anti_pinch_detection`)
+    - **MOSFET temperature prediction**: now trains from the raw dataset and uses `dataset.custom_data_prep_script` to build the linear-model residual and the 43 input features
     - **Object detection** (new task type `object_detection`): face detection on AM13E2 with the new `YUNET_NPU` model, trained on WiderFace (`examples/widerface`). Float training, QAT, ONNX export and WiderFace AP scoring in one run; reference AP 0.53 float and QAT
     - **Person detection** (Visual Wake Words): new `MobileNetV1_025_NPU` image classifier and `VWW_Default` preset on AM13E2 (`examples/visual_wake_words`); 84.1% int8 test accuracy, 48.7 ms per image on AM13E230
     - **Proximity detection**: few-shot Wi-Fi CSI proximity detection (empty / near / far) on CC35X1 with the new `WiFiProxDet_6.8k_CDE` prototypical encoder (`examples/wifi_csi_proximity_detection`). Adds the `timeseries_classification_few_shot` task category, episodic training and the `dataset.k_shot`, `dataset.n_episodes` and `dataset.test_draws` settings
   - Models: 88 total (up from 85 in 1.6.0): +1 timeseries classification, +1 image classification, +1 object detection
-  - Documentation: user guide rebuilt for 1.7.0 with new Object Detection and Few-Shot Learning pages and three new example pages
+  - Documentation: user guide rebuilt for 1.7.0 with new Object Detection and Few-Shot Learning pages and four new example pages (face detection, person detection, proximity detection, anti-pinch) plus a refreshed MOSFET page
   - Compiler toolchains: C29 CGT updated to `ti-cgt-c29_2.2.2.LTS` and C2000 CGT to `ti-cgt-c2000_25.11.1.LTS`
   - ModelZoo:
     - Added a getting-started guide for the TinyML agent skill (beta) in TI CCStudio / VS Code
@@ -690,6 +699,7 @@ These categories can look similar from a distance, so here's how to tell them ap
 - [Config YAML Guide](docs/CONFIG_YAML_GUIDE.md) - How to create and adapt an example config YAML: section-by-section skeleton, feature extraction options and useful knobs
 - [Bring Your Own Model (BYOM) Guide](docs/BRING_YOUR_OWN_MODEL.md) - Add your own model to the ModelZoo, train it on an example, and design it for NPU acceleration
 - [Deploying to an SDK Example](docs/DEPLOYING_TO_SDK_EXAMPLE.md) - Copy a run's compiled model, feature-extraction config and golden vectors into an SDK example, then verify on the device
+- [Tiny ML AutoNAS User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas) - automated neural architecture search for TI MCUs
 - [TI's Neural Network Compiler Documentation](https://software-dl.ti.com/mctools/nnc/mcu/users_guide/)
 - [NPU Configuration Guidelines](docs/NPU_CONFIGURATION_GUIDELINES.md) - Design models optimized for TI NPU acceleration
 - [Integer On-Device Learning](docs/integer_ondevice_training/readme.md) - Fine-tune a deployed classification model on-device using integer-only arithmetic

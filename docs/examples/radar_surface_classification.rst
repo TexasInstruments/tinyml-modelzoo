@@ -26,7 +26,7 @@ Running the Example
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/radar_surface_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_surface_classification/config.yaml
 
 Configuration
 -------------

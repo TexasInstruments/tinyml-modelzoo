@@ -19,6 +19,13 @@ The toolchain supports various data formats and automatically handles preprocess
 Dataset Format Overview
 -----------------------
 
+.. tip::
+
+   If your raw data needs a transformation before training (for example building lagged features and labels),
+   set ``dataset.custom_data_prep_script`` to a Python script with ``main(dataset_dir)``. See
+   :doc:`/examples/mosfet_temp_prediction` for a complete example.
+
+
 Tiny ML ModelZoo uses different folder structures depending on the task type:
 
 **Classification Tasks**

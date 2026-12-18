@@ -13,8 +13,7 @@ Anomaly Detection Configs in 1.5.0
 ----------------------------------
 
 All of them use ``application_type: generic_timeseries_anomalydetection`` and are run from the ``tinyml-modelzoo``
-folder with ``./run_tinyml_modelzoo.sh examples/<folder>/<config>.yaml`` (Windows: see
-:doc:`/getting_started/running_examples`).
+folder with ``python -m tinyml_modelmaker.run_tinyml_modelmaker examples/<folder>/<config>.yaml``.
 
 .. list-table::
    :header-rows: 1

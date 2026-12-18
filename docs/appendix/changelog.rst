@@ -11,9 +11,14 @@ Version 1.7.0
 
 **New applications and task types:**
 
+* **Tiny ML AutoNAS** (``tinyml-autonas``): automated Neural Architecture Search for TI MCUs with three MCP servers (dataset preparation, model recommendation, full training) orchestrated by Claude Code. It is released as its own wheel with its own `user guide <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_
+
 * **Object detection** (new task type ``object_detection``): face detection on AM13E2 with the new ``YUNET_NPU`` model, a YuNet-style anchor-free detector (3-level head at strides 8/16/32, SimOTA assignment, EIoU box loss) trained on WiderFace. The example is ``examples/widerface`` (``GenericFaceDetectionDataset``, 96x192 grayscale, float training, QAT, ONNX export with landmark outputs pruned, WiderFace AP scoring). Reference run: AP 0.53 float and 0.53 QAT; compiled RW 78,780 B, RO 200,649 B, code 43,700 B. See :doc:`/application_types/object_detection`
 * **Person detection** (Visual Wake Words): new ``MobileNetV1_025_NPU`` image classification model (about 214K parameters, AM13E2), the ``VWW_Default`` feature-extraction preset and the ``examples/visual_wake_words`` example. Reference run: 84.1 % int8 test accuracy, 48.7 ms per image on an AM13E230 LaunchPad. See :doc:`/examples/visual_wake_words`
 * **Proximity detection** (few-shot): new task category ``timeseries_classification_few_shot`` with an episodic prototypical-network trainer, new ``wifi_csi_proximity_detection`` application type, the ``WiFiProxDet_6.8k_CDE`` model (6.8K parameters, 32-dimensional embedding) for CC35X1, the ``GenericTSClassificationFewShot`` dataset loader, new ``dataset.k_shot``, ``dataset.n_episodes`` and ``dataset.test_draws`` keys and the ``WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers`` preset. The example is ``examples/wifi_csi_proximity_detection``. See :doc:`/features/few_shot_learning`
+* Applications: 42 examples (4 generic timeseries tasks + 38 specific applications), up from 37 in 1.5.0
+* **Anti-pinch detection** (``examples/anti_pinch_detection``): binary classification of motor current (normal vs pinch) with ``CLS_100_NPU`` on F29H85, 32-sample windows. See :doc:`/examples/anti_pinch_detection`
+* **MOSFET temperature prediction** now trains from the raw dataset (``mosfet_temp_prediction_raw.zip``) and builds the 43 model inputs and the linear-model residual label with ``dataset.custom_data_prep_script`` (``mosfet_temp_data_ops.py``). Early stopping patience is 15. See :doc:`/examples/mosfet_temp_prediction`
 * Models: 88 enabled (was 85): 1 new classification model, 1 new image classification model and the first object detection model
 
 **Compiler toolchains:**

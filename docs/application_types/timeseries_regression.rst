@@ -165,7 +165,7 @@ Example: Torque Measurement
 
 This follows ``examples/torque_measurement_regression/config.yaml``, which uses ``REGR_10k``
 (batch size 512, learning rate 0.001, early stopping on). Run it with
-``./run_tinyml_modelzoo.sh examples/torque_measurement_regression/config.yaml``.
+``python -m tinyml_modelmaker.run_tinyml_modelmaker examples/torque_measurement_regression/config.yaml``.
 
 Tips
 ----

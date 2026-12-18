@@ -80,15 +80,8 @@ For dataset recreation instructions, refer to `readme_dataset_creation.md`.
 
 After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-  .\run_tinyml_modelzoo.bat examples\MNIST_image_classification\config_image_classification_mnist.yaml
-```
-
-
-**Linux:**
-```bash
-  ./run_tinyml_modelzoo.sh examples/MNIST_image_classification/config_image_classification_mnist.yaml
+  python -m tinyml_modelmaker.run_tinyml_modelmaker examples/MNIST_image_classification/config_image_classification_mnist.yaml
 ```
 
 ## References

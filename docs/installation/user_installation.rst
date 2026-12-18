@@ -30,7 +30,8 @@ definitions (``tinyml_modelzoo.models``), the model descriptions that map the
 It does **not** contain:
 
 * the ``examples/`` folder with ready-to-run configs, and
-* the ``run_tinyml_modelzoo.sh`` / ``.bat`` / ``.ps1`` wrapper scripts.
+* the optional ``run_tinyml_modelzoo.sh`` / ``.bat`` / ``.ps1`` wrapper scripts (the
+  ``python -m tinyml_modelmaker.run_tinyml_modelmaker`` command works without them).
 
 This is by design (it is a Python package), but it means a wheel-only user
 supplies their own config file.
@@ -44,19 +45,11 @@ configs from the
 (for instance ``examples/generic_timeseries_classification/config.yaml``). Then call
 the ModelMaker entry point directly. This is exactly what the wrapper scripts do:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
+   python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml
 
-      .. code-block:: bash
-
-         python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml
-
-   .. tab:: Windows
-
-      .. code-block:: powershell
-
-         python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml
+The command is the same on Linux, macOS and Windows.
 
 Output is written to ``./data/projects/<project_name>/run/<date-time>/<model_name>/``
 relative to the folder you run the command from; set ``common.projects_path`` in the

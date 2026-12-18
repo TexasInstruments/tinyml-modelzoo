@@ -48,7 +48,7 @@ Interpreting PCA plots:
 
 ```bash
 cd tinyml-modelzoo
-./run_tinyml_modelzoo.sh examples/grid_stability/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/grid_stability/config.yaml
 ```
 
 The configuration targets F28P55 with model `CLS_ResCat_3k`, 6 variables, frame size 256, stride 0.01 and early stopping (patience 5).

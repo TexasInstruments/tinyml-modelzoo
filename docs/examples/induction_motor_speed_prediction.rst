@@ -57,21 +57,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from
 the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/induction_motor_speed_prediction/config.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\induction_motor_speed_prediction\config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/induction_motor_speed_prediction/config.yaml
 
 Configuration
 -------------

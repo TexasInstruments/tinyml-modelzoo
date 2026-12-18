@@ -64,10 +64,10 @@ python induction_motor_speed_prediction.py
 This zipped dataset is designed to work with Tiny ML ModelMaker. Run the modelmaker with the yaml [configuration](config.yaml) using the below code.
 
 ```bash
-./run_tinyml_modelzoo.sh examples/induction_motor_speed_prediction/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/induction_motor_speed_prediction/config.yaml
 ```
 
-1. `run_tinyml_modelzoo.sh` is the script to run modelmaker. It take two required arguments.
+1. `python -m tinyml_modelmaker.run_tinyml_modelmaker` is the command to run modelmaker on any platform. It take two required arguments.
 2. `examples/induction_motor_speed_prediction/config.yaml` path of the yaml configuration to run
 
 The users can configure the yaml [configuration](config.yaml) to change parameters related to **data preprocessing, feature extraction**, training, testing, model and model compilation. In this example, we will configure the parameters of feature extraction. The default configuration (target device `F29H85`) uses `SimpleWindow` with `frame_size: 8` and `stride_size: 1`, the `Generic_8Input_ABS_8Feature_1Frame` feature extraction preset, `variables: 11`, and the REGR_1k model, trained for up to 50 epochs (`batch_size: 256`, `learning_rate: 0.000001`, early stopping with patience 5, `num_gpus: 0`).

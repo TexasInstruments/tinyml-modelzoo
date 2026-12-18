@@ -78,7 +78,7 @@ Modelzoo will start by loading the dataset, train the model, test the model, com
 
 ```bash
 cd tinyml-Modelzoo
-run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 ```
 
 ### Understanding the outputs

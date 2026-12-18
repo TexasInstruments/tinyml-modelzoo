@@ -33,12 +33,6 @@ earlier training of the same network, RW 78,432 B):
 
 Run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\visual_wake_words\config.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/visual_wake_words/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/visual_wake_words/config.yaml
 ```

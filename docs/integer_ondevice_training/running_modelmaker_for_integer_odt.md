@@ -97,7 +97,7 @@ The training samples are used for weight updates. The val samples determine earl
 ## 3. Running the Command
 
 ```bash
-./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsi_ondevice_learning.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsi_ondevice_learning.yaml
 ```
 
 ### Expected Console Log Walkthrough

@@ -92,7 +92,7 @@ python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tin
 export ARM_LLVM_CGT_PATH=/path/to/ti-cgt-armllvm_5.1.1.LTS  # Adjust path
 
 # 6. Run training (outputs to ./data/projects/)
-./run_tinyml_modelzoo.sh examples/radar_posture_and_fall_detection/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_posture_and_fall_detection/config.yaml
 ```
 
 ---
@@ -121,7 +121,7 @@ python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tin
 
 # 6. Run training (outputs to .\data\projects\)
 # If script blocked: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-./run_tinyml_modelzoo.ps1 examples/radar_posture_and_fall_detection/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_posture_and_fall_detection/config.yaml
 ```
 
 ---
@@ -131,7 +131,7 @@ python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tin
 | Action | Linux/macOS | Windows (PowerShell) |
 |--------|-------------|----------------------|
 | **Activate venv** | source venv/bin/activate | .\venv\Scripts\Activate.ps1 |
-| **Run training** | ./run_tinyml_modelzoo.sh examples/radar_posture_and_fall_detection/config.yaml | ./run_tinyml_modelzoo.ps1 examples/radar_posture_and_fall_detection/config.yaml |
+| **Run training** | python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_posture_and_fall_detection/config.yaml | same command |
 
 
 ---
@@ -167,7 +167,7 @@ python -c "import tinyml_modelmaker, tinyml_tinyverse, tinyml_torchmodelopt, tin
 
 4. **Run training**:
    ```bash
-   ./run_tinyml_modelzoo.sh examples/radar_posture_and_fall_detection/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_posture_and_fall_detection/config.yaml
    ```
 
 #### **BYOM: Add Your Own Model**

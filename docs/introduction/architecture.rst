@@ -17,7 +17,7 @@ High-Level Architecture
                                   ▼
    ┌─────────────────────────────────────────────────────────────────┐
    │                     tinyml-modelzoo                             │
-   │  • Entry point (run_tinyml_modelzoo.sh / .bat / .ps1)           │
+   │  • Entry point (python -m tinyml_modelmaker.run_tinyml_modelmaker / .bat / .ps1)           │
    │  • Example configurations                                       │
    │  • Model definitions and descriptions                           │
    └─────────────────────────────────────────────────────────────────┘

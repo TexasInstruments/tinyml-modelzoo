@@ -51,23 +51,9 @@ Running the Examples
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from the
 ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/nilm_appliance_usage_classification/config.yaml
-         ./run_tinyml_modelzoo.sh examples/PLAID_nilm_classification/config.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\nilm_appliance_usage_classification\config.yaml
-         run_tinyml_modelzoo.bat examples\PLAID_nilm_classification\config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/nilm_appliance_usage_classification/config.yaml
 
 Appliance Usage Classification (ESDA NILM 2021)
 -----------------------------------------------

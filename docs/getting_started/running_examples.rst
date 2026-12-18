@@ -15,44 +15,39 @@ on `GitHub <https://github.com/TexasInstruments/tinyml-modelzoo/tree/main/exampl
 
    ls examples/
 
-Running the script without arguments lists every config it can find:
+Running Examples
+----------------
+
+Activate the Python environment where you installed Tiny ML ModelZoo, then run the config you want. The same
+command works on Linux, macOS and Windows (cmd and PowerShell):
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh
+   python -m tinyml_modelmaker.run_tinyml_modelmaker <config.yaml> [extra args]
+
+Run it from the ``tinyml-modelzoo`` folder to use the relative ``examples/...`` paths below. From any other folder
+(or with a wheel install) pass the full path of your own config file. Outputs go to ``./data/projects/`` relative
+to the folder you ran it from.
 
 See :doc:`/examples/index` for the guide to each example.
 
-The Three Run Scripts
----------------------
+Wrapper Scripts (Optional)
+--------------------------
 
-Run them from the ``tinyml-modelzoo`` folder. They check that ``tinyml_modelmaker`` is
-installed, resolve the config path (relative to the current folder or to the script
-folder) and run ``python -m tinyml_modelmaker.run_tinyml_modelmaker <config> [extra args]``.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 75
-
-   * - Platform
-     - Command
-   * - Linux / macOS
-     - ``./run_tinyml_modelzoo.sh examples/<example_name>/config.yaml``
-   * - Windows cmd
-     - ``run_tinyml_modelzoo.bat examples\<example_name>\config.yaml``
-   * - Windows PowerShell
-     - ``./run_tinyml_modelzoo.ps1 examples/<example_name>/config.yaml``
-   * - Wheel install (no script)
-     - ``python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml``
+The repository also has ``run_tinyml_modelzoo.sh`` (Linux / macOS), ``run_tinyml_modelzoo.bat`` (Windows cmd) and
+``run_tinyml_modelzoo.ps1`` (PowerShell). They are conveniences that check that ``tinyml_modelmaker`` is installed,
+resolve the config path against the current folder or the repository folder, and run the same
+``python -m tinyml_modelmaker.run_tinyml_modelmaker`` command. Running one without arguments lists every config it
+can find. They are not needed, and a wheel install does not include them.
 
 Examples:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml   # hello world
-   ./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml                    # DC arc fault
-   ./run_tinyml_modelzoo.sh examples/motor_bearing_fault/config.yaml                 # bearing faults
-   ./run_tinyml_modelzoo.sh examples/forecasting_pmsm_rotor_temp/config.yaml         # forecasting
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml   # hello world
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml                    # DC arc fault
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/motor_bearing_fault/config.yaml                 # bearing faults
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/forecasting_pmsm_rotor_temp/config.yaml         # forecasting
 
 .. note::
 

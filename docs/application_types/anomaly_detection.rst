@@ -465,7 +465,7 @@ From the tinyml-modelzoo folder (install options: :doc:`/getting_started/quickst
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/generic_timeseries_anomalydetection/config_NPU.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_anomalydetection/config_NPU.yaml
 
 Output Files
 ^^^^^^^^^^^^

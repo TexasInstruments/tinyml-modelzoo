@@ -16,25 +16,9 @@ Running an Example
 
 From the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 Results are written to ``./data/projects/<project_name>/run/<date-time>/<model_name>/``; see
 :doc:`/getting_started/understanding_run_output`. If you installed the wheel only, see
@@ -108,6 +92,8 @@ Timeseries Classification
      - Fall detection from an accelerometer (SisFall).
    * - :doc:`dynamic_hand_gesture_recognition`
      - Hand gestures from a 3-axis accelerometer.
+   * - :doc:`anti_pinch_detection`
+     - Pinch event detection from motor current for power windows and doors on F29H85 (new in 1.7.0).
    * - :doc:`wifi_csi_presence_detection`
      - Presence detection from Wi-Fi CSI on CC35X1 (new in 1.5.0).
    * - :doc:`wifi_csi_proximity_detection`
@@ -129,7 +115,7 @@ Timeseries Regression
    * - :doc:`washing_machine_regression`
      - Laundry load weighing from motor signals.
    * - :doc:`mosfet_temp_prediction`
-     - MOSFET case-temperature prediction (linear model plus AI residual).
+     - MOSFET case-temperature prediction (linear model plus AI residual; raw data prepared by a custom script in 1.7.0).
    * - :doc:`bms_soc_estimation`
      - Battery state-of-charge estimation (new in 1.5.0).
 
@@ -246,6 +232,7 @@ All Example Pages
    gearbox_fault_detection
    fall_detection_classification
    dynamic_hand_gesture_recognition
+   anti_pinch_detection
    wifi_csi_presence_detection
    wifi_csi_proximity_detection
    torque_measurement_regression

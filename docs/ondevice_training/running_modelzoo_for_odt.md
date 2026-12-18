@@ -102,7 +102,7 @@ compilation:
 Execute ModelZoo with the on-device training YAML:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/fan_blade_fault_classification/fan_blade_anomaly_detection_ondevice_training.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/fan_blade_fault_classification/fan_blade_anomaly_detection_ondevice_training.yaml
 ```
 
 ### What to expect in the logs

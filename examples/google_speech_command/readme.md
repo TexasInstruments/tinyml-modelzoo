@@ -174,14 +174,6 @@
 
   Run it from the `tinyml-modelzoo` directory:
 
-  Linux:
-
 ```
-  ./run_tinyml_modelzoo.sh examples/google_speech_command/config_MSPM0.yaml
-```
-
-  Windows:
-
-```
-  .\run_tinyml_modelzoo.bat examples\google_speech_command\config_MSPM0.yaml
+  python -m tinyml_modelmaker.run_tinyml_modelmaker examples/google_speech_command/config_MSPM0.yaml
 ```

@@ -90,14 +90,8 @@ NOTE: Running the config yaml handles everything including dataset loading, feat
 
 After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\gearbox_fault_detection\config_MSPM0.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/gearbox_fault_detection/config_MSPM0.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/gearbox_fault_detection/config_MSPM0.yaml
 ```
 
 ## References

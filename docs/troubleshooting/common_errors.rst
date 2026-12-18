@@ -85,7 +85,7 @@ Python versions work; set ``compilation.enable: False``.
 No ``examples/`` folder after a wheel install
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Symptom** ``./run_tinyml_modelzoo.sh examples/...`` or ``examples/<name>/config.yaml`` does not exist.
+**Symptom** ``python -m tinyml_modelmaker.run_tinyml_modelmaker examples/...`` or ``examples/<name>/config.yaml`` does not exist.
 
 **Cause** The wheel (``pip install ...tinyml_modelzoo-1.5.0-py3-none-any.whl``) installs the Python package only. The
 examples and the ``run_tinyml_modelzoo`` scripts are in the Git repository.

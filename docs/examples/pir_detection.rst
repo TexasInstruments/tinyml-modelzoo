@@ -70,24 +70,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from the
 ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         # MSPM0G5187 (primary)
-         ./run_tinyml_modelzoo.sh examples/pir_detection/config_MSPM0.yaml
-         # other devices
-         ./run_tinyml_modelzoo.sh examples/pir_detection/config_CC1352.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\pir_detection\config_MSPM0.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/pir_detection/config_MSPM0.yaml
 
 Dataset
 -------

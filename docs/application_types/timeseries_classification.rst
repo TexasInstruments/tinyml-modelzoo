@@ -177,7 +177,7 @@ This is the content of ``examples/dc_arc_fault/config_dsk.yaml`` (abridged). Run
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml
 
 Tips
 ----

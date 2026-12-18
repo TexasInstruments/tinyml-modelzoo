@@ -75,7 +75,7 @@ Run it from the tinyml-modelzoo folder:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/google_speech_command/config_MSPM0.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/google_speech_command/config_MSPM0.yaml
 
 See :doc:`/getting_started/quickstart` for install options.
 

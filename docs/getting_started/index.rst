@@ -22,25 +22,9 @@ and explains what every file in the run folder means.
 
 After :doc:`/installation/index`, from the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 This runs the "Hello World" example: it downloads a waveform dataset (sine, square,
 sawtooth), extracts FFT features, trains a ~1K-parameter model (``CLS_1k_NPU``),

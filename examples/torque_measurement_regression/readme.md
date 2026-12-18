@@ -44,7 +44,7 @@ In our regression example we’ll use `i_d, i_q, u_d, u_q, motor_speed, ambient,
 You can run this example directly in **Tiny ML ModelMaker** using the following command:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/torque_measurement_regression/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/torque_measurement_regression/config.yaml
 ```
 The model pipeline is configured using a YAML file, where you can enable or disable different stages such as dataset loading, data processing, feature extraction, training, testing, and compilation depending on your needs.
 

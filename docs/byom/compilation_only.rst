@@ -74,25 +74,9 @@ Running the compilation
 
 Run the config like any other, from the ``tinyml-modelzoo`` folder (see :doc:`/getting_started/running_examples`):
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh byom_config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat byom_config.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 byom_config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker byom_config.yaml
 
 The compiled artifacts are written to the ``compilation`` folder of the run
 (``./data/projects/<project_name>/run/<date-time>/<model_name>/compilation/``). It contains the compiled library

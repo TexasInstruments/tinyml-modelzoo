@@ -84,21 +84,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from
 the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/generic_timeseries_anomalydetection/config.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\generic_timeseries_anomalydetection\config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_anomalydetection/config.yaml
 
 For the NPU variant use ``examples/generic_timeseries_anomalydetection/config_NPU.yaml``.
 

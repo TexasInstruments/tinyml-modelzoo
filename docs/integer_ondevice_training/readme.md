@@ -138,7 +138,7 @@ For full YAML details see [Running ModelMaker for Integer ODT](running_modelmake
 ### Step 2: Run ModelMaker
 
 ```bash
-./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsi_ondevice_learning.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsi_ondevice_learning.yaml
 ```
 
 This runs QAT training, then additionally:

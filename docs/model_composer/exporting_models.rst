@@ -59,27 +59,9 @@ Use the exported configuration to reproduce or refine the run with Tiny ML Model
    that were removed.
 3. Run it:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         cd tinyml-modelzoo
-         ./run_tinyml_modelzoo.sh /path/to/exported_config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         cd tinyml-modelzoo
-         run_tinyml_modelzoo.bat C:\path\to\exported_config.yaml
-
-   .. tab:: Wheel install (no clone)
-
-      .. code-block:: bash
-
-         python -m tinyml_modelmaker.run_tinyml_modelmaker /path/to/exported_config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker /path/to/exported_config.yaml
 
 Results are written to ``./data/projects/<project_name>/run/<date-time>/<model_name>/``. See
 :doc:`/getting_started/understanding_run_output`.

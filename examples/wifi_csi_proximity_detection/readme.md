@@ -75,14 +75,10 @@ The window-level features are computed downstream by the modelmaker feature extr
 Set `dataset.input_data_path` in `config_5GHz.yaml` to a dataset folder as described above (the shipped value is a local path from the authors' machine), then run:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/wifi_csi_proximity_detection/config_5GHz.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/wifi_csi_proximity_detection/config_5GHz.yaml
 ```
 
-Windows:
-
-```bat
-.\run_tinyml_modelzoo.bat examples\wifi_csi_proximity_detection\config_5GHz.yaml
-```
+The same command works on Linux, macOS and Windows.
 
 Key settings:
 

@@ -30,10 +30,10 @@ dataset:
 This zipped dataset is designed to work with Tiny ML ModelMaker. Run the modelmaker with the yaml [configuration](config.yaml) using the below code.
 
 ```bash
-./run_tinyml_modelzoo.sh examples/gas_sensor/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/gas_sensor/config.yaml
 ```
 
-1. `run_tinyml_modelzoo.sh` is the script to run modelmaker (run it from the `tinyml-modelzoo` directory). It takes the path of the yaml configuration file as its argument.
+1. `python -m tinyml_modelmaker.run_tinyml_modelmaker` is the command to run modelmaker on any platform (run it from the `tinyml-modelzoo` directory). It takes the path of the yaml configuration file as its argument.
 2. `examples/gas_sensor/config.yaml` path of the yaml configuration file to run
 
 The users can configure the yaml [configuration](config.yaml) to change parameters related to data preprocessing feature extraction, **training**, testing, model and model compilation. In this example, we will configure the parameter of training, specifically *output_int*.

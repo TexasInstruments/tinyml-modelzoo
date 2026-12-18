@@ -41,7 +41,7 @@ In this dataset, each class directory contains files corresponding to the voltag
 Here is the command to run the yaml file with TinyML ModelMaker:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/PLAID_nilm_classification/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/PLAID_nilm_classification/config.yaml
 ```
 
 Users can configure the model pipeline using a YAML configuration file (like shown in the command above), where different stages (dataset loading, data processing and feature extraction, training, testing, and compilation) can be enabled or disabled based on requirements.

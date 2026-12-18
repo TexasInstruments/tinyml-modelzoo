@@ -41,19 +41,9 @@ Running the Example
 Set ``dataset.input_data_path`` as described under :ref:`proximity-dataset`, then run from the
 ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/wifi_csi_proximity_detection/config_5GHz.yaml
-
-   .. tab:: Windows
-
-      .. code-block:: bat
-
-         .\run_tinyml_modelzoo.bat examples\wifi_csi_proximity_detection\config_5GHz.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/wifi_csi_proximity_detection/config_5GHz.yaml
 
 Configuration
 -------------

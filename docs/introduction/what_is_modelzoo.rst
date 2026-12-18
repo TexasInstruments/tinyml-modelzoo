@@ -105,9 +105,11 @@ hardware-accelerated inference with faster execution and lower power. See
 What's New in 1.7.0
 -------------------
 
+* **Tiny ML AutoNAS**: automated model search for your device, driven by Claude Code. See the `Tiny ML AutoNAS User Guide <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_
 * **Object detection**: a new task type with the ``YUNET_NPU`` face detector on AM13E2 (``examples/widerface``). See :doc:`/application_types/object_detection`
 * **Person detection**: Visual Wake Words with ``MobileNetV1_025_NPU`` on AM13E2 (``examples/visual_wake_words``). See :doc:`/examples/visual_wake_words`
 * **Proximity detection**: few-shot Wi-Fi CSI proximity detection with ``WiFiProxDet_6.8k_CDE`` on CC35X1. See :doc:`/features/few_shot_learning`
+* **Anti-pinch detection** from motor current (``anti_pinch_detection``) and a MOSFET temperature example that prepares its own raw data with ``dataset.custom_data_prep_script``. See :doc:`/examples/anti_pinch_detection`
 * TI MCU Neural Network Compiler (``ti_mcu_nnc``) upgraded to 2.1.3
 * 88 models (was 85)
 
@@ -140,7 +142,7 @@ Repository Structure
    │   ├── models/             # neural network model definitions
    │   └── model_descriptions/ # model metadata (names used in configs)
    ├── docs/                   # guides
-   ├── run_tinyml_modelzoo.sh / .bat / .ps1
+   ├── python -m tinyml_modelmaker.run_tinyml_modelmaker / .bat / .ps1
    └── ADDING_NEW_MODELS.md
 
 The other parts of the toolchain are installed as packages, not cloned:
@@ -163,7 +165,7 @@ Workflow Summary
 
    .. code-block:: bash
 
-      ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
+      python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 4. **Review results**: :doc:`/getting_started/understanding_run_output`
 5. **Deploy to a device**: :doc:`/DEPLOYING_TO_SDK_EXAMPLE`

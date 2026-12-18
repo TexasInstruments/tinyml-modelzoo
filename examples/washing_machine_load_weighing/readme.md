@@ -53,11 +53,11 @@ For regression tasks, the dataset structure is expected to be as follows :
 The example can be run directly using the following command
 
 ```
-./run_tinyml_modelzoo.sh examples/washing_machine_load_weighing/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/washing_machine_load_weighing/config.yaml
 
 ```
 wherein 
-1.  ``` run_tinyml_modelzoo.sh``` is the script to run modelmaker. It takes input of CONFIG_FILE
+1.  ``` python -m tinyml_modelmaker.run_tinyml_modelmaker``` is the command to run modelmaker on any platform. It takes input of CONFIG_FILE
 2. ``` examples/washing_machine_load_weighing/config.yaml``` is the location of the CONFIG_FILE (use `examples/washing_machine_load_weighing/config_MSPM0.yaml` for the MSPM0G5187 target: same settings but `frame_size: 1024` and no early stopping)
 
 We can change the training configurations, no. of features or variables for input regression (need to change dataset as well), feature extraction, frame size, etc. in the config file.

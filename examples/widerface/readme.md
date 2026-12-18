@@ -27,12 +27,6 @@ Modelmaker run of this config (WiderFace val, faces smaller than 10 px in the mo
 
 Run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\widerface\config.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/widerface/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/widerface/config.yaml
 ```

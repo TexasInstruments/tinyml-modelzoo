@@ -90,10 +90,10 @@ The helper modules are in `data_processing_tools/`: `settings.py` (frame sizes, 
 Run the modelmaker with the yaml [configuration](config.yaml):
 
 ```bash
-./run_tinyml_modelzoo.sh examples/mosfet_temp_prediction/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/mosfet_temp_prediction/config.yaml
 ```
 
-1. `run_tinyml_modelzoo.sh` is the script to run Tiny ML Modelzoo.
+1. `python -m tinyml_modelmaker.run_tinyml_modelmaker` runs Tiny ML ModelZoo on any platform (run it from the `tinyml-modelzoo` directory, inside your Python environment).
 2. `examples/mosfet_temp_prediction/config.yaml` is the path of the yaml configuration to run.
 
 The users can configure the yaml [configuration](config.yaml) to change parameters related to **data preprocessing, feature extraction**, training, testing, model and model compilation. In this example we use the REGR_3k model, a regression model with an MLP architecture. You can use any of the other models as well. There are plenty of other regression models (starting with REGR*) as mentioned in the main [readme](../../README.md).

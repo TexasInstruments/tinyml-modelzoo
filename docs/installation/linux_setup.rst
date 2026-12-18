@@ -61,7 +61,7 @@ Then configure the compiler (:doc:`environment_variables`) and run:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 GPU Setup (Optional)
 --------------------

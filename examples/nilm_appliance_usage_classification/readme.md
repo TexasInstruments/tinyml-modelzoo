@@ -78,7 +78,7 @@ From these selected classes, we created the **train**, **validation**, and **tes
 Here is the command to use the refined dataset we produced earlier with Tiny ML ModelZoo:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/nilm_appliance_usage_classification/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/nilm_appliance_usage_classification/config.yaml
 ```
 
 Users can configure the model pipeline using a YAML configuration file (like shown in the command above), where different stages (dataset loading, data processing and feature extraction, training, testing, and compilation) can be enabled or disabled based on requirements.

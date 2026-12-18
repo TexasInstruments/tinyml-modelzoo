@@ -18,12 +18,6 @@ This example classifies blower/fan imbalance conditions from 3-channel vibration
 
 Run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\blower_imbalance\config.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/blower_imbalance/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/blower_imbalance/config.yaml
 ```

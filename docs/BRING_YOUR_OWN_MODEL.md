@@ -113,8 +113,7 @@ This works for both styles — no other config change needed.
 ### Step A-3: Run as normal
 
 ```bash
-./run_tinyml_modelzoo.sh /path/to/your_config.yaml     # Linux / macOS, from the tinyml-modelzoo folder
-python -m tinyml_modelmaker.run_tinyml_modelmaker /path/to/your_config.yaml   # any install, any folder
+python -m tinyml_modelmaker.run_tinyml_modelmaker /path/to/your_config.yaml   # any platform, any install, any folder
 ```
 
 The full pipeline runs: training → ONNX export → TVM compilation → MCU C code. The model is read from your file
@@ -204,7 +203,7 @@ training:                        'MY_CLS_2k_NPU': {                          cla
   ```
 
 - You can already run an unmodified example, e.g.
-  `./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml`.
+  `python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml`.
 
 All commands below are run from the `tinyml-modelzoo` directory.
 
@@ -434,8 +433,7 @@ Leave the other sections unchanged. See the
 ## Step 4: Train, Quantize and Compile
 
 ```bash
-./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk_my_model.yaml      # Linux
-run_tinyml_modelzoo.bat examples\dc_arc_fault\config_dsk_my_model.yaml       # Windows
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk_my_model.yaml
 ```
 
 Near the top of the log, check that your model was picked up. The run folder

@@ -158,7 +158,7 @@ For this example, we have already prepared the dataset in the required format. Y
 You can run this example directly in **TinyML ModelZoo** using the following command:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/generic_timeseries_anomalydetection/config.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_anomalydetection/config.yaml
 ```
 
 The model pipeline is configured using a YAML file, where you can enable or disable different stages such as dataset loading, data processing, feature extraction, training, testing, and compilation depending on your needs.
@@ -527,7 +527,7 @@ Steps to run this example on-device can be found by following this guide: [Deplo
 `config_NPU.yaml` runs the same dataset on the `F28P55` (with NPU) using the NPU-friendly autoencoder `AD_11k_NPU`: `frame_size: 128`, `training_epochs: 30`, `num_gpus: 0`, `quantization: 2`, `auto_quantization: False`, `output_int: False`.
 
 ```bash
-./run_tinyml_modelzoo.sh examples/generic_timeseries_anomalydetection/config_NPU.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_anomalydetection/config_NPU.yaml
 ```
 
 For more complex real-world examples, see:

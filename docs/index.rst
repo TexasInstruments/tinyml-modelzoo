@@ -33,6 +33,16 @@ Quick Links
       +++
       :bdg-dark:`GitHub`
 
+   .. grid-item-card:: Tiny ML AutoNAS
+      :link: https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas
+      :link-type: url
+      :class-card: sd-border-0 sd-shadow-sm
+
+      Not sure which model fits your device? Let Claude Code search for one that meets your Flash and SRAM budget, from raw dataset to quantized model.
+
+      +++
+      :bdg-success:`New in 1.7.0`
+
    .. grid-item-card:: Installation
       :link: installation/index
       :link-type: doc
@@ -92,6 +102,25 @@ Quick Links
 
       +++
       :bdg-danger:`Beta Feature`
+
+----
+
+Tiny ML AutoNAS
+---------------
+
+.. admonition:: New in 1.7.0: automated model search with Tiny ML AutoNAS
+   :class: tip
+
+   `Tiny ML AutoNAS <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_ (``tinyml-autonas``)
+   finds edge AI models that fit your TI MCU. It is a set of three MCP servers that Claude Code runs as one pipeline:
+
+   * **Dataset preparation**: analyzes audio and time-series datasets and generates validated dataloaders
+   * **Model recommendation**: designs and profiles quantized models against your Flash, SRAM and MAC limits
+   * **Full training**: quantization-aware training with hyperparameter tuning and ONNX export
+
+   Use it when you do not know which ModelZoo model to start from. It installs separately from this package, on
+   Linux (x86_64). See the `AutoNAS installation guide <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas/getting_started/install.html>`_
+   and :doc:`features/neural_architecture_search` for the built-in DARTS search.
 
 ----
 

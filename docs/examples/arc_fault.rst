@@ -72,21 +72,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from
 the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\dc_arc_fault\config_dsk.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml
 
 Replace ``config_dsk.yaml`` with any config from the table above.
 

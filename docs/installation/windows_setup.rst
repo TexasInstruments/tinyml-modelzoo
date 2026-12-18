@@ -36,10 +36,9 @@ Native Windows
 
    .. code-block:: bat
 
-      run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
+      python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
-   or in PowerShell: ``./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml``.
-   With the wheel install, use ``python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml``
+   This works in cmd and PowerShell. With the wheel install, pass the path of your own config file
    (see :doc:`user_installation`).
 
 ti_mcu_nnc (the compiler) is published for Windows x86_64 on Python 3.10.

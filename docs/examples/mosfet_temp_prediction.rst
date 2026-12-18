@@ -73,8 +73,63 @@ expected temperature and the linear model output.
 For every predicted value the data holds 20 past NTC temperature points, 20 past power points and 3 fixed
 meta-information values (ambient temperature, coolant temperature and coolant flow rate, constant within a
 file). That is 43 input columns, which is why the config lists ``variables`` 1 to 43 with ``frame_size: 1``. The
-data covers several ambient temperatures, coolant temperatures and coolant flow rates. The config downloads
-``https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip``.
+data covers several ambient temperatures, coolant temperatures and coolant flow rates.
+
+The config in 1.7.0 downloads the **raw** dataset ``mosfet_temp_prediction_raw.zip`` and builds the model input
+itself with a custom data preparation script. See :ref:`mosfet-custom-prep`. The already post-processed dataset,
+``https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip``, is still available.
+
+.. _mosfet-custom-prep:
+
+Custom Data Preparation
+-----------------------
+
+The raw data is a zip of CSVs, one per operating condition (ambient temperature, coolant temperature, coolant
+flow rate). Each CSV holds ``T_case``, ``T_ntc`` and ``Power_loss`` over time, plus the operating condition on its
+second line. The model cannot train on these directly. It needs 20 past NTC temperatures, 20 past power values,
+3 operating-condition values and a residual label (``T_case - T_linear``) that depends on a linear model fitted
+from the data.
+
+ModelZoo can run a user script on the dataset before training through ``dataset.custom_data_prep_script``
+(new in 1.7.0, see :doc:`/appendix/config_reference`). The script's ``main(dataset_dir)`` is called once on the
+dataset folder, and everything after it (splitting, feature extraction, training) works on the files it writes.
+A relative path is resolved against the folder of ``config.yaml``.
+
+.. code-block:: yaml
+
+   dataset:
+     dataset_name: mosfet_temp_prediction
+     input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction_raw.zip
+     custom_data_prep_script: mosfet_temp_data_ops.py
+
+``input_data_path`` can also be a local folder with the same raw CSVs. To train on the post-processed dataset
+instead, remove ``custom_data_prep_script`` and point ``input_data_path`` at ``mosfet_temp_prediction.zip``.
+
+``mosfet_temp_data_ops.py`` does the following:
+
+1. Reads all raw CSVs under the dataset folder. Files in ``files/`` and ``annotations/`` are skipped, so earlier
+   outputs are not read again.
+2. Fits one global first-order linear model ``y[k] = a1*y[k-1] + b1*u[k]`` (``y = T_case - T_ntc``,
+   ``u = Power_loss``) over all files by least squares.
+3. Builds one sample per time step: the linear model output, 20 past NTC temperatures, 20 past power values, and
+   the ambient, coolant and flow values.
+4. Adds the label ``Target = T_case - T_linear_model``.
+5. Writes one CSV per raw file to ``<dataset_dir>/files/class_<N>_<split>.csv`` with 45 columns:
+   ``Linear_model_output``, the 43 features and ``Target``. ``N`` is the rank of the file sorted by (ambient,
+   coolant, flow).
+6. Writes ``<dataset_dir>/annotations/`` with ``file_list.txt`` and ``instances_{train,val,test}_list.txt``. The
+   train, val and test assignment is fixed and covers every ambient temperature in each split, so the model
+   interpolates between operating conditions. ModelZoo uses these lists instead of its own random file split.
+
+The helper modules are in ``examples/mosfet_temp_prediction/data_processing_tools/``: ``settings.py`` (frame
+sizes, column names, split table), ``utils.py`` (CSV reading and least-squares fit), ``extract_linear_model.py``
+(global a1 and b1), ``build_dataset.py`` (frames and residual) and ``write_samples.py`` (CSV and annotation
+output).
+
+.. note::
+
+   ``Linear_model_output`` is written to the file but is **not** a model input. The firmware adds it back to the
+   model output. Select only the 43 features with ``variables: [1,2,...,43]``.
 
 Running the Example
 -------------------
@@ -82,21 +137,9 @@ Running the Example
 Install Tiny ML ModelZoo first (:doc:`/installation/index`, :doc:`/getting_started/quickstart`), then run from
 the ``tinyml-modelzoo`` folder:
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/mosfet_temp_prediction/config.yaml
-
-   .. tab:: Windows
-
-      See :doc:`/getting_started/running_examples` for all launchers, for example:
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\mosfet_temp_prediction\config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/mosfet_temp_prediction/config.yaml
 
 Configuration
 -------------
@@ -108,7 +151,8 @@ Configuration
      target_device: F29H85
    dataset:
      dataset_name: mosfet_temp_prediction
-     input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction.zip
+     input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/mosfet_temp_prediction_raw.zip
+     custom_data_prep_script: mosfet_temp_data_ops.py
    data_processing_feature_extraction:
      data_proc_transforms: ['SimpleWindow']
      variables: [1,2,3, ... ,43]      # the config lists every column index from 1 to 43
@@ -119,8 +163,8 @@ Configuration
      batch_size: 128
      training_epochs: 100
      early_stopping: true
-     early_stopping_patience: 5
-     num_gpus: 0
+     early_stopping_patience: 15
+     num_gpus: 1
      learning_rate: 0.01
      quantization: 0
      output_int: false

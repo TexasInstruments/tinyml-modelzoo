@@ -115,8 +115,8 @@ Run an example from the tinyml-modelzoo folder:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/radar_posture_and_fall_detection/config.yaml
-   ./run_tinyml_modelzoo.sh examples/radar_surface_classification/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_posture_and_fall_detection/config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/radar_surface_classification/config.yaml
 
 See :doc:`/getting_started/quickstart` for install options.
 

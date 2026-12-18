@@ -71,7 +71,7 @@ Run it from the tinyml-modelzoo folder:
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/MNIST_image_classification/config_image_classification_mnist.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/MNIST_image_classification/config_image_classification_mnist.yaml
 
 See :doc:`/getting_started/quickstart` for the install options and :doc:`/examples/mnist_image_classification`
 for the full walkthrough.

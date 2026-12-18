@@ -30,31 +30,9 @@ into any folder.
 Step 2: Run Hello World
 -----------------------
 
-.. tabs::
+.. code-block:: bash
 
-   .. tab:: Linux / macOS
-
-      .. code-block:: bash
-
-         ./run_tinyml_modelzoo.sh examples/generic_timeseries_classification/config.yaml
-
-   .. tab:: Windows (cmd)
-
-      .. code-block:: bat
-
-         run_tinyml_modelzoo.bat examples\generic_timeseries_classification\config.yaml
-
-   .. tab:: Windows (PowerShell)
-
-      .. code-block:: powershell
-
-         ./run_tinyml_modelzoo.ps1 examples/generic_timeseries_classification/config.yaml
-
-   .. tab:: Wheel install
-
-      .. code-block:: bash
-
-         python -m tinyml_modelmaker.run_tinyml_modelmaker config.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_classification/config.yaml
 
 .. tip::
 
@@ -129,7 +107,7 @@ Step 5: Try Another Example
 
 .. code-block:: bash
 
-   ./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml
+   python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml
 
 Note that some example folders have no plain ``config.yaml``; look at the files in the
 folder (for ``dc_arc_fault`` there are ``config_dsk.yaml``, ``config_dsi.yaml`` and others).

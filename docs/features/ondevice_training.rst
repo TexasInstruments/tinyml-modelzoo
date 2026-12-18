@@ -90,7 +90,7 @@ For the real values for each flow, use the example configs above and the guides:
 * Integer ODT: :doc:`/integer_ondevice_training/running_modelmaker_for_integer_odt`
 
 Run the example with the usual script, for example
-``./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsi_ondevice_learning.yaml`` (see :doc:`/getting_started/quickstart`).
+``python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsi_ondevice_learning.yaml`` (see :doc:`/getting_started/quickstart`).
 The run exports the model, the trainable model configuration and a small data set as C files, which you copy into the
 device SDK example project in Code Composer Studio. The guides describe each file.
 

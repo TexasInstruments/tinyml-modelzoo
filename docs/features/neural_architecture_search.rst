@@ -9,6 +9,12 @@ instead of using a model from the ModelZoo.
 * It optimizes for memory (parameter count) or compute (MACs).
 * It generates a model for your dataset that can then be quantized and compiled like any other model.
 
+.. tip::
+
+   For a guided, end-to-end search that starts from a raw dataset and fits your device's Flash and SRAM budget, see
+   `Tiny ML AutoNAS <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_ (new in 1.7.0). It is a
+   separate package driven by Claude Code. This page covers the DARTS search built into the ModelZoo training flow.
+
 .. warning::
 
    NAS is compute-intensive. A GPU is needed for practical use, and each NAS epoch can take several minutes.
@@ -189,7 +195,7 @@ Full example
    testing: {}
    compilation: {}
 
-Run it as any other config, for example ``./run_tinyml_modelzoo.sh <your_nas_config>.yaml`` (see
+Run it as any other config, for example ``python -m tinyml_modelmaker.run_tinyml_modelmaker <your_nas_config>.yaml`` (see
 :doc:`/getting_started/quickstart`).
 
 The training script can also load an architecture found earlier through the ``load_saved_model`` parameter (path of a

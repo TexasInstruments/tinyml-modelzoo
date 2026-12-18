@@ -143,7 +143,7 @@ For full details on each field, see [Running ModelZoo for ODT](running_modelzoo_
 ### Step 2: Run ModelZoo
 
 ```bash
-./run_tinyml_modelzoo.sh examples/fan_blade_fault_classification/fan_blade_anomaly_detection_ondevice_training.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/fan_blade_fault_classification/fan_blade_anomaly_detection_ondevice_training.yaml
 ```
 
 This runs the standard training pipeline, then additionally:

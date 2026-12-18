@@ -109,14 +109,8 @@ NOTE: Running the config yaml takes care of everything including feature extract
 
 After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\wake_word_detection\config_MSPM0.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/wake_word_detection/config_MSPM0.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/wake_word_detection/config_MSPM0.yaml
 ```
 
 ## References

@@ -199,16 +199,9 @@ NOTE: Running the config YAML handles everything including feature extraction, t
 
 After completing the repository setup, run the following command from the `tinyml-modelzoo` directory:
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config_5GHz.yaml
-.\run_tinyml_modelzoo.bat examples\wifi_csi_presence_detection\config_2_4GHz.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config_5GHz.yaml
-./run_tinyml_modelzoo.sh examples/wifi_csi_presence_detection/config_2_4GHz.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/wifi_csi_presence_detection/config_5GHz.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/wifi_csi_presence_detection/config_2_4GHz.yaml
 ```
 
 Use the first command for the 5 GHz band and the second for the 2.4 GHz band.

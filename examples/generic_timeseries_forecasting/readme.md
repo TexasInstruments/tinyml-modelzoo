@@ -74,7 +74,7 @@ For this example, we have already prepared the dataset in the required format. Y
 You can run this example directly in **TinyML ModelMaker** using the following command:
 
 ```bash
-./run_tinyml_modelzoo.sh examples/generic_timeseries_forecasting/config.yaml 
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/generic_timeseries_forecasting/config.yaml 
 ```
 
 The model pipeline is configured using a YAML file, where you can enable or disable different stages such as dataset loading, data processing, feature extraction, training, testing, and compilation depending on your needs.

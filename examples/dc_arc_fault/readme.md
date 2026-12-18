@@ -21,12 +21,6 @@ The DSI classification configs apply gain variations as augmentation (arc: 0.9 t
 
 Run the following command from the `tinyml-modelzoo` directory (replace the config name with any of the files above):
 
-**Windows:**
 ```bash
-.\run_tinyml_modelzoo.bat examples\dc_arc_fault\config_dsk.yaml
-```
-
-**Linux:**
-```bash
-./run_tinyml_modelzoo.sh examples/dc_arc_fault/config_dsk.yaml
+python -m tinyml_modelmaker.run_tinyml_modelmaker examples/dc_arc_fault/config_dsk.yaml
 ```

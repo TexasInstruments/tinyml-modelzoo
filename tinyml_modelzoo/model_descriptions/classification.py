@@ -999,6 +999,7 @@ _model_descriptions = {
                 constants.TARGET_DEVICE_MSPM0G3507,
                 constants.TARGET_DEVICE_MSPM0G3519,
                 constants.TARGET_DEVICE_MSPM0G5187,
+                constants.TARGET_DEVICE_CC35X1
             ],
             properties=[dict(type="group", dynamic=True, script="ecgclassification.py", name="preprocessing_group", label="Preprocessing Parameters", default=[]), dict(type="group", dynamic=True, script="ecgclassification.py", name="train_group", label="Training Parameters", default=[])] + template_gui_model_properties
         ),

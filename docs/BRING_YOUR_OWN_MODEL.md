@@ -515,7 +515,7 @@ compiles end to end. Use your own dataset to judge accuracy.
 
 ### Run efficiently on the NPU
 
-Devices with the TinyEngine NPU (e.g. F28P55, MSPM0G5187, AM13E2) only
+Devices with the TinyEngine NPU (e.g. F28P55, MSPM0G5187, AM13E230) only
 accelerate layers that meet the NPU constraints. The most important rules are:
 
 - **Channels in multiples of 4.** Every convolution output (and every input

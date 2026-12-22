@@ -111,7 +111,7 @@ To run the result on a board, follow the **[Deploying to an SDK Example](docs/DE
 
 ### AM13 (Arm Cortex-M33)
 
-* Devices with **TinyEngine NPU** (hardware accelerator): AM13E2
+* Devices with **TinyEngine NPU** (hardware accelerator): AM13E230, AM13E232
 
 ### MSPM0 (Arm Cortex-M0+)
 
@@ -125,7 +125,7 @@ To run the result on a board, follow the **[Deploying to an SDK Example](docs/DE
 ### C2000 (C28 DSP)
 
 * Devices with **TinyEngine NPU** (hardware accelerator): F28P55
-* F2837, F2837xS, F2838x, F28P551x, F28003, F28004, F2807x, F28002x, F280013, F280015, F28E12, F28P65
+* F2837XD, F2837XS, F2838, F28P551, F28003, F28004, F2807, F28002, F280013, F280015, F28E12, F28P65
 
 ### C2000 (C29 DSP)
 
@@ -249,13 +249,13 @@ purpose-built config for that specific use case.
 | [MNIST_image_classification](examples/MNIST_image_classification/) | Image | Handwritten digit recognition (MNIST dataset). |
 | [machine_readable_code_classification](examples/machine_readable_code_classification/) | Image | Classify QR codes, barcodes, and other symbols (28×28 images). |
 | [coffee_bean_classification](examples/coffee_bean_classification/) | Image | Classify coffee bean quality from images. |
-| [visual_wake_words](examples/visual_wake_words/) | Image | Person / no person detection (Visual Wake Words, COCO) with `MobileNetV1_025_NPU` on AM13E2. |
+| [visual_wake_words](examples/visual_wake_words/) | Image | Person / no person detection (Visual Wake Words, COCO) with `MobileNetV1_025_NPU` on AM13E230. |
 
 ### Object Detection
 
 | Example | Data Type | Description |
 |---------|-----------|--------------|
-| [widerface](examples/widerface/) | Image | Face detection (WiderFace) with `YUNET_NPU` on AM13E2. |
+| [widerface](examples/widerface/) | Image | Face detection (WiderFace) with `YUNET_NPU` on AM13E230. |
 
 ### Radar Classification
 
@@ -284,7 +284,7 @@ purpose-built config for that specific use case.
 
 The counts are the entries of each task's `enabled_models_list` (radar models are part of the classification list; audio and image lists live in `tinyml-modelmaker`). A model must be in this list to be selectable through `training.model_name`.
 
-Models are organized by task type. The **NPU** column indicates hardware acceleration support on TI devices with NPU (F28P55, AM13E2, MSPM0G5187).
+Models are organized by task type. The **NPU** column indicates hardware acceleration support on TI devices with NPU (F28P55, AM13E230, AM13E232, MSPM0G5187).
 
 **NPU-optimized models** follow specific layer constraints for hardware acceleration:
 - All channels are multiples of 4 (m4)
@@ -295,7 +295,7 @@ Models are organized by task type. The **NPU** column indicates hardware acceler
 For detailed guidelines, see [NPU Configuration Guidelines](docs/NPU_CONFIGURATION_GUIDELINES.md).
 
 **When to use NPU-optimized models:**
-- Target device has NPU (F28P55, AM13E2, MSPM0G5187)
+- Target device has NPU (F28P55, AM13E230, AM13E232, MSPM0G5187)
 - You need maximum inference speed
 - Standard models show "fallback to software" warnings during compilation
 
@@ -414,14 +414,14 @@ Note: LSTM models are not NPU-supported.
 |------------|------------|--------------|-----|-------------|
 | `Lenet5` | ~60K | LeNet-5 | No | Classic CNN for image classification |
 | `MobileNetV1_28k_NPU` | ~28K | MobileNetV1-style DW-Sep | Yes | Compact NPU-optimized image classifier |
-| `MobileNetV1_025_NPU` | ~214K | MobileNetV1-0.25 DW-Sep | Yes | Visual Wake Words (person / no person), 3x96x96 RGB. AM13E2 only. |
+| `MobileNetV1_025_NPU` | ~214K | MobileNetV1-0.25 DW-Sep | Yes | Visual Wake Words (person / no person), 3x96x96 RGB. AM13E230 only. |
 | `MobileNetV2_58k_NPU` | ~58K | MobileNetV2-style DW-Sep | Yes | Inverted residual image classifier |
 
 ### Object Detection Models
 
 | Model Name | Parameters | Architecture | NPU | Description |
 |------------|------------|--------------|-----|-------------|
-| `YUNET_NPU` | Varies | YuNet-style anchor-free detector (DW-Sep + FPN) | Yes | Face detection, 1x96x192 grayscale, 3-level head (strides 8/16/32). AM13E2 only. |
+| `YUNET_NPU` | Varies | YuNet-style anchor-free detector (DW-Sep + FPN) | Yes | Face detection, 1x96x192 grayscale, 3-level head (strides 8/16/32). AM13E230 only. |
 
 ### Radar Classification Models
 
@@ -482,12 +482,17 @@ These categories can look similar from a distance, so here's how to tell them ap
   <details>
 
   - **Tiny ML AutoNAS** (`tinyml-autonas`, new): automated Neural Architecture Search for TI MCUs. Three MCP servers (dataset preparation, model recommendation, full training) driven by Claude Code take a raw dataset to a quantized model that fits the device's Flash/SRAM budget. See the [Tiny ML AutoNAS User Guide](https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas)
+  - Device Support: 34 MCU/wireless devices supported (up from 33 in 1.5.0)
+    - **New device**: AM13E232, with the same compiler options and NPU presets as AM13E230
+    - **Renamed devices** (the trailing `x` is dropped so names are consistent): F28002x -> F28002, F28P551x -> F28P551, F2838x -> F2838, F2807x -> F2807, AM13E2 -> AM13E230
+    - **Special names**: F2837 -> F2837XD and F2837xS -> F2837XS. Update any `common.target_device` values in existing configs and scripts; the old names are no longer recognised
+    - SDK driverlib folder names (for example `f28002x`) are unchanged
   - Compiler: TI MCU Neural Network Compiler (`ti-mcu-nnc` / `ti_mcu_nnc`) upgraded to 2.1.3 (was 2.1.2)
   - Applications Supported: 42 example applications (4 generic timeseries tasks + 38 specific applications, up from 37 in 1.5.0)
     - **Anti-pinch detection**: classifies motor current into normal vs pinch for power windows and doors, `CLS_100_NPU` on F29H85 (`examples/anti_pinch_detection`)
     - **MOSFET temperature prediction**: now trains from the raw dataset and uses `dataset.custom_data_prep_script` to build the linear-model residual and the 43 input features
-    - **Object detection** (new task type `object_detection`): face detection on AM13E2 with the new `YUNET_NPU` model, trained on WiderFace (`examples/widerface`). Float training, QAT, ONNX export and WiderFace AP scoring in one run; reference AP 0.53 float and QAT
-    - **Person detection** (Visual Wake Words): new `MobileNetV1_025_NPU` image classifier and `VWW_Default` preset on AM13E2 (`examples/visual_wake_words`); 84.1% int8 test accuracy, 48.7 ms per image on AM13E230
+    - **Object detection** (new task type `object_detection`): face detection on AM13E230 with the new `YUNET_NPU` model, trained on WiderFace (`examples/widerface`). Float training, QAT, ONNX export and WiderFace AP scoring in one run; reference AP 0.53 float and QAT
+    - **Person detection** (Visual Wake Words): new `MobileNetV1_025_NPU` image classifier and `VWW_Default` preset on AM13E230 (`examples/visual_wake_words`); 84.1% int8 test accuracy, 48.7 ms per image on AM13E230
     - **Proximity detection**: few-shot Wi-Fi CSI proximity detection (empty / near / far) on CC35X1 with the new `WiFiProxDet_6.8k_CDE` prototypical encoder (`examples/wifi_csi_proximity_detection`). Adds the `timeseries_classification_few_shot` task category, episodic training and the `dataset.k_shot`, `dataset.n_episodes` and `dataset.test_draws` settings
   - Models: 88 total (up from 85 in 1.6.0): +1 timeseries classification, +1 image classification, +1 object detection
   - Documentation: user guide rebuilt for 1.7.0 with new Object Detection and Few-Shot Learning pages and four new example pages (face detection, person detection, proximity detection, anti-pinch) plus a refreshed MOSFET page
@@ -521,9 +526,9 @@ These categories can look similar from a distance, so here's how to tell them ap
 
   - Until **1.4.0** (2026-Jun), this history lived in the [tinyml-tensorlab](https://github.com/TexasInstruments/tinyml-tensorlab) repository on GitHub; that repository's source is now private. Starting with **1.5.0** (2026-Sep), `tinyml-modelzoo` (this repo) is the standalone, pip-installable entry point to TI's MCU AI flow — a simplified, easy-to-install replacement for what previously required cloning `tinyml-tensorlab`'s full set of component repos.
   - Device Support: 33 MCU/wireless devices supported
-    - Added AM13E2 support for vision classification and added radar tasks
-    - Added fel_memory support (feature-extraction library) for AM13 and C28x (F280013x, F280015x, F28002x) devices — enables on-device RAM/Flash estimation
-    - Gen3 F28x device support reconciled: F2838x, F28P551x, F28002x, and new F28E12x device profile added across regression, forecasting, and anomaly-detection models; over-broad device lists tightened (e.g. arc fault, generic timeseries classification) to match verified per-model support
+    - Added AM13E230 support for vision classification and added radar tasks
+    - Added fel_memory support (feature-extraction library) for AM13 and C28x (F280013x, F280015x, F28002) devices — enables on-device RAM/Flash estimation
+    - Gen3 F28x device support reconciled: F2838, F28P551, F28002, and new F28E12x device profile added across regression, forecasting, and anomaly-detection models; over-broad device lists tightened (e.g. arc fault, generic timeseries classification) to match verified per-model support
     - Task-level target device lists for radar, image, and audio classification are now derived from each model's real device support instead of a hand-maintained list, fixing several tasks (e.g. radar classification) that had advertised devices no model actually supported
   - Applications Supported: 37 example applications (4 generic timeseries tasks + 33 specific applications)
   - Models: 83 models across classification/regression/forecasting/anomaly-detection (timeseries + radar) plus vision and audio classification
@@ -566,8 +571,8 @@ These categories can look similar from a distance, so here's how to tell them ap
 
     - Agent Skills with Claude Code supported for users to solve Edge AI/Tiny ML problems using natural language!
     - Device Support: 40 MCU devices supported:
-      - AM1x: AM13E2
-      - C2000 F28: F280013, F280015, F28003, F28004, F2837, F28P55, F28P65
+      - AM1x: AM13E230
+      - C2000 F28: F280013, F280015, F28003, F28004, F2837XD, F28P55, F28P65
       - C2000 F29: F29H85, F29P58, F29P32
       - MSP M0: MSPM0G3507, MSPM0G3519, MSPM0G5187
       - MSP M33: MSPM33C32,
@@ -590,8 +595,8 @@ These categories can look similar from a distance, so here's how to tell them ap
   <details>
 
   - Device Support: 22 MCU devices supported:
-    - AM1x: AM13E2
-    - C2000 F28: F280013, F280015, F28003, F28004, F2837, F28P55, F28P65
+    - AM1x: AM13E230
+    - C2000 F28: F280013, F280015, F28003, F28004, F2837XD, F28P55, F28P65
     - C2000 F29: F29H85, F29P58, F29P32
     - MSP M0: MSPM0G3507, MSPM0G3519, MSPM0G5187
     - MSP M33: MSPM33C32,

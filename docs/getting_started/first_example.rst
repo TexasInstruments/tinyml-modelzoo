@@ -105,7 +105,7 @@ Step 5: Customize
 .. code-block:: yaml
 
    common:
-     target_device: F2837         # a non-NPU C2000 device
+     target_device: F2837XD         # a non-NPU C2000 device
 
 Use your own data by changing the ``dataset`` section (see :doc:`/CONFIG_YAML_GUIDE` and :doc:`/byod/index`).
 Model names available for your task and device are listed under :doc:`/appendix/model_zoo_reference`.

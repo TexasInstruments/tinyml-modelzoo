@@ -42,27 +42,27 @@ F28x Devices (C28x)
      - No
      - Same as F28003
      - ``f28004x``
-   * - F2837
+   * - F2837XD
      - No
      - Same as F28003
      - --
-   * - F28P551x
+   * - F28P551
      - No
      - Same as F28003
      - --
-   * - F2838x
+   * - F2838
      - No
      - Same as F28003
      - --
-   * - F2837xS
+   * - F2837XS
      - No
      - Classification (generic, arc fault, motor fault, blower imbalance, ECG)
      - --
-   * - F2807x
+   * - F2807
      - No
      - Classification (generic, arc fault, motor fault, blower imbalance, ECG)
      - --
-   * - F28002x
+   * - F28002
      - No
      - Classification (motor fault, blower imbalance, ECG), regression, forecasting,
        anomaly detection
@@ -89,12 +89,12 @@ New in 1.5.0 for F28x
 
 * **F28E12** is a new device profile. Its models are the regression, forecasting and
   anomaly-detection models; there is no classification model for F28E12 in 1.5.0.
-* The Gen3 F28x devices **F2838x, F28P551x and F28002x** are now listed by the
+* The Gen3 F28x devices **F2838, F28P551 and F28002** are now listed by the
   regression, forecasting and anomaly-detection models.
 * Device lists were tightened to the verified per-model support. For example, F280013,
-  F280015 and F28002x are not targets of ``generic_timeseries_classification``, and
-  F2837xS and F2807x are classification-only.
-* Feature-extraction memory is estimated for F28P55, F28P65, F2837, F28003, F28004,
+  F280015 and F28002 are not targets of ``generic_timeseries_classification``, and
+  F2837XS and F2807 are classification-only.
+* Feature-extraction memory is estimated for F28P55, F28P65, F2837XD, F28003, F28004,
   F280013, F280015 and F28E12 (see :doc:`device_overview`).
 
 F28P55 (NPU)

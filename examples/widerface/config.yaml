@@ -1,7 +1,7 @@
 common:
   target_module: vision
   application_type: object_detection
-  target_device: AM13E2
+  target_device: AM13E230
 dataset:
   dataset_name: widerface
   input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip
@@ -23,4 +23,4 @@ training:
   weight_decay: 5.0e-4
   output_int: false             # float32 model outputs (dequantized on the device)
 testing: {}                     # scored on annotations/val_label.txt (WiderFace has no labelled test set)
-compilation: {}                 # AM13E2 default preset: TI NPU (type=hard), cortex-m33
+compilation: {}                 # AM13E230 default preset: TI NPU (type=hard), cortex-m33

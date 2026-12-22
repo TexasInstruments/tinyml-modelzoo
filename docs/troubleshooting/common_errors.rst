@@ -262,7 +262,7 @@ Compilation and model design
 NPU layer constraint violations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Symptom** Compilation for an NPU device (F28P55, AM13E2, MSPM0G5187) fails or falls back to the software path with a
+**Symptom** Compilation for an NPU device (F28P55, AM13E230, MSPM0G5187) fails or falls back to the software path with a
 message from the TI neural network compiler about a layer that is not supported by the NPU. The exact text comes
 from the compiler and depends on its version.
 

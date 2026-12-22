@@ -48,7 +48,7 @@ Use **`training/quantization/golden_vectors`** (not `training/base/golden_vector
 | F28P55, F28P65, F28004, F28003 | C2000Ware 6.01.00.00 | `C2000Ware_6_01_00_00/libraries/ai/examples/<example>/` | `f28p55x/`, `f28p65x/`, `f28004x/`, `f28003x/` |
 | F29H85 | F29H85x SDK 1.04 | `f29h85x-sdk_1_04_00_00/examples/ai/<example>/` | `f29h85x/` |
 | MSPM33C32 | MSPM33 SDK 1.03.00.00 | MSPM33 SDK `examples/ai/<example>/` | `mspm33c321a/` |
-| AM13E2 | MCU-SDK 1.00 | `mcu_sdk/examples/ai/<example>/` | (single folder) |
+| AM13E230 | MCU-SDK 1.00 | `mcu_sdk/examples/ai/<example>/` | (single folder) |
 | AM263 | MCU-PLUS-SDK 11.03 | `mcu_plus_sdk_am263x_11_03_00_00/examples/ai/<example>/` | `am263x_lp/r5fss0-0_nortos/` |
 
 `mod.a` is compiled for one device (instruction set, NPU or not). Use the device folder that
@@ -108,7 +108,7 @@ cp $RUN/training/quantization/golden_vectors/user_input_config.h  $PRJ/user_inpu
 
 On Windows, drag and drop the files in Explorer, or into the CCS Project Explorer.
 
-> **AM13E2:** the project links `artifacts/mod_m33_ti_arm_clang.a`, but ModelZoo writes `mod.a`.
+> **AM13E230:** the project links `artifacts/mod_m33_ti_arm_clang.a`, but ModelZoo writes `mod.a`.
 > Copy `mod.a` in **as `mod_m33_ti_arm_clang.a`**.
 
 Quick sanity check before building: the header of `tvmgen_default.h` names the model it was

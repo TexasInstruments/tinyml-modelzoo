@@ -177,7 +177,7 @@ Image Classification
    * - :doc:`coffee_bean_classification`
      - Coffee roast level classification.
    * - :doc:`visual_wake_words`
-     - Person / no person detection on AM13E2 with MobileNetV1-0.25 (new in 1.7.0).
+     - Person / no person detection on AM13E230 with MobileNetV1-0.25 (new in 1.7.0).
 
 Object Detection
 ----------------
@@ -189,7 +189,7 @@ Object Detection
    * - Example
      - Description
    * - :doc:`widerface_face_detection`
-     - Face detection with YuNet (``YUNET_NPU``) on AM13E2 (new in 1.7.0).
+     - Face detection with YuNet (``YUNET_NPU``) on AM13E230 (new in 1.7.0).
 
 Radar
 -----

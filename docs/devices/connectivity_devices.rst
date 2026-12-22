@@ -5,7 +5,7 @@ Connectivity, AM26x, MSPM33 and Radar Devices
 This page covers the device families that do not have a page of their own: the SimpleLink
 connectivity MCUs (CC27xx, CC13xx, CC35xx), the AM26x Arm Cortex-R5F family, the MSPM33C
 family, and the xWRL6432 radar sensor. For the per-device task matrix, SDK example and
-memory-estimation support see :doc:`device_overview`. AM13E2 is listed in
+memory-estimation support see :doc:`device_overview`. AM13E230 is listed in
 :doc:`device_overview` as well; it has a hardware NPU (see :doc:`npu_guidelines`).
 
 .. note::
@@ -21,7 +21,7 @@ memory-estimation support see :doc:`device_overview`. AM13E2 is listed in
 Connectivity Devices (CC)
 -------------------------
 
-No CC device has a hardware NPU (only F28P55, MSPM0G5187, AM13E2 and MSPM33C34 do). They use
+No CC device has a hardware NPU (only F28P55, MSPM0G5187, AM13E230, AM13E232 and MSPM33C34 do). They use
 one of two compilation styles, set in ``tinyml-modelmaker`` (``timeseries/constants.py``).
 
 .. list-table::

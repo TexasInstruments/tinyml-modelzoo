@@ -1,6 +1,6 @@
 common:
   application_type: generic_timeseries_classification
-  target_device: AM13E2
+  target_device: AM13E230
 dataset:
   dataset_name: ecg
   input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/ecg_classification_2class.zip

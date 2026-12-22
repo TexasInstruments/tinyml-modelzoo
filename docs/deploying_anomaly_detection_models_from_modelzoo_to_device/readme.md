@@ -134,7 +134,7 @@ These devices use **MCU SDK** (shared SDK).
 
 | Device | Product Page | SDK Download |
 |--------|--------------|--------------|
-| **AM13E2x** | [AM13E2](https://www.ti.com/product/AM13E2) | [MCU-SDK](https://www.ti.com/tool/download/MCU-SDK-AM13E2X) |
+| **AM13E2x** | [AM13E230](https://www.ti.com/product/AM13E230) | [MCU-SDK](https://www.ti.com/tool/download/MCU-SDK-AM13E2X) |
 
 **SDK Version**: 1.00.00.00 (Release: 1_00_00_00)
 

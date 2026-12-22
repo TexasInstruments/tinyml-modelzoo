@@ -2,7 +2,7 @@
 Supported Devices
 =================
 
-Tiny ML ModelZoo |release| can train and compile models for **33 target devices**
+Tiny ML ModelZoo |release| can train and compile models for **34 target devices**
 (``common.target_device`` values) across nine TI device families. This section helps
 you find your device, see what it supports, and choose the right compilation preset.
 
@@ -37,8 +37,8 @@ Device Families at a Glance
      - CPU core
      - Hardware NPU
    * - :doc:`C2000 F28x <c2000_family>`
-     - F28P55, F28P65, F28P551x, F2837, F2837xS, F2838x, F2807x, F28003, F28004,
-       F28002x, F280013, F280015, F28E12
+     - F28P55, F28P65, F28P551, F2837XD, F2837XS, F2838, F2807, F28003, F28004,
+       F28002, F280013, F280015, F28E12
      - TI C28x DSP
      - F28P55
    * - :doc:`C2000 F29x <c2000_family>`
@@ -54,9 +54,9 @@ Device Families at a Glance
      - Arm Cortex-M33
      - MSPM33C34 (no model support in 1.5.0)
    * - :doc:`AM13 <device_overview>`
-     - AM13E2
+     - AM13E230, AM13E232
      - Arm Cortex-M33
-     - AM13E2
+     - AM13E230, AM13E232
    * - :doc:`AM26x <connectivity_devices>`
      - AM263, AM263P, AM261
      - Arm Cortex-R5F
@@ -73,23 +73,23 @@ Device Families at a Glance
 What's New for Devices in 1.7.0
 -------------------------------
 
-* **AM13E2 object detection and person detection.** ``YUNET_NPU`` (face detection) and
-  ``MobileNetV1_025_NPU`` (Visual Wake Words) run on the AM13E2 NPU.
+* **AM13E230 object detection and person detection.** ``YUNET_NPU`` (face detection) and
+  ``MobileNetV1_025_NPU`` (Visual Wake Words) run on the AM13E230 NPU.
 * **CC35X1 proximity detection.** The few-shot ``WiFiProxDet_6.8k_CDE`` model targets the CC35X1.
 * **Compiler.** ``ti_mcu_nnc`` 2.1.3.
 
 What's New for Devices in 1.5.0
 -------------------------------
 
-* **Gen3 F28x devices reconciled.** F2838x, F28P551x, F28002x and the new **F28E12**
+* **Gen3 F28x devices reconciled.** F2838, F28P551, F28002 and the new **F28E12**
   device profile are now listed by the regression, forecasting and anomaly-detection
   models. Over-broad device lists (for example arc fault and generic time series
   classification) were tightened to the devices each model was verified on.
-* **AM13E2 image classification.** MobileNet-style image classifiers were compressed
-  to fit the AM13 memory budget, and AM13E2 is now a target for
+* **AM13E230 image classification.** MobileNet-style image classifiers were compressed
+  to fit the AM13 memory budget, and AM13E230 is now a target for
   ``image_classification``.
 * **Radar.** The radar tasks (point cloud and surface classification) target the xWRL6432 radar sensor.
-* **Feature-extraction memory estimation.** For AM13E2, MSPM0G3507, MSPM0G5187,
+* **Feature-extraction memory estimation.** For AM13E230, MSPM0G3507, MSPM0G5187,
   F29H85 and many C28x devices, ModelMaker compiles the SDK feature-extraction library and reports its
   Code/RO/RW memory next to the model memory. See :doc:`device_overview`.
 * **Derived device lists.** Task-level device lists for radar, image and audio
@@ -106,7 +106,7 @@ Where to Go Next
       :link: device_overview
       :link-type: doc
 
-      All 33 devices with core, NPU, supported tasks, SDK example and memory estimation.
+      All 34 devices with core, NPU, supported tasks, SDK example and memory estimation.
 
    .. grid-item-card:: NPU Guidelines
       :link: npu_guidelines

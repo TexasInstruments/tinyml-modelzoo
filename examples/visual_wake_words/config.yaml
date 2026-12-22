@@ -1,7 +1,7 @@
 common:
   target_module: vision
   application_type: image_classification
-  target_device: AM13E2
+  target_device: AM13E230
 dataset:
   dataset_name: visual_wake_words
   input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww_ti_mcu.zip
@@ -16,4 +16,4 @@ training:
   learning_rate: 0.04
   output_int: true
 testing: {}
-compilation: {}                 # AM13E2 default preset: TI NPU (type=hard), cortex-m33
+compilation: {}                 # AM13E230 default preset: TI NPU (type=hard), cortex-m33

@@ -86,7 +86,8 @@ logger = logging.getLogger('root.estimate_memory')
 def _get_device_fel_function(ai_target_module, device_name):
     constants = ai_target_module.constants
     devices = {
-        'AM13E2': ('get_memory_am13', constants.ARM_LLVM_CGT_PATH, 'am13e230x'),
+        'AM13E230': ('get_memory_am13', constants.ARM_LLVM_CGT_PATH, 'am13e230x'),
+        'AM13E232': ('get_memory_am13', constants.ARM_LLVM_CGT_PATH, 'am13e230x'),
         'MSPM0G5187': ('get_memory_mspm0', constants.ARM_LLVM_CGT_PATH, 'mspm0g5187x'),
         'MSPM0G3507': ('get_memory_mspm0', constants.ARM_LLVM_CGT_PATH, 'mspm0g3507x'),
         'F28E12': ('get_memory_c28', constants.C2000_CG_ROOT, 'f28e12x'),
@@ -94,7 +95,7 @@ def _get_device_fel_function(ai_target_module, device_name):
         'F28P65': ('get_memory_c28', constants.C2000_CG_ROOT, 'f28p65x'),
         'F28P551': ('get_memory_c28', constants.C2000_CG_ROOT, 'f28p551x'),
         'F2807': ('get_memory_c28', constants.C2000_CG_ROOT, 'f2807x'),
-        'F2837': ('get_memory_c28', constants.C2000_CG_ROOT, 'f2837xd'),
+        'F2837XD': ('get_memory_c28', constants.C2000_CG_ROOT, 'f2837xd'),
         'F2838': ('get_memory_c28', constants.C2000_CG_ROOT, 'f2838x'),
         'F28002': ('get_memory_c28', constants.C2000_CG_ROOT, 'f28002x'),
         'F28003': ('get_memory_c28', constants.C2000_CG_ROOT, 'f28003x'),

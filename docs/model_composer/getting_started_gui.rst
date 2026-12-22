@@ -45,7 +45,7 @@ Pick a feature extraction preset, or customize the parameters. Start with a pres
 Step 5: Training settings
 -------------------------
 
-Select a model and set the number of epochs, batch size and learning rate. For NPU devices (F28P55, AM13E2,
+Select a model and set the number of epochs, batch size and learning rate. For NPU devices (F28P55, AM13E230,
 MSPM0G5187) choose an NPU-compliant model and enable quantization. Model names and their target devices are listed in
 :doc:`/appendix/model_zoo_reference`.
 

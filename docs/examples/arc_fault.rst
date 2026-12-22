@@ -50,7 +50,7 @@ Available Configurations
      - ``MY_CLS_2k_NPU``
      - Same as ``config_dsk.yaml`` but with a user-defined model; see :doc:`/BRING_YOUR_OWN_MODEL`
    * - ``config_dsi_ondevice_learning.yaml``
-     - AM13E2
+     - AM13E230
      - ``CLS_24k_NPU``
      - DSI data with on-device training enabled (``ondevice_training: true``, last 3 layers trainable); see :doc:`/ondevice_training/overview`
    * - ``config_anomaly_detection_dsi.yaml``

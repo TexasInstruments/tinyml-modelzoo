@@ -22,7 +22,7 @@ NPU-Enabled Devices
    * - MSPM0G5187
      - MSPM0 SDK (not part of ``tinyml-sdk``; see :doc:`/devices/mspm0_family`)
      - See the MSPM0 SDK example
-   * - AM13E2
+   * - AM13E230
      - MCU-SDK ``examples/ai/<example>/``
      - See the MCU-SDK example
 

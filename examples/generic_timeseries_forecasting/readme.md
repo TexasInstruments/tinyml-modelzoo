@@ -93,7 +93,7 @@ In the `common` section, you must specify:
 
 | Device Family | Supported Devices |
 |---------------|-------------------|
-| C2000 (C28) | F280013, F280015, F28003, F28004, F2837, F28P55, F28P65 |
+| C2000 (C28) | F280013, F280015, F28003, F28004, F2837XD, F28P55, F28P65 |
 | C2000 (C29) | F29H85, F29P58, F29P32 |
 | MSPM33 | MSPM33C32 |
 | AM26x | AM263, AM263P, AM261 |

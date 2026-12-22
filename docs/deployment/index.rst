@@ -38,7 +38,7 @@ Start Here
       :link: npu_device_deployment
       :link-type: doc
 
-      What changes for F28P55, MSPM0G5187 and AM13E2 (NPU initialization, memory, debugging).
+      What changes for F28P55, MSPM0G5187 and AM13E230 (NPU initialization, memory, debugging).
 
    .. grid-item-card:: Non-NPU Devices
       :link: non_npu_deployment

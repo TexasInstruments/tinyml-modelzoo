@@ -15,8 +15,8 @@ General
 
 .. dropdown:: Which devices are supported?
 
-   33 MCU and wireless devices in 1.5.0 (see the release notes in :doc:`/appendix/changelog` and
-   :doc:`/devices/index`). Devices with a hardware NPU are F28P55, AM13E2 and MSPM0G5187.
+   34 MCU and wireless devices (33 in 1.5.0) (see the release notes in :doc:`/appendix/changelog` and
+   :doc:`/devices/index`). Devices with a hardware NPU are F28P55, AM13E230, AM13E232 and MSPM0G5187.
 
 .. dropdown:: Do I need a GPU?
 

@@ -71,14 +71,14 @@ Key Capabilities
 
 **Device support**
 
-33 MCU and wireless devices (as listed in the README of the 1.5.0 release) across these
+34 MCU and wireless devices across these
 families. See :doc:`/devices/index` for details.
 
-* **C2000 (C28 DSP)**: F28P55 (with NPU), F28P65, F2837, F2838x, F28003, F28004 and others
+* **C2000 (C28 DSP)**: F28P55 (with NPU), F28P65, F2837XD, F2838, F28003, F28004 and others
 * **C2000 (C29 DSP)**: F29H85, F29P58, F29P32
 * **MSPM0**: MSPM0G3507, MSPM0G3519, MSPM0G5187 (with NPU)
 * **MSPM33C**: MSPM33C32, MSPM33C34
-* **AM13**: AM13E2 (with NPU)
+* **AM13**: AM13E230, AM13E232 (with NPU)
 * **AM26x**: AM263, AM263P, AM261
 * **Connectivity**: CC2755, CC2745, CC1312, CC1314, CC1352, CC1354, CC35X1
 * **Radar**: xWRL6432
@@ -98,7 +98,7 @@ Wi-Fi presence and proximity detection, face detection and person detection), an
 
 **NPU acceleration**
 
-Select devices (F28P55, MSPM0G5187, AM13E2) include TI's TinyEngine NPU for
+Select devices (F28P55, MSPM0G5187, AM13E230, AM13E232) include TI's TinyEngine NPU for
 hardware-accelerated inference with faster execution and lower power. See
 :doc:`/NPU_CONFIGURATION_GUIDELINES`.
 
@@ -106,8 +106,8 @@ What's New in 1.7.0
 -------------------
 
 * **Tiny ML AutoNAS**: automated model search for your device, driven by Claude Code. See the `Tiny ML AutoNAS User Guide <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_
-* **Object detection**: a new task type with the ``YUNET_NPU`` face detector on AM13E2 (``examples/widerface``). See :doc:`/application_types/object_detection`
-* **Person detection**: Visual Wake Words with ``MobileNetV1_025_NPU`` on AM13E2 (``examples/visual_wake_words``). See :doc:`/examples/visual_wake_words`
+* **Object detection**: a new task type with the ``YUNET_NPU`` face detector on AM13E230 (``examples/widerface``). See :doc:`/application_types/object_detection`
+* **Person detection**: Visual Wake Words with ``MobileNetV1_025_NPU`` on AM13E230 (``examples/visual_wake_words``). See :doc:`/examples/visual_wake_words`
 * **Proximity detection**: few-shot Wi-Fi CSI proximity detection with ``WiFiProxDet_6.8k_CDE`` on CC35X1. See :doc:`/features/few_shot_learning`
 * **Anti-pinch detection** from motor current (``anti_pinch_detection``) and a MOSFET temperature example that prepares its own raw data with ``dataset.custom_data_prep_script``. See :doc:`/examples/anti_pinch_detection`
 * TI MCU Neural Network Compiler (``ti_mcu_nnc``) upgraded to 2.1.3
@@ -124,7 +124,7 @@ What's New in 1.5.0
 -------------------
 
 * Standalone pip install of ``tinyml-modelzoo``; one repository to clone for model work
-* New tasks and devices: audio classification, radar point cloud classification, AM13E2 vision
+* New tasks and devices: audio classification, radar point cloud classification, AM13E230 vision
 * Early stopping on by default, NaN-loss detection, memory estimation before training
 * macOS Apple Silicon (MPS) support, Python 3.14 / PyTorch 2.11 compatibility for training
 * Integer on-device training, learned filterbank front end, new example applications

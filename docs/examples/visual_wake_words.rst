@@ -2,7 +2,7 @@
 Visual Wake Words (Person Detection)
 =====================================
 
-Classify 96x96 RGB images as ``person`` or ``background`` with MobileNetV1-0.25 on the AM13E2 NPU. The dataset
+Classify 96x96 RGB images as ``person`` or ``background`` with MobileNetV1-0.25 on the AM13E230 NPU. The dataset
 is Visual Wake Words (VWW), built from COCO 2017. This example is new in 1.7.0.
 
 Example folder: ``examples/visual_wake_words``
@@ -16,7 +16,7 @@ covers more than 2 % of it, and ``background`` otherwise. This example is a pers
 not locate the person. To get boxes, see :doc:`/application_types/object_detection`.
 
 * **Task**: image classification (``image_classification``)
-* **Device**: AM13E2
+* **Device**: AM13E230
 * **Model**: ``MobileNetV1_025_NPU`` (MobileNetV1, width 0.25, about 214K parameters)
 * **Input**: 3x96x96 RGB
 * **Classes**: 0 = ``background``, 1 = ``person``
@@ -39,7 +39,7 @@ Configuration
    common:
      target_module: vision
      application_type: image_classification
-     target_device: AM13E2
+     target_device: AM13E230
    dataset:
      dataset_name: visual_wake_words
      input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww_ti_mcu.zip
@@ -83,7 +83,7 @@ ModelMaker run of this config (COCO 2017, test set = val2017, 5,000 images):
      - 85.1 %
    * - Accuracy, int8 ONNX (test)
      - **84.1 %**
-   * - Compiled memory (AM13E2, all layers on the NPU)
+   * - Compiled memory (AM13E230, all layers on the NPU)
      - RW 80,952 B, RO 302,250 B, code 15,950 B
 
 On an AM13E230 LaunchPad (Cortex-M33 + TI NPU, ``mod.a`` built at ``-O3``, inference only, measured on an earlier

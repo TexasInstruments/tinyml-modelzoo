@@ -1,6 +1,6 @@
 common:
   application_type: arc_fault
-  target_device: AM13E2
+  target_device: AM13E230
 dataset:
   dataset_name: arc_fault_example_dsi_odl
   input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/arc_fault_classification_dsi.zip

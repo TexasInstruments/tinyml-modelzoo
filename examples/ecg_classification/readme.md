@@ -6,7 +6,7 @@
   The ECG Classification application is an Edge AI solution that runs on the MSPM0G5187 microcontroller with integrated Neural Processing Unit (NPU). It classifies electrocardiogram signals into different cardiac conditions in real-time, enabling portable and low-power heart monitoring devices. 
 
 **⚠️ Device Support:** While this documentation focuses on the **MSPM0G5187**, the following device are also fully supported:
-  - **AM13E2**
+  - **AM13E230**
   - **F28P55**
 
 Check the `config_<device>.yaml` files for device-specific configurations.
@@ -91,7 +91,7 @@ NOTE: Running the config yaml handles everything including feature extraction, t
 ## Available Default Configurations For Each Device Family
 
  
-  - config.yaml - AM13E2 (2-class `ecg` dataset, model CLS_4k_NPU, frame size 128, 50 epochs with early stopping)
+  - config.yaml - AM13E230 (2-class `ecg` dataset, model CLS_4k_NPU, frame size 128, 50 epochs with early stopping)
   - config_MSPM0.yaml - MSPM0G5187 (4-class `ecg_classification_4class` dataset, model ECG_55k_NPU)
   - config_anomaly_detection.yaml - F28P55 (ECG anomaly detection, `ecg_ad` dataset, model AD_Linear, frame size 140, 200 epochs)
 

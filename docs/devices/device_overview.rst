@@ -71,31 +71,31 @@ C2000 F28x (C28x DSP)
      - C, Arc, Motor, Blower, R, F, AD
      - C2000Ware ``f28p65x``
      - Yes
-   * - F28P551x
+   * - F28P551
      - C28x, FPU32
      - No
      - C, Arc, Motor, Blower, ECG, R, F, AD
      - --
      - No
-   * - F2837
+   * - F2837XD
      - C28x, FPU32
      - No
      - C, Arc, Motor, Blower, ECG, R, F, AD
      - --
      - Yes
-   * - F2837xS
+   * - F2837XS
      - C28x, FPU32
      - No
      - C, Arc, Motor, Blower, ECG
      - --
      - No
-   * - F2838x
+   * - F2838
      - C28x, FPU32
      - No
      - C, Arc, Motor, Blower, ECG, R, F, AD
      - --
      - No
-   * - F2807x
+   * - F2807
      - C28x, FPU32
      - No
      - C, Arc, Motor, Blower, ECG
@@ -113,7 +113,7 @@ C2000 F28x (C28x DSP)
      - C, Arc, Motor, Blower, ECG, R, F, AD
      - C2000Ware ``f28004x``
      - Yes
-   * - F28002x
+   * - F28002
      - C28x, FPU32
      - No
      - Motor, Blower, ECG, R, F, AD
@@ -213,7 +213,13 @@ Arm Cortex-M0+, Cortex-M33 and Cortex-R5F MCUs
      - None in 1.5.0 (no model lists this device)
      - --
      - No
-   * - **AM13E2**
+   * - **AM13E230**
+     - Cortex-M33, FPv5-SP
+     - **Yes**
+     - C, Arc, Motor, Blower, R, F, AD, Img
+     - MCU-SDK (AM13E2x)
+     - Yes
+   * - **AM13E232**
      - Cortex-M33, FPv5-SP
      - **Yes**
      - C, Arc, Motor, Blower, R, F, AD, Img
@@ -338,11 +344,11 @@ The compile options come from a **preset**, selected with
        for the CPU. Options are chosen per task (for example, regression and
        forecasting do not request integer output).
    * - ``compress_npu_layer_data``
-     - F28P55, MSPM0G5187, AM13E2 (and MSPM33C34, see note above)
+     - F28P55, MSPM0G5187, AM13E230, AM13E232 (and MSPM33C34, see note above)
      - Hardware NPU, plus ``opt_for_space=true``: compresses the NPU layer data to
        reduce Flash use.
    * - ``forced_soft_npu_preset``
-     - F28P55, MSPM0G5187, AM13E2, CC2755, CC2745, CC35X1
+     - F28P55, MSPM0G5187, AM13E230, AM13E232, CC2755, CC2745, CC35X1
      - Disables the hardware acceleration and compiles the model for the CPU
        (``ti-npu type=soft``).
 
@@ -361,7 +367,7 @@ uses ``default_preset``.
 NPU and Non-NPU Devices
 -----------------------
 
-**Hardware NPU devices: F28P55, MSPM0G5187, AM13E2.**
+**Hardware NPU devices: F28P55, MSPM0G5187, AM13E230.**
 The TI NPU accelerates convolution, pooling and fully connected layers of quantized
 models. To be accelerated, a layer must meet the NPU constraints (channel multiples of 4,
 kernel and pooling limits, minimum FC input size). Layers that do not meet them fall
@@ -388,7 +394,7 @@ also compiles the SDK feature-extraction library with the run's
    RO Data:                   ...
    RW Data:                   ...
 
-The devices are AM13E2, MSPM0G3507, MSPM0G5187, F29H85, F28P55, F28P65, F2837,
+The devices are AM13E230, MSPM0G3507, MSPM0G5187, F29H85, F28P55, F28P65, F2837XD,
 F28003, F28004, F280013, F280015 and F28E12. You can also estimate model and
 feature-extraction memory before training with the standalone script in the
 ``tinyml-modelzoo`` folder:
@@ -403,9 +409,9 @@ Choosing a Device
 -----------------
 
 * **Start from the task.** Check the *Tasks* column. Image classification runs on
-  MSPM0 and AM13E2, object detection on AM13E2, audio classification on MSPM0G5187, radar classification on
+  MSPM0 and AM13E230, object detection on AM13E230, audio classification on MSPM0G5187, radar classification on
   xWRL6432, and F28E12 supports regression, forecasting and anomaly detection only.
-* **Prefer an NPU device** (F28P55, MSPM0G5187, AM13E2) for larger convolutional models
+* **Prefer an NPU device** (F28P55, MSPM0G5187, AM13E230) for larger convolutional models
   or tight latency budgets.
 * **Check the SDK example column** if you want the quickest path to the board: those
   devices have ready-made SDK examples for all four time series tasks (see

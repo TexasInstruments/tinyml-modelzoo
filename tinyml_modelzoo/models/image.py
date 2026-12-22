@@ -137,7 +137,7 @@ class CNN_IMG_MOBILENETV1_025_NPU(GenericModelWithSpec):
 
     Differences from the reference: ReLU instead of ReLU6 (TINPU clips ReLU outputs to the uint8 range, a ReLU6 would
     add a float Clip) and a leading BatchNorm for input normalization, like the other NPU image models. No residual adds.
-    Compiled for AM13E2 (TI NPU, 3x96x96, trained): RW ~78 KB unpatched, so it fits the 88 KB SRAM without patching.
+    Compiled for AM13E230 (TI NPU, 3x96x96, trained): RW ~78 KB unpatched, so it fits the 88 KB SRAM without patching.
     """
     WIDTH_MULT = 0.25
     # (output channels at width 1.0, stride) of the 13 depthwise-separable blocks

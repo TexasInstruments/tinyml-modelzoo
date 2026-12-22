@@ -2,7 +2,7 @@
 Face Detection (WiderFace, YuNet)
 ===================================
 
-Detect faces in 96x192 grayscale images with ``YUNET_NPU``, trained on WiderFace and compiled for the AM13E2
+Detect faces in 96x192 grayscale images with ``YUNET_NPU``, trained on WiderFace and compiled for the AM13E230
 NPU. This is the first **object detection** example and is new in 1.7.0.
 
 Example folder: ``examples/widerface``
@@ -12,7 +12,7 @@ Overview
 --------
 
 * **Task**: object detection (``object_detection``), see :doc:`/application_types/object_detection`
-* **Device**: AM13E2
+* **Device**: AM13E230
 * **Model**: ``YUNET_NPU``, a YuNet-style anchor-free face detector
 * **Input**: 1x96x192 grayscale
 * **Dataset**: WiderFace (`widerface_ti_mcu.zip <https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip>`_)
@@ -35,7 +35,7 @@ Configuration
    common:
      target_module: vision
      application_type: object_detection
-     target_device: AM13E2
+     target_device: AM13E230
    dataset:
      dataset_name: widerface
      input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip
@@ -100,7 +100,7 @@ ModelMaker run of this config on the WiderFace val split, ignoring faces smaller
      - 0.53
    * - AP, QAT (int8 ONNX)
      - **0.53**
-   * - Compiled memory (AM13E2)
+   * - Compiled memory (AM13E230)
      - RW 78,780 B, RO 200,649 B, code 43,700 B
    * - NPU coverage
      - All convolutions run on the TI NPU except the 9 final 3x3 prediction convolutions

@@ -136,7 +136,7 @@ Enabled in ``tinyml-modelmaker`` for this task (``enabled_models_list``):
    * - ``MobileNetV1_28k_NPU``
      - NPU-friendly MobileNetV1 variant (about 28k parameters, used in the coffee-bean example)
    * - ``MobileNetV1_025_NPU``
-     - MobileNetV1 width 0.25, the MLPerf Tiny Visual Wake Words reference (about 214k parameters, AM13E2, new in 1.7.0)
+     - MobileNetV1 width 0.25, the MLPerf Tiny Visual Wake Words reference (about 214k parameters, AM13E230, new in 1.7.0)
    * - ``MobileNetV2_58k_NPU``
      - NPU-friendly MobileNetV2 variant (about 58k parameters)
 
@@ -152,7 +152,7 @@ Examples
 * :doc:`/examples/mnist_image_classification` - Handwritten digits (``Lenet5``)
 * :doc:`/examples/coffee_bean_classification` - Coffee bean classification (``MobileNetV1_28k_NPU``)
 * :doc:`/examples/machine_readable_code_classification` - Machine-readable code classification
-* :doc:`/examples/visual_wake_words` - Person / no person detection (``MobileNetV1_025_NPU``, AM13E2, new in 1.7.0)
+* :doc:`/examples/visual_wake_words` - Person / no person detection (``MobileNetV1_025_NPU``, AM13E230, new in 1.7.0)
 
 Preparing Image Data
 --------------------

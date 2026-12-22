@@ -3,7 +3,7 @@ Object Detection
 ================
 
 Object detection finds objects in an image and returns a bounding box and a confidence score for each one.
-It is new in 1.7.0, and the first detection model is a tiny face detector for the AM13E2 NPU.
+It is new in 1.7.0, and the first detection model is a tiny face detector for the AM13E230 NPU.
 
 Overview
 --------
@@ -37,7 +37,7 @@ Task Settings
    * - Dataset loader
      - ``GenericFaceDetectionDataset``
    * - Target device
-     - AM13E2
+     - AM13E230
    * - Model
      - ``YUNET_NPU``
    * - Default batch size
@@ -53,7 +53,7 @@ This is ``examples/widerface/config.yaml``:
    common:
      target_module: vision
      application_type: object_detection
-     target_device: AM13E2
+     target_device: AM13E230
    dataset:
      dataset_name: widerface
      input_data_path: https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/widerface_ti_mcu.zip
@@ -89,7 +89,7 @@ Detection uses its own trainer (``tinyml_tinyverse.references.object_detection``
 3. **ONNX export**. The landmark outputs are pruned from the exported graph (``drop_landmarks``), so the compiled
    model has only classification, box and objectness outputs.
 4. **Evaluation** with the WiderFace easy, medium and hard average precision (AP) scorer.
-5. **Compilation** with the TI Neural Network Compiler for the AM13E2 NPU.
+5. **Compilation** with the TI Neural Network Compiler for the AM13E230 NPU.
 
 Training is ``SimOTA`` label assignment with an EIoU box loss. Faces smaller than ``testing.min_face_size``
 model-input pixels (default 16) are ignored in the AP rather than counted as misses.
@@ -133,12 +133,12 @@ Available Models
    * - Model Name
      - Description
    * - ``YUNET_NPU``
-     - YuNet tiny face detector with a 3-level anchor-free head. Grayscale 96x192. AM13E2 only.
+     - YuNet tiny face detector with a 3-level anchor-free head. Grayscale 96x192. AM13E230 only.
 
 Current Limitations
 -------------------
 
-* One model (``YUNET_NPU``), one target device (AM13E2) and one dataset loader (face detection).
+* One model (``YUNET_NPU``), one target device (AM13E230) and one dataset loader (face detection).
 * The final 3x3 prediction convolutions run on the Cortex-M33 and not on the NPU.
 * The detection trainer is configured through the ``object_detection_recipe`` defaults of the model, not the
   time-series feature-extraction options.

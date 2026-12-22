@@ -71,7 +71,7 @@ Tiny ML ModelZoo Terms
 
    TINPU
       **TI Neural Processing Unit** (TinyEngine NPU). Hardware accelerator for neural
-      network inference in select TI MCUs (F28P55, MSPM0G5187, AM13E2).
+      network inference in select TI MCUs (F28P55, MSPM0G5187, AM13E230, AM13E232).
 
    NPU
       **Neural Processing Unit**. General term; TINPU is TI's implementation.
@@ -98,7 +98,7 @@ Device and Hardware Terms
 
    C2000
       TI's family of 32-bit real-time MCUs for control applications (C28 DSP: F28P55,
-      F28P65, F2837, ... and C29: F29H85, F29P58, F29P32).
+      F28P65, F2837XD, ... and C29: F29H85, F29P58, F29P32).
 
    MSPM0
       TI's ultra-low-power Arm Cortex-M0+ MCUs.
@@ -107,7 +107,7 @@ Device and Hardware Terms
       TI's Arm Cortex-M33 MCUs.
 
    AM13
-      TI's Arm Cortex-M33 MCUs. AM13E2 has an NPU.
+      TI's Arm Cortex-M33 MCUs. AM13E230 and AM13E232 have an NPU.
 
    AM26x
       TI's Arm Cortex-R5 MCUs (AM263, AM263P, AM261).

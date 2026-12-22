@@ -7,7 +7,7 @@ This example classifies 96x96 RGB images as `person` or `background` (Visual Wak
 ## Configuration (config.yaml)
 
 - Application type: `image_classification`
-- Target device: `AM13E2`
+- Target device: `AM13E230`
 - Dataset: `visual_wake_words` ([coco_vww_ti_mcu.zip](https://software-dl.ti.com/C2000/esd/mcu_ai/datasets/coco_vww_ti_mcu.zip)): `classes/{background,person}/` with fixed train / val / test lists in `annotations/`. An image is `person` if a person covers more than 2 % of it.
 - Feature extraction: `VWW_Default` (3x96x96 RGB, flip and colour jitter)
 - Model: `MobileNetV1_025_NPU`
@@ -19,7 +19,7 @@ This example classifies 96x96 RGB images as `person` or `background` (Visual Wak
 Modelmaker run of this config (COCO 2017; test = val2017, 5,000 images):
 
 - Accuracy: float 84.7 % (val), QAT 85.1 % (val), **int8 ONNX 84.1 % (test)**
-- Compiled for AM13E2 (all layers on the TI NPU): RW 80,952 B, RO 302,250 B, code 15,950 B
+- Compiled for AM13E230 (all layers on the TI NPU): RW 80,952 B, RO 302,250 B, code 15,950 B
 
 On device (AM13E230 LaunchPad, Cortex-M33 + TI NPU, `mod.a` built at `-O3`, inference only; measured on an
 earlier training of the same network, RW 78,432 B):

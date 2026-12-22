@@ -102,10 +102,10 @@ The ``byom_compilation`` task type and the ``BYOM`` section of the 1.4.0 referen
 **Target devices** (``tinyml_modelmaker/ai_modules/timeseries/constants.py``, ``TARGET_DEVICES``; the exact devices
 valid for a task depend on the model, see :doc:`model_zoo_reference`):
 
-* C2000 F28x: F280013, F280015, F28003, F28004, F2837, F28P55, F28P65, F28E12, F2807x, F28002x, F28P551x, F2837xS, F2838x
+* C2000 F28x: F280013, F280015, F28003, F28004, F2837XD, F28P55, F28P65, F28E12, F2807, F28002, F28P551, F2837XS, F2838
 * C2000 F29x: F29H85, F29P58, F29P32
 * MSPM0 and MSPM33: MSPM0G3507, MSPM0G3519, MSPM0G5187, MSPM33C32
-* AM13: AM13E2
+* AM13: AM13E230
 * AM26x: AM263, AM263P, AM261
 * Connectivity: CC2755, CC2745, CC1352, CC1312, CC1354, CC1314, CC35X1
 

@@ -34,7 +34,7 @@ What You Get in the Run Folder
    * - File
      - Purpose
    * - ``mod.a``
-     - Compiled model library for one device (instruction set and NPU or not). On AM13E2 the project
+     - Compiled model library for one device (instruction set and NPU or not). On AM13E230 the project
        links ``artifacts/mod_m33_ti_arm_clang.a``, so rename the copy.
    * - ``tvmgen_default.h``
      - Model API (``tvmgen_default_run``) plus input normalization parameters.

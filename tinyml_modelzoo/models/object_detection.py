@@ -67,7 +67,7 @@ class _Lateral(nn.Module):
 
 class YUNET_NPU(GenericModelWithSpec):
     """
-    YuNet-style anchor-free face detector for the AM13E2 NPU.
+    YuNet-style anchor-free face detector for the AM13E230 NPU.
 
     Expected Input : (N, 1, 96, 192) grayscale, raw 0-255 (H and W multiples of 32)
 

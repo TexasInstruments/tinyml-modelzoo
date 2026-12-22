@@ -17,7 +17,7 @@ trained professionals. This example shows how a CNN running on the MSPM0G5187 NP
 at the point of care without cloud connectivity.
 
 * **Application**: wearable health monitors, portable cardiac monitoring
-* **Primary device**: MSPM0G5187 (with NPU); also AM13E2 and F28P55 (anomaly detection)
+* **Primary device**: MSPM0G5187 (with NPU); also AM13E230 and F28P55 (anomaly detection)
 
 Targets of the reference solution: real-time on-device classification, low power consumption, more than 95%
 classification accuracy, and LED feedback of the result.
@@ -47,7 +47,7 @@ Available Configurations
      - ``ECG_55k_NPU``
      - ``application_type: ecg_classification``, dataset ``ecg_classification_4class``, preset ``ECG2500Input_Roundoff_1Frame``
    * - ``config.yaml``
-     - AM13E2
+     - AM13E230
      - ``CLS_4k_NPU``
      - ``generic_timeseries_classification``, dataset ``ecg`` (``ecg_classification_2class.zip``), 128-sample frames, 50 epochs
    * - ``config_anomaly_detection.yaml``
@@ -132,7 +132,7 @@ test run:
    * - ``config_MSPM0.yaml`` (``ECG_55k_NPU``)
      - 97.19%
      - 0.995
-   * - ``config.yaml`` (AM13E2, ``CLS_4k_NPU``)
+   * - ``config.yaml`` (AM13E230, ``CLS_4k_NPU``)
      - 97.21%
      - 0.995
    * - ``config_anomaly_detection.yaml`` (``AD_Linear``)

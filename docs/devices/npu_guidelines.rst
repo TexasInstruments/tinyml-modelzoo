@@ -23,7 +23,10 @@ NPU Devices
    * - **MSPM0G5187**
      - MSPM0 (Cortex-M0+)
      - Time series, image and audio tasks.
-   * - **AM13E2**
+   * - **AM13E230**
+     - AM13 (Cortex-M33)
+     - Time series and image tasks.
+   * - **AM13E232**
      - AM13 (Cortex-M33)
      - Time series and image tasks.
    * - MSPM33C34

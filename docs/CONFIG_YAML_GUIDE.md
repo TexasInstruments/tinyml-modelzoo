@@ -196,4 +196,4 @@ models that run efficiently on the TI NPU.
   number of channels in your CSV files is a common source of errors.
 - **NPU-only compile presets.** `compress_npu_layer_data` and
   `forced_soft_npu_preset` apply only to devices with the TinyEngine NPU
-  (e.g. F28P55, MSPM0G5187, AM13E2).
+  (e.g. F28P55, MSPM0G5187, AM13E230).

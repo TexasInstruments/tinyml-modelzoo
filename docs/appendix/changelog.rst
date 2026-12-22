@@ -13,13 +13,21 @@ Version 1.7.0
 
 * **Tiny ML AutoNAS** (``tinyml-autonas``): automated Neural Architecture Search for TI MCUs with three MCP servers (dataset preparation, model recommendation, full training) orchestrated by Claude Code. It is released as its own wheel with its own `user guide <https://software-dl.ti.com/C2000/esd/mcu_ai/user_guide/tinyml_autonas>`_
 
-* **Object detection** (new task type ``object_detection``): face detection on AM13E2 with the new ``YUNET_NPU`` model, a YuNet-style anchor-free detector (3-level head at strides 8/16/32, SimOTA assignment, EIoU box loss) trained on WiderFace. The example is ``examples/widerface`` (``GenericFaceDetectionDataset``, 96x192 grayscale, float training, QAT, ONNX export with landmark outputs pruned, WiderFace AP scoring). Reference run: AP 0.53 float and 0.53 QAT; compiled RW 78,780 B, RO 200,649 B, code 43,700 B. See :doc:`/application_types/object_detection`
-* **Person detection** (Visual Wake Words): new ``MobileNetV1_025_NPU`` image classification model (about 214K parameters, AM13E2), the ``VWW_Default`` feature-extraction preset and the ``examples/visual_wake_words`` example. Reference run: 84.1 % int8 test accuracy, 48.7 ms per image on an AM13E230 LaunchPad. See :doc:`/examples/visual_wake_words`
+* **Object detection** (new task type ``object_detection``): face detection on AM13E230 with the new ``YUNET_NPU`` model, a YuNet-style anchor-free detector (3-level head at strides 8/16/32, SimOTA assignment, EIoU box loss) trained on WiderFace. The example is ``examples/widerface`` (``GenericFaceDetectionDataset``, 96x192 grayscale, float training, QAT, ONNX export with landmark outputs pruned, WiderFace AP scoring). Reference run: AP 0.53 float and 0.53 QAT; compiled RW 78,780 B, RO 200,649 B, code 43,700 B. See :doc:`/application_types/object_detection`
+* **Person detection** (Visual Wake Words): new ``MobileNetV1_025_NPU`` image classification model (about 214K parameters, AM13E230), the ``VWW_Default`` feature-extraction preset and the ``examples/visual_wake_words`` example. Reference run: 84.1 % int8 test accuracy, 48.7 ms per image on an AM13E230 LaunchPad. See :doc:`/examples/visual_wake_words`
 * **Proximity detection** (few-shot): new task category ``timeseries_classification_few_shot`` with an episodic prototypical-network trainer, new ``wifi_csi_proximity_detection`` application type, the ``WiFiProxDet_6.8k_CDE`` model (6.8K parameters, 32-dimensional embedding) for CC35X1, the ``GenericTSClassificationFewShot`` dataset loader, new ``dataset.k_shot``, ``dataset.n_episodes`` and ``dataset.test_draws`` keys and the ``WiFiCSI_256Input_ProximityDetection_1x6Feature_1Frame_52Subcarriers`` preset. The example is ``examples/wifi_csi_proximity_detection``. See :doc:`/features/few_shot_learning`
 * Applications: 42 examples (4 generic timeseries tasks + 38 specific applications), up from 37 in 1.5.0
 * **Anti-pinch detection** (``examples/anti_pinch_detection``): binary classification of motor current (normal vs pinch) with ``CLS_100_NPU`` on F29H85, 32-sample windows. See :doc:`/examples/anti_pinch_detection`
 * **MOSFET temperature prediction** now trains from the raw dataset (``mosfet_temp_prediction_raw.zip``) and builds the 43 model inputs and the linear-model residual label with ``dataset.custom_data_prep_script`` (``mosfet_temp_data_ops.py``). Early stopping patience is 15. See :doc:`/examples/mosfet_temp_prediction`
 * Models: 88 enabled (was 85): 1 new classification model, 1 new image classification model and the first object detection model
+
+**Device support (34 MCU/wireless devices, up from 33 in 1.5.0):**
+
+* **New device:** AM13E232, with the same compiler options and NPU presets as AM13E230.
+* **Renamed devices** (the trailing ``x`` is dropped so names are consistent): ``F28002x`` -> ``F28002``, ``F28P551x`` -> ``F28P551``, ``F2838x`` -> ``F2838``, ``F2807x`` -> ``F2807``, ``AM13E2`` -> ``AM13E230``.
+* **Special names:** ``F2837`` -> ``F2837XD`` and ``F2837xS`` -> ``F2837XS``.
+* **Migration:** update any ``common.target_device`` values in existing configs and scripts. The old names are no longer recognised.
+* SDK driverlib folder names (for example ``f28002x``) are unchanged.
 
 **Compiler toolchains:**
 
@@ -83,9 +91,9 @@ Version 1.5.0
 
 **Device Support (33 MCU/wireless devices):**
 
-* AM13E2: vision classification added, plus radar tasks
-* ``fel_memory`` (feature-extraction library) support for AM13 and C28x (F280013x, F280015x, F28002x) devices, which enables on-device RAM/Flash estimation
-* Gen3 F28x support reconciled: F2838x, F28P551x, F28002x and a new F28E12x device profile across regression, forecasting and anomaly detection. Over-broad device lists (for example arc fault and generic timeseries classification) were tightened to the verified per-model support.
+* AM13E230: vision classification added, plus radar tasks
+* ``fel_memory`` (feature-extraction library) support for AM13 and C28x (F280013x, F280015x, F28002) devices, which enables on-device RAM/Flash estimation
+* Gen3 F28x support reconciled: F2838, F28P551, F28002 and a new F28E12x device profile across regression, forecasting and anomaly detection. Over-broad device lists (for example arc fault and generic timeseries classification) were tightened to the verified per-model support.
 * Target device lists for radar, image and audio classification are now derived from each model's real device support
 
 **Applications (37 examples: 4 generic timeseries tasks + 33 specific applications):**
@@ -202,7 +210,7 @@ Version 1.1.0
 
 **New Features:**
 
-* AM13E2 device support
+* AM13E230 device support
 * Time series forecasting task type
 * Multi-variable input support
 * Goodness of Fit (GoF) test improvements
@@ -237,7 +245,7 @@ Version 1.0.0
 
 **Supported Devices:**
 
-* C2000 family (F28P55, F28P65, F2837, etc.)
+* C2000 family (F28P55, F28P65, F2837XD, etc.)
 * MSPM0 family (MSPM0G3507, MSPM0G3519)
 * AM26x family (AM263, AM263P, AM261)
 * Connectivity devices (CC2755, CC1352, CC1354, CC35X1)

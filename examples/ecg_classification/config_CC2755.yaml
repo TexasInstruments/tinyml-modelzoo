@@ -2,7 +2,7 @@
 common:
     target_module: 'timeseries'
     application_type: 'ecg_classification'
-    target_device: 'CC35X1'
+    target_device: 'CC2755'
     run_name: '{date-time}/{model_name}'
 
 dataset:

@@ -50,7 +50,7 @@ class CNN_LENET5(GenericModelWithSpec):
         layers += {'3':dict(type='ConvBNReLULayer', in_channels=8, out_channels=16, kernel_size=(3,3), stride=(1,1), padding=(0,0))}
         layers += {'4':dict(type='MaxPoolLayer', kernel_size=(2,2), stride=(2,2), padding=(0,0))}
         layers += {'5':dict(type='ReshapeLayer', ndim=2)}
-        layers += {'6' :dict(type='LinearLayer', in_features=400, out_features=self.num_classes *12)}
+        layers += {'6' :dict(type='LinearLayer', in_features=None, out_features=self.num_classes *12)}  # None -> inferred from input_features after flatten
         layers += {'7' :dict(type='ReluLayer')}
         layers += {'8' :dict(type='LinearLayer', in_features=self.num_classes*12, out_features=84)}
         layers += {'9' :dict(type='ReluLayer')}

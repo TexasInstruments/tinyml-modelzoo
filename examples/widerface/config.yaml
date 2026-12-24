@@ -16,8 +16,8 @@ training:
   dataset_loader: GenericFaceDetectionDataset
   model_name: YUNET_NPU
   batch_size: 32
-  training_epochs: 120          # float stage; QAT then runs 80 epochs (recipe qat_epochs)
-  num_gpus: 1
+  training_epochs: 10          # float stage; QAT then runs 80 epochs (recipe qat_epochs)
+  num_gpus: 4
   quantization: 2               # 0 = float only, 2 = TINPU QAT (float + QAT stages)
   learning_rate: 0.01
   weight_decay: 5.0e-4
